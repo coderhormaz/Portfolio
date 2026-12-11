@@ -52,7 +52,7 @@ export default function Work() {
         <div className="mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8">
           <SectionHead
             index="03"
-            eyebrow="Selected work · Live in production"
+            eyebrow="Client and institutional work"
             ghost="04"
             lines={[
               <>Proof of</>,
@@ -70,8 +70,8 @@ export default function Work() {
                 </div>
                 <div className="p-6">
                   <p className="text-sm leading-relaxed text-black/60">{p.description}</p>
-                  <a href={p.link} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 font-bold">
-                    Visit site <ArrowUpRight className="h-4 w-4" />
+                  <a href={p.caseStudy ?? p.link} target={p.caseStudy ? undefined : "_blank"} rel="noreferrer" className="mt-4 inline-flex items-center gap-2 font-bold">
+                    {p.caseStudy ? "Read case study" : "Visit site"} <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
               </article>
@@ -88,7 +88,7 @@ export default function Work() {
       <div className="mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32">
         <SectionHead
           index="03"
-          eyebrow="Selected work · Live in production"
+          eyebrow="Client and institutional work"
           ghost="04"
           lines={[
             <>Proof of</>,
@@ -140,7 +140,7 @@ export default function Work() {
                     </div>
                     <div className="text-white">
                       <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live in production
+                        {p.caseStudy ? "Institutional project" : <><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live in production</>}
                       </div>
                       <h3 className="font-display mt-1 text-[1.7rem] sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.02] text-balance">
                         {p.title}
@@ -160,16 +160,16 @@ export default function Work() {
                     </div>
                   </div>
                   <a
-                    href={p.link}
-                    target="_blank"
+                    href={p.caseStudy ?? p.link}
+                    target={p.caseStudy ? undefined : "_blank"}
                     rel="noreferrer"
-                    aria-label={`Visit site: ${p.title}`}
+                    aria-label={p.caseStudy ? `Read case study: ${p.title}` : `Visit site: ${p.title}`}
                     className="group/btn inline-flex w-fit items-center gap-2.5 rounded-full bg-[#131313] py-1.5 pl-1.5 pr-5 text-sm font-bold text-[#ece8de] transition hover:bg-[#ff4d00] hover:text-white"
                   >
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ece8de] text-black transition group-hover/btn:rotate-45">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
-                    Visit site
+                    {p.caseStudy ? "Read case study" : "Visit site"}
                   </a>
                 </div>
               </motion.article>

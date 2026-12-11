@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(path === "/" && {
       images: [
         `${SITE_URL}/aiskool.png`,
-        `${SITE_URL}/decentralised-ai-agent-marketplace.png`,
         `${SITE_URL}/ai-trading-agent.png`,
         `${SITE_URL}/vibe-tune-ai.jpeg`,
       ],

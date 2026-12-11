@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import About from "@/components/About";
@@ -8,7 +9,10 @@ import Skills from "@/components/Skills";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import { marqueeItems } from "@/data/portfolio";
-import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { caseStudies } from "@/data/case-studies";
+import { HOME_DESCRIPTION, pageMetadata, PERSON_ID, SITE_NAME, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
+
+export const metadata = pageMetadata("/", SITE_TITLE, HOME_DESCRIPTION);
 
 export default function Home() {
   const websiteJsonLd = {
@@ -35,6 +39,13 @@ export default function Home() {
       />
       <Experience />
       <Work />
+      <nav aria-label="Project case studies" className="mx-auto flex w-full max-w-[1440px] flex-wrap gap-x-6 gap-y-3 px-5 py-6 text-sm sm:px-6 lg:px-8">
+        {caseStudies.map((study) => (
+          <Link key={study.path} href={study.path} className="font-semibold underline underline-offset-4 hover:text-accent-soft">
+            {study.name} case study
+          </Link>
+        ))}
+      </nav>
       <Projects />
       <Skills />
       <Faq />

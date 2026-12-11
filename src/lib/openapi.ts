@@ -82,6 +82,7 @@ export function openApiSpec() {
             tags: { type: "array", items: { type: "string" } },
             link: { type: "string" },
             repo: { type: "string" },
+            caseStudy: { type: "string", format: "uri-reference", description: "Path to the portfolio case study, when available." },
             year: { type: "string" },
             kind: { type: "string", enum: ["client", "personal"] },
           },

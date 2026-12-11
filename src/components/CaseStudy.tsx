@@ -194,7 +194,7 @@ export default function CaseStudy({
 
           {!!p.highlights?.length && (
             <section className="mt-6 sm:mt-8">
-              <h3 className="font-display text-lg font-bold">What I built</h3>
+                <h3 className="font-display text-lg font-bold">Project highlights</h3>
               <ul className="mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-bone/75 marker:text-accent sm:text-[15px]">
                 {p.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
               </ul>

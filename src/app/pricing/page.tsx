@@ -1,20 +1,8 @@
-import type { Metadata } from "next";
-import { pageAlternates, PERSON_ID, SITE_URL } from "@/lib/site";
+import Link from "next/link";
+import { formatPrice, platformStartingPriceLabel, priceSpecification, pricingTiers } from "@/data/pricing";
+import { pageMetadata, PERSON_ID, PRICING_DESCRIPTION, PRICING_TITLE, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Freelance Next.js Pricing",
-  description:
-    "See starting prices and scope for freelance Next.js platforms, landing pages, Web3 builds and mobile apps. Contact Hormaz Daruwala for a project quote.",
-  alternates: pageAlternates("/pricing"),
-};
-
-const tiers = [
-  { n: "Landing page", p: "from $800", price: 800, f: ["Next.js + Tailwind", "SEO + OG + sitemap", "Contact / booking form", "1–2 week delivery", "2 revision rounds"] },
-  { n: "Full-stack platform", p: "from $3,500", price: 3500, f: ["Next.js + PostgreSQL", "Auth + RBAC + admin panel", "APIs + VPS deploy (Nginx/SSL)", "Analytics + hardening", "4–8 week delivery"] },
-  { n: "Web3 build", p: "from $4,500", price: 4500, f: ["Solidity on Base / BNB / Polygon", "Wallet + swaps + oracles", "AI agent integration", "Audit-ready code", "4–8 week delivery"] },
-  { n: "Mobile app", p: "from $3,000", price: 3000, f: ["React Native / Expo", "iOS + Android", "Play Store release", "OTA updates", "3–6 week delivery"] },
-  { n: "Monthly retainer", p: "$1,500/mo", price: 1500, f: ["~40 hrs/month", "Priority replies <24h", "Roadmap + maintenance", "Pause anytime"] },
-];
+export const metadata = pageMetadata("/pricing", PRICING_TITLE, PRICING_DESCRIPTION);
 
 export default function PricingPage() {
   const serviceJsonLd = {
@@ -28,25 +16,21 @@ export default function PricingPage() {
   const offerJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    itemListElement: tiers.map((t, i) => ({
+    itemListElement: pricingTiers.map((tier, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "Offer",
-        name: t.n,
+        name: tier.name,
         url: `${SITE_URL}/pricing`,
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          ...(t.p.startsWith("from ") ? { minPrice: t.price } : { price: t.price }),
-          priceCurrency: "USD",
-        },
+        priceSpecification: priceSpecification(tier),
         seller: { "@id": PERSON_ID },
       },
     })),
   };
   return (
     <section className="mx-auto w-full max-w-4xl px-5 py-28 sm:px-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerJsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
       <script
         type="application/ld+json"
@@ -63,33 +47,39 @@ export default function PricingPage() {
       />
       <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">Pricing · Hormaz Daruwala</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Freelance pricing</h1>
-      <p className="mt-4 max-w-2xl leading-relaxed text-white/60">
-        Transparent starting prices for freelance engagements with Hormaz
-        Daruwala, a Mumbai-based full-stack, Web3, and mobile developer.
-        Every engagement includes a written scope,
-        weekly demos, and source handover. Final quotes depend on scope,
-        integrations, and timeline — email{" "}
-        <a className="underline" href="mailto:hormazdaruwala86@gmail.com">hormazdaruwala86@gmail.com</a>{" "}
-        or <a className="underline" href="/contact">share your project scope</a> with budget and timeline for a fixed quote
-        within 24 hours. Machine-readable pricing for agents lives at{" "}
-        <a className="underline" href="/pricing.md">/pricing.md</a> and in the
-        schema.org Offer data on this page.
+      <h2 className="mt-8 text-2xl font-bold">How much does a full-stack Next.js project cost?</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-white/75">
+        A full-stack Next.js platform starts at {platformStartingPriceLabel}.
+        The package includes PostgreSQL, authentication, role-based access, an admin panel
+        and API development. The final quote depends on the scope, integrations and timeline.
+        To request a quote, share which workflows you need, who will use them and your target launch date.
       </p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {tiers.map((t) => (
-          <div key={t.n} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <p className="text-lg font-bold">{t.n}</p>
-            <p className="mt-1 text-2xl font-bold text-[#ff4d00]">{t.p}</p>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-white/60">
-              {t.f.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <p className="mt-8 text-sm text-white/50">
-        Free 30-min discovery call · 50% upfront, 50% on launch · Sandbox
-        demos before any production change · See <a className="underline" href="/docs">/docs</a> and{" "}
-        <a className="underline" href="/developers">/developers</a> for the public API.
+      <table className="mt-8 w-full table-fixed text-left text-sm">
+        <caption className="caption-top pb-3 text-left text-sm text-white/65">Published prices in US dollars</caption>
+        <thead className="border-y border-white/15 text-white/80">
+          <tr>
+            <th scope="col" className="w-[28%] py-3 pr-2">Service</th>
+            <th scope="col" className="w-[27%] py-3 pr-2">Price</th>
+            <th scope="col" className="py-3">Included scope</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-white/15">
+          {pricingTiers.map((tier) => (
+            <tr key={tier.name} className="align-top">
+              <th scope="row" className="py-4 pr-2 font-semibold">{tier.name}</th>
+              <td className="break-words py-4 pr-2 font-semibold text-accent-soft">{formatPrice(tier)}</td>
+              <td className="py-4 leading-relaxed text-white/75">{tier.scope.join(" · ")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center rounded-full bg-bone px-5 font-bold text-ink hover:bg-accent-soft">
+        Discuss your project
+      </Link>
+      <p className="mt-6 text-sm leading-relaxed text-white/65">
+        Engagements include a written scope, weekly demos and source handover. The discovery call is free for 30 minutes.
+        Payment is 50% upfront and 50% on launch, with sandbox demos before production changes.
+        See the <a className="underline" href="/pricing.md">Markdown pricing guide</a> for machine-readable tiers and terms.
       </p>
     </section>
   );

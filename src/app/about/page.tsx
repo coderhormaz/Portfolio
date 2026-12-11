@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { pageAlternates, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { profile, education } from "@/data/portfolio";
+import { chainAgentStudy, techShalaStudy } from "@/data/case-studies";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Get to know Hormaz Daruwala, a Mumbai full-stack developer. Explore his work on Next.js platforms, TechShala and ChainAgent, plus his official profiles.",
-  alternates: pageAlternates("/about"),
-};
+export const metadata = pageMetadata("/about", ABOUT_TITLE, ABOUT_DESCRIPTION);
 
 export default function AboutPage() {
   const profilePageJsonLd = {
@@ -33,7 +28,7 @@ export default function AboutPage() {
       <p className="mt-3 leading-relaxed text-white/70">
         Hormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India,
         who builds web platforms with Next.js, TypeScript and PostgreSQL. At Vidyalankar
-        Polytechnic, he built TechShala’s student platform, including tools for managing
+        Polytechnic, he helped build TechShala’s student platform, including tools for managing
         events, attendance and teams. His Web3 work includes ChainAgent, a team project
         built at ETHMumbai 2026.
       </p>
@@ -48,19 +43,16 @@ export default function AboutPage() {
       </p>
       <h2 className="mt-8 text-2xl font-bold">What did I build for TechShala?</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        I built the web platform for Vidyalankar Polytechnic’s student technology committee.
-        It includes public event pages and an admin dashboard for events, teams and roles.
-        My work also covered college email verification, role-based access, attendance APIs
-        and certificate verification. See{" "}
-        <a className="underline" href="https://techshala.vpt.edu.in/developer">TechShala’s developer credits</a>.
+        I worked with the TechShala Committee to build Vidyalankar Polytechnic’s student platform,
+        including events, an admin dashboard and attendance tools. Read the{" "}
+        <Link className="underline" href={techShalaStudy.path}>TechShala case study</Link>.
       </p>
       <h2 className="mt-8 text-2xl font-bold">How does ChainAgent use ENS and x402?</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        ChainAgent is a hackathon prototype for charging per AI request. The team used ENS to
-        help buyers find a provider and its pricing, and x402 to request payment in USDC.
-        The{" "}<a className="underline" href="https://github.com/coderhormaz/chainagent-marketplace">source repository</a>{" "}
-        documents payment verification on Base Sepolia. The project earned an{" "}
-        <a className="underline" href="https://devfolio.co/projects/creditfloweth-4b13">Ethereum Name Service pool prize at ETHMumbai 2026</a>.
+        Our ETHMumbai 2026 team used ENS to help clients find providers and x402 to request
+        per-query USDC payments. The{" "}
+        <Link className="underline" href={chainAgentStudy.path}>ChainAgent case study</Link>{" "}
+        explains the Base Sepolia payment flow and the team’s ENS pool prize.
       </p>
       <h2 className="mt-8 text-2xl font-bold">Education</h2>
       <ul className="mt-3 space-y-2 text-white/70">

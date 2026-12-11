@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: "What production experience does he have?",
-    a: "Hormaz built TechShala’s student platform for Vidyalankar Polytechnic, including event tools, role-based access and an admin dashboard. At AISkool, he worked on authentication, backend APIs and a migration from Supabase to self-hosted PostgreSQL. His client work also includes booking, eCommerce and content management.",
+    a: "Hormaz worked with the TechShala Committee to build Vidyalankar Polytechnic’s student platform, including event tools, role-based access and an admin dashboard. At AISkool, he worked on authentication, backend APIs and a migration from Supabase to self-hosted PostgreSQL. His client work also includes booking, eCommerce and content management.",
   },
   {
     q: "What is his Web3 and AI experience?",

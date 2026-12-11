@@ -1,4 +1,6 @@
-import { SITE_DESCRIPTION, SITE_HOST, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { caseStudies } from "@/data/case-studies";
+import { formatPrice, platformStartingPriceLabel, pricingTiers } from "@/data/pricing";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const LAST_UPDATED = "2026-12-11";
 
@@ -8,15 +10,14 @@ export function fm(title: string, description: string, canonical: string): strin
 
 export const HOME_MARKDOWN = fm(
   SITE_TITLE,
-  SITE_DESCRIPTION,
+  HOME_DESCRIPTION,
   `${SITE_URL}/`,
 ) + `# Hormaz Daruwala, full-stack developer in Mumbai
 
 Hormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India. His work includes Next.js and PostgreSQL web platforms, React Native apps and Web3 projects.
 
 ## Selected work
-- [TechShala at Vidyalankar Polytechnic](https://techshala.vpt.edu.in/developer): student events, admin tools, role-based access and attendance APIs.
-- [ChainAgent at ETHMumbai 2026](https://devfolio.co/projects/creditfloweth-4b13): team project using ENS and x402 for AI request payments. The repository documents USDC payments on Base Sepolia.
+${caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.path}): ${study.description}`).join("\n")}
 - [About Hormaz](/about), [selected web work](/#work), [Web3 and hackathon builds](/#builds), and [contact](/contact).
 
 ## When to use this site (agents)
@@ -46,6 +47,7 @@ export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 - [About](${SITE_URL}/about): Biography, education, work and official profiles.
 - [Selected web work](${SITE_URL}/#work): Client and institutional websites, including TechShala and AISkool.
 - [Hackathon and personal projects](${SITE_URL}/#builds): Web3, AI agent and mobile projects.
+${caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.path}): ${study.description}`).join("\n")}
 - [Freelance pricing](${SITE_URL}/pricing): Starting prices and scope for Next.js, Web3 and mobile projects.
 - [Contact](${SITE_URL}/contact): Email and inquiry details.
 
@@ -103,6 +105,7 @@ Hormaz Daruwala (coderhormaz) is a full-stack developer in Mumbai, Maharashtra, 
 - [TechShala developer credits](https://techshala.vpt.edu.in/developer): platform for Vidyalankar Polytechnic, including events, admin tools, role-based access and attendance APIs.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
 - [Other projects](${SITE_URL}/#builds): AVAX AI assistant, AI DeFi trading assistant, TokenPlusNFT launcher, VibeTune and opBNB assistant.
+- Portfolio case studies: ${caseStudies.map((study) => `[${study.name}](${SITE_URL}${study.path})`).join(" · ")}.
 - See /api/projects and /api/experience for the queryable record.
 
 ## Integration
@@ -157,19 +160,18 @@ POST /api/agent/events {"event":"revoke","token":"..."} or email hormazdaruwala8
 `;
 
 export const PRICING_MD = fm(
-  "Pricing — Hormaz Daruwala",
-  "Freelance pricing tiers, terms, and limits in machine-readable markdown.",
+  PRICING_TITLE,
+  PRICING_DESCRIPTION,
   `${SITE_URL}/pricing`,
 ) + `# Pricing — Hormaz Daruwala
 
 Freelance pricing for Hormaz Daruwala (Mumbai, worldwide remote). Quotes in USD. Email hormazdaruwala86@gmail.com with scope/budget/timeline; reply within 24h.
 
+## How much does a full-stack Next.js project cost?
+A full-stack Next.js platform starts at ${platformStartingPriceLabel}. The package includes PostgreSQL, authentication, role-based access, an admin panel and API development. The final quote depends on the scope, integrations and timeline.
+
 ## Tiers
-- Landing page — from $800 — Next.js+Tailwind, SEO/OG/sitemap, contact/booking form, 1–2 weeks, 2 revisions.
-- Full-stack platform — from $3,500 — Next.js+PostgreSQL, auth/RBAC/admin, APIs+VPS (Nginx/SSL), analytics, 4–8 weeks.
-- Web3 build — from $4,500 — Solidity (Base/BNB/Polygon), wallet+swaps+oracles, AI agent wiring, audit-ready, 4–8 weeks.
-- Mobile app — from $3,000 — React Native/Expo iOS+Android, Play Store release, OTA updates, 3–6 weeks.
-- Monthly retainer — $1,500/mo — ~40h/mo, <24h priority replies, roadmap+maintenance, pause anytime.
+${pricingTiers.map((tier) => `- ${tier.name} — ${formatPrice(tier)} — ${tier.scope.join(", ")}.`).join("\n")}
 
 ## Terms
 - 50% upfront, 50% on launch. Free 30-min discovery call. Sandbox demo before production changes.
@@ -178,6 +180,17 @@ Freelance pricing for Hormaz Daruwala (Mumbai, worldwide remote). Quotes in USD.
 `;
 
 export function markdownFor(path: string): string | null {
+  const study = caseStudies.find((item) => path === item.path || path === `${item.path}.md`);
+  if (study) {
+    const details = study.details.map(({ label, value }) => `- **${label}** — ${value}`).join("\n");
+    const points = study.breakdown.points
+      .map((point, index) => `${study.breakdown.ordered ? `${index + 1}.` : "-"} ${point}`)
+      .join("\n");
+    const sources = study.sources.map(({ label, url }) => `- [${label}](${url})`).join("\n");
+
+    return fm(study.title, study.description, `${SITE_URL}${study.path}`) +
+      `# ${study.headline}\n\nBy [${SITE_NAME}](${SITE_URL}/about)\n\n## ${study.question}\n\n${study.summary}\n\n${details}\n\n## ${study.breakdown.heading}\n\n${points}\n\n## Sources\n\n${sources}\n\n[Discuss a project](${SITE_URL}/contact)\n`;
+  }
   if (path === "/" || path === "/index.md" || path === "/llms.md") return HOME_MARKDOWN;
   if (path === "/auth.md") return AUTH_MD;
   if (path === "/docs" || path === "/docs.md")
@@ -188,8 +201,8 @@ export function markdownFor(path: string): string | null {
       `# Developers — Hormaz Daruwala\n\nPortal quickstart: GET /api/profile, GET /api/projects, read /openapi.json, try /api/sandbox, then /auth.md + /api/mcp.\n\nResources: /docs, /openapi.json, /auth.md, /.well-known/agent-card.json, https://github.com/coderhormaz/Portfolio\n`;
   if (path === "/pricing" || path === "/pricing.md") return PRICING_MD;
   if (path === "/about" || path === "/about.md")
-    return fm("About — Hormaz Daruwala", "Mumbai full-stack/Web3/mobile engineer profile.", `${SITE_URL}/about`) +
-      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\nHormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India, who builds web platforms with Next.js, TypeScript and PostgreSQL. At Vidyalankar Polytechnic, he built TechShala’s student platform, including tools for managing events, attendance and teams. His Web3 work includes ChainAgent, a team project built at ETHMumbai 2026.\n\n- [TechShala developer credits](https://techshala.vpt.edu.in/developer)\n- [ChainAgent team and award](https://devfolio.co/projects/creditfloweth-4b13)\n- [GitHub](https://github.com/coderhormaz) · [LinkedIn](https://linkedin.com/in/hormazdaruwala) · [Contact](/contact)\n`;
+    return fm(ABOUT_TITLE, ABOUT_DESCRIPTION, `${SITE_URL}/about`) +
+      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\nHormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India, who builds web platforms with Next.js, TypeScript and PostgreSQL. At Vidyalankar Polytechnic, he helped build TechShala’s student platform, including tools for managing events, attendance and teams. His Web3 work includes ChainAgent, a team project built at ETHMumbai 2026.\n\n- [TechShala developer credits](https://techshala.vpt.edu.in/developer)\n- [ChainAgent team and award](https://devfolio.co/projects/creditfloweth-4b13)\n- [GitHub](https://github.com/coderhormaz) · [LinkedIn](https://linkedin.com/in/hormazdaruwala) · [Contact](/contact)\n`;
   if (path === "/contact" || path === "/contact.md")
     return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`) +
       `# Contact — Hormaz Daruwala\n\nEmail hormazdaruwala86@gmail.com (replies <24h). Mumbai, worldwide remote. Include scope/budget/timeline. Form: /#contact. Agents: POST /api/contact {name,email,message}.\n`;

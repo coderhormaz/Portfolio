@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, ArrowUpRight, Medal } from "lucide-react";
 import { personalProjects, hackathons, posterFor, type Project } from "@/data/portfolio";
@@ -179,6 +180,11 @@ function BuildCard({
             </span>
           ))}
         </div>
+        {p.caseStudy && (
+          <Link href={p.caseStudy} className="relative z-20 mt-4 inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-accent-soft underline underline-offset-4 hover:text-white">
+            Read case study <ArrowUpRight aria-hidden="true" className="size-4" />
+          </Link>
+        )}
       </div>
 
       {/* stretched trigger: the whole card opens the case study */}

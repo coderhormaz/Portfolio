@@ -1,4 +1,5 @@
 import { SITE_HOST } from "@/lib/site";
+import { chainAgentStudy, techShalaStudy, type CaseStudy } from "@/data/case-studies";
 
 export const profile = {
   name: "Hormaz Daruwala",
@@ -111,8 +112,9 @@ export type Project = {
   subtitle: string;
   description: string;
   tags: string[];
-  /** live deployment */
+  /** Project website or submission */
   link?: string;
+  caseStudy?: CaseStudy["path"];
   /** source repository */
   repo?: string;
   linkLabel?: string;
@@ -278,14 +280,15 @@ export const clientProjects: Project[] = [
     ],
   },
   {
-    title: "Techshala Platform",
+    title: "TechShala Platform",
     subtitle: "College developer ecosystem",
     description:
-      "10-module admin platform: events, users, leaderboard, freelance module, VAC learning tracks, showcase and RBAC.",
+      "Public event pages and an admin platform for event organisers, with role-based access, attendance tracking and certificate verification.",
     tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
     link: "https://techshala.vpt.edu.in",
     linkLabel: "techshala.vpt.edu.in",
-    year: "2025",
+    caseStudy: techShalaStudy.path,
+    year: "2025–2026",
     role: "IT Department Head · architect",
     highlights: [
       "Architected a 10-module admin platform covering the full college developer lifecycle.",
@@ -306,14 +309,14 @@ export const personalProjects: Project[] = [
     subtitle: "ETHMumbai 2026 · ENS pool prize",
     description:
       "A team hackathon project using ENS for provider discovery and x402 for pay-per-query USDC payments on Base Sepolia.",
-    tags: ["Base Sepolia", "USDC", "x402", "ENS", "TypeScript", "Next.js"],
-    image: "/decentralised-ai-agent-marketplace.png",
+    tags: ["Base Sepolia", "USDC", "x402", "ENS", "TypeScript", "Express"],
     award: "bounty",
     featured: true,
     year: "2026",
-    role: "Full-stack · smart contracts · payments",
-    link: "https://decentralised-ai-agent-marketplace.vercel.app/",
-    linkLabel: "Live demo",
+    role: "Code Blockerz team member",
+    link: "https://devfolio.co/projects/creditfloweth-4b13",
+    linkLabel: "Team and prize",
+    caseStudy: chainAgentStudy.path,
     repo: "https://github.com/coderhormaz/chainagent-marketplace",
     highlights: [
       "The team used x402 to request a USDC payment for each AI query.",

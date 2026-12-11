@@ -1,18 +1,13 @@
 import { SITE_URL } from "@/lib/site";
+import { priceSpecification, pricingTiers } from "@/data/pricing";
 
 export async function GET() {
-  const lines = [
-    { name: "Landing page", price: "from $800" },
-    { name: "Full-stack platform", price: "from $3,500" },
-    { name: "Web3 build", price: "from $4,500" },
-    { name: "Mobile app", price: "from $3,000" },
-    { name: "Monthly retainer", price: "$1,500/mo" },
-  ].map((t) =>
+  const lines = pricingTiers.map((tier) =>
     JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Offer",
-      name: t.name,
-      priceSpecification: { "@type": "PriceSpecification", price: t.price, priceCurrency: "USD" },
+      name: tier.name,
+      priceSpecification: priceSpecification(tier),
       url: `${SITE_URL}/pricing`,
     }),
   );
