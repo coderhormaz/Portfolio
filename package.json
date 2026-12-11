@@ -50,8 +50,5 @@
     "vite": "^8.3.0",
     "vite-css-modules": "^1.16.1"
   },
-  "type": "module",
-  "allowScripts": {
-    "workerd@1.20261208.1": true
-  }
+  "type": "module"
 }

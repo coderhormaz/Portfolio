@@ -47,7 +47,7 @@ Instructions for AI coding agents working in this repo.
 
 - Cloudflare target runs via vinext: `vite.config.ts` + `cloudflare.config.ts`
   (new `cf` config — there is intentionally no `wrangler.*`). Worker name is
-  `hormazdaruwala-portfolio` and must match the Worker connected in the
+  `portfolio` and must match the Worker connected in the
   dashboard. Cache is Response Store self-contained (no auxiliary Worker);
   images use the Cloudflare Images binding.
 - Workers Builds (git-push deploys) settings, set in the dashboard:

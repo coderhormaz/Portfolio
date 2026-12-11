@@ -41,7 +41,7 @@ npm run start
 The site also deploys to Cloudflare Workers via [vinext](https://vinext.dev),
 which builds the same Next.js app (`src/app`, `next.config.ts`, `src/proxy.ts`
 included) for the Workers runtime. Config lives in `cloudflare.config.ts`
-(Worker name `hormazdaruwala-portfolio`, self-contained Response Store cache,
+(Worker name `portfolio`, self-contained Response Store cache,
 Images binding) and `vite.config.ts`. The Next.js/Vercel path above is
 unchanged.
 
@@ -62,7 +62,7 @@ automatically on first deploy.
 ### Automatic deploys on push (Workers Builds)
 
 In the Cloudflare dashboard, connect this GitHub repo to the
-`hormazdaruwala-portfolio` Worker (Workers & Pages → that Worker →
+`portfolio` Worker (Workers & Pages → that Worker →
 Settings → Build) and set:
 
 | Setting | Value |
@@ -74,7 +74,10 @@ Settings → Build) and set:
 Every push to the production branch then builds and deploys automatically;
 other branches get Preview deployments. The Worker connected in the dashboard
 must have the same name as in `cloudflare.config.ts`
-(`hormazdaruwala-portfolio`), since the deploy command targets that name.
+(`portfolio`), since the deploy command targets that name. (Workers Builds
+overrides the Worker name with the connected Worker's name, and the Response
+Store Durable Object binding references its class by script name — a mismatch
+fails the deploy with API error 10061.)
 
 Notes:
 
