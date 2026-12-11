@@ -13,6 +13,7 @@ export default defineConfig({
   worker: defineWorker({
     ...cache,
     name: "portfolio",
+    domains: ["hormazdaruwala.com", "www.hormazdaruwala.com"],
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-11",
     assets: {

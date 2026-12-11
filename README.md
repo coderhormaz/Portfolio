@@ -82,14 +82,13 @@ fails the deploy with API error 10061.)
 Notes:
 
 - The Next.js and Workers builds both default to `https://hormazdaruwala.com`
-  in `src/lib/site.ts`. Attach the apex to the `portfolio` Worker under
-  Settings → Domains & Routes. Remove any stale production override for
-  `NEXT_PUBLIC_SITE_URL`.
+  in `src/lib/site.ts`. The Worker config attaches the apex and `www` as
+  Custom Domains so all routes and static assets reach `portfolio`. Remove
+  any stale production override for `NEXT_PUBLIC_SITE_URL`.
 - Requests reaching the app on the legacy Vercel hosts or
   `www.hormazdaruwala.com` receive a permanent redirect that preserves
   the path and query. The legacy Vercel deployment must be active to
-  serve its redirects. Route `www` to the Worker or configure the
-  equivalent redirect at Cloudflare.
+  serve its redirects.
 - No file in `public/` may exceed 25 MiB (Workers Static Assets limit).
 - `vinext build` rewrites `.next/types/routes.d.ts`; run `npm run build`
   (Next.js) after it before a standalone `npx tsc --noEmit`.
