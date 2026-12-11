@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, Children, type ReactNode, type MouseEvent } from "react";
+import { useRef, Children, type ReactNode, type MouseEvent } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -29,7 +29,6 @@ export function Reveal({
     </motion.div>
   );
 }
-
 /** Masked line reveal for big headlines (explicit inView wiring — robust under smooth scrollers) */
 export function Lines({ lines, className = "", delay = 0 }: { lines: ReactNode[]; className?: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -143,30 +142,5 @@ export function Magnetic({ children, strength = 0.25, className = "" }: { childr
     <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className={`inline-block transition-transform duration-300 ease-out will-change-transform ${className}`}>
       {children}
     </div>
-  );
-}
-
-export function CountUp({ to, suffix = "", duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / (duration * 1000));
-      const eased = 1 - Math.pow(1 - p, 4);
-      setVal(Math.round(eased * to));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, to, duration]);
-  return (
-    <span ref={ref}>
-      {val}
-      {suffix}
-    </span>
   );
 }

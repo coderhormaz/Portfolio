@@ -1,3 +1,5 @@
+import { SITE_HOST } from "@/lib/site";
+
 export const profile = {
   name: "Hormaz Daruwala",
   initials: "HD",
@@ -9,21 +11,22 @@ export const profile = {
     "Mobile App Developer",
   ],
   tagline:
-    "5+ years building high-impact web apps, blockchain systems and mobile experiences. 15+ hackathons, 1 first-place win, an ETH Mumbai bounty, and an app published on Google Play.",
+    "4+ years building web apps, blockchain systems and mobile experiences. 20+ hackathons, 1 first-place win, an ETH Mumbai bounty, and an app published on Google Play.",
   email: "hormazdaruwala86@gmail.com",
   phone: "+91 9082920942",
   location: "Mumbai, India",
-  portfolio: "hormazdaruwala.vercel.app",
+  portfolio: SITE_HOST,
   github: "https://github.com/coderhormaz",
   linkedin: "https://linkedin.com/in/hormazdaruwala",
+  devfolio: "https://devfolio.co/@Hormaz",
   availability: "Open to freelance & full-time",
   resume: "/Hormaz_Resume.pdf",
   resumeLabel: "Hormaz_Daruwala_Resume.pdf",
 };
 
 export const stats = [
-  { value: "5+", label: "Years shipping production code" },
-  { value: "15+", label: "Hackathons competed" },
+  { value: "4+", label: "Years of development experience" },
+  { value: "20+", label: "Hackathons competed" },
   { value: "2", label: "Major wins · 1st + ETH bounty" },
   { value: "10+", label: "Live client & Web3 launches" },
 ];
@@ -299,11 +302,11 @@ export const clientProjects: Project[] = [
 
 export const personalProjects: Project[] = [
   {
-    title: "Decentralised AI Agent Marketplace",
-    subtitle: "ETH Mumbai · Bounty Win",
+    title: "ChainAgent · Decentralised AI Agent Marketplace",
+    subtitle: "ETHMumbai 2026 · ENS pool prize",
     description:
-      "Pay-per-query micropayments in USDC on Base via x402, with ENS-powered agent discovery, no KYC and no subscriptions.",
-    tags: ["Base", "USDC", "x402", "ENS", "TypeScript", "Next.js"],
+      "A team hackathon project using ENS for provider discovery and x402 for pay-per-query USDC payments on Base Sepolia.",
+    tags: ["Base Sepolia", "USDC", "x402", "ENS", "TypeScript", "Next.js"],
     image: "/decentralised-ai-agent-marketplace.png",
     award: "bounty",
     featured: true,
@@ -311,16 +314,16 @@ export const personalProjects: Project[] = [
     role: "Full-stack · smart contracts · payments",
     link: "https://decentralised-ai-agent-marketplace.vercel.app/",
     linkLabel: "Live demo",
-    repo: "https://github.com/coderhormaz/Decentralised-AI-Agent-Marketplace",
+    repo: "https://github.com/coderhormaz/chainagent-marketplace",
     highlights: [
-      "Implemented the x402 pay-per-query flow so agents charge per request in USDC instead of forcing subscriptions.",
-      "ENS names resolve to agent endpoints, so discovery needs no central directory or KYC.",
-      "Deployed on Base for sub-cent fees, which keeps micropayments economically viable.",
+      "The team used x402 to request a USDC payment for each AI query.",
+      "ENS records help buyers find provider endpoints and pricing.",
+      "The source repository documents payment verification on the Base Sepolia testnet.",
     ],
     metrics: [
       { v: "USDC", l: "per-query settlement" },
-      { v: "Base", l: "settlement chain" },
-      { v: "Bounty", l: "ETH Mumbai" },
+      { v: "Base Sepolia", l: "settlement testnet" },
+      { v: "ENS pool prize", l: "ETHMumbai 2026" },
     ],
   },
   {

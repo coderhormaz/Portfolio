@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, SITE_HOST, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sandbox",
   description:
     "Hormaz Daruwala API sandbox: safe test endpoints, try-it examples, rate limits, and how to exercise the API without side effects.",
-  alternates: {
-    canonical: `${SITE_URL}/sandbox`,
-    types: { "text/markdown": `${SITE_URL}/sandbox.md` },
-  },
+  alternates: pageAlternates("/sandbox"),
 };
 
 export default function SandboxPage() {
@@ -20,7 +17,7 @@ export default function SandboxPage() {
       </p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Sandbox / test environment</h1>
       <p className="mt-4 leading-relaxed text-white/60">
-        Every read endpoint on hormazdaruwala.vercel.app is safe to call:
+        Every read endpoint on {SITE_HOST} is safe to call:
         no auth, no side effects, demo rate limit of 60 requests per
         minute advertised via RateLimit headers. Writes are sandbox-safe
         by design: POST /api/contact only validates and returns 202 with
@@ -35,20 +32,20 @@ export default function SandboxPage() {
       <h2 className="mt-10 text-2xl font-bold">Try it</h2>
       <pre className="mt-3 overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-4 font-mono text-xs text-white/70">
 {`# safe reads
-curl https://hormazdaruwala.vercel.app/api/profile
-curl "https://hormazdaruwala.vercel.app/api/projects?q=ai&limit=5"
+curl ${SITE_URL}/api/profile
+curl "${SITE_URL}/api/projects?q=ai&limit=5"
 
 # sandbox-safe write: validates, returns 202 + job_id + Location
-curl -i -X POST https://hormazdaruwala.vercel.app/api/contact \\
+curl -i -X POST ${SITE_URL}/api/contact \\
   -H 'Content-Type: application/json' \\
   -H 'Idempotency-Key: demo-001' \\
   -d '{"name":"Ada","email":"ada@example.com","message":"Freelance Next.js build, Q1 timeline"}'
 
 # poll the job
-curl https://hormazdaruwala.vercel.app/api/jobs/<job_id>
+curl ${SITE_URL}/api/jobs/<job_id>
 
 # self-serve demo key for gated endpoints
-curl -X POST https://hormazdaruwala.vercel.app/api/agent/key \\
+curl -X POST ${SITE_URL}/api/agent/key \\
   -H 'Content-Type: application/json' -d '{}'`}
       </pre>
       <p className="mt-6 text-white/60">

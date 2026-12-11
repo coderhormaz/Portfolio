@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "API Docs",
   description:
-    "Hormaz Daruwala API documentation: authentication, endpoints, example requests, errors, sandbox, and MCP for hormazdaruwala.vercel.app.",
-  alternates: {
-    canonical: `${SITE_URL}/docs`,
-    types: { "text/markdown": `${SITE_URL}/docs.md` },
-  },
+    "Hormaz Daruwala API documentation: authentication, endpoints, example requests, errors, sandbox, and MCP.",
+  alternates: pageAlternates("/docs"),
 };
 
 const endpoints = [
@@ -36,7 +33,7 @@ export default function DocsPage() {
       <p className="mt-4 leading-relaxed text-white/60">
         The Hormaz Daruwala portfolio exposes a public read-only REST API
         plus MCP and NLWeb surfaces. Base URL is{" "}
-        <code>https://hormazdaruwala.vercel.app</code>. Authentication is
+        <code>{SITE_URL}</code>. Authentication is
         not required for reads; authenticated entry points return a
         spec-shaped <code>401 + WWW-Authenticate</code> hint pointing at
         RFC 9728 protected-resource metadata. Every error is structured
@@ -57,12 +54,12 @@ export default function DocsPage() {
       </div>
       <h2 className="mt-10 text-2xl font-bold">Example requests</h2>
       <pre className="mt-3 overflow-x-auto rounded-2xl border border-white/10 bg-black/40 p-4 font-mono text-xs text-white/70">
-{`curl https://hormazdaruwala.vercel.app/api/profile
-curl "https://hormazdaruwala.vercel.app/api/projects?type=personal&q=ai"
-curl -X POST https://hormazdaruwala.vercel.app/api/contact \\
+{`curl ${SITE_URL}/api/profile
+curl "${SITE_URL}/api/projects?type=personal&q=ai"
+curl -X POST ${SITE_URL}/api/contact \\
   -H 'Content-Type: application/json' \\
   -d '{"name":"Ada","email":"ada@example.com","message":"Freelance Next.js build, Q1 timeline"}'
-curl -X POST https://hormazdaruwala.vercel.app/ask \\
+curl -X POST ${SITE_URL}/ask \\
   -H 'Content-Type: application/json' \\
   -d '{"q":"What Web3 work has Hormaz shipped?"}'`}
       </pre>

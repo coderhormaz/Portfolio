@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, SITE_HOST } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "Privacy policy for hormazdaruwala.vercel.app: what data is collected, how contact inquiries are used, cookies, analytics, and contact details.",
-  alternates: {
-    canonical: `${SITE_URL}/privacy`,
-    types: { "text/markdown": `${SITE_URL}/privacy.md` },
-  },
+    "Privacy policy: what data is collected, how contact inquiries are used, cookies, analytics, and contact details.",
+  alternates: pageAlternates("/privacy"),
 };
 
 export default function PrivacyPage() {
@@ -17,7 +14,7 @@ export default function PrivacyPage() {
       <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">Privacy · Hormaz Daruwala</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Privacy policy</h1>
       <p className="mt-4 leading-relaxed text-white/60">
-        This portfolio at hormazdaruwala.vercel.app collects the minimum
+        This portfolio at {SITE_HOST} collects the minimum
         data needed to operate: contact inquiries you submit (name, email,
         message) are used solely to respond to your project or hiring
         inquiry and are never sold or shared with third parties except the

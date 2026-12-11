@@ -1,6 +1,4 @@
-import { SITE_URL } from "@/lib/site";
-
-const PUBLISHER = "hormazdaruwala.vercel.app";
+import { SITE_HOST as PUBLISHER, SITE_URL } from "@/lib/site";
 
 function trust() {
   return {
@@ -144,7 +142,7 @@ export async function GET() {
     site: SITE_URL,
     name: "Hormaz Daruwala Portfolio ARD catalog",
     description:
-      "Agentic Resource Discovery catalog for hormazdaruwala.vercel.app: MCP servers, agent card, skills, APIs.",
+      `Agentic Resource Discovery catalog for ${PUBLISHER}: MCP servers, agent card, skills, APIs.`,
     entries: entries(),
   });
 }

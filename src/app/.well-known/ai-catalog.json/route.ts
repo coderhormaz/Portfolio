@@ -1,6 +1,4 @@
-import { SITE_URL } from "@/lib/site";
-
-const PUBLISHER = "hormazdaruwala.vercel.app";
+import { SITE_HOST as PUBLISHER, SITE_URL } from "@/lib/site";
 
 /**
  * Strict AI Catalog (MCP discovery): specVersion + entries carrying only

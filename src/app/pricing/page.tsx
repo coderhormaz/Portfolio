@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, PERSON_ID, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Freelance Next.js Pricing",
   description:
-    "Hormaz Daruwala freelance pricing: landing pages, full-stack Next.js platforms, Web3 builds, mobile apps, and monthly retainers. Machine-readable pricing at /pricing.md.",
-  alternates: {
-    canonical: `${SITE_URL}/pricing`,
-    types: { "text/markdown": `${SITE_URL}/pricing.md` },
-  },
+    "See starting prices and scope for freelance Next.js platforms, landing pages, Web3 builds and mobile apps. Contact Hormaz Daruwala for a project quote.",
+  alternates: pageAlternates("/pricing"),
 };
 
 const tiers = [
@@ -20,6 +17,14 @@ const tiers = [
 ];
 
 export default function PricingPage() {
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Freelance Next.js, Web3 and mobile development",
+    provider: { "@id": PERSON_ID },
+    areaServed: "Worldwide",
+    url: `${SITE_URL}/pricing`,
+  };
   const offerJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -32,16 +37,17 @@ export default function PricingPage() {
         url: `${SITE_URL}/pricing`,
         priceSpecification: {
           "@type": "PriceSpecification",
-          price: t.price,
+          ...(t.p.startsWith("from ") ? { minPrice: t.price } : { price: t.price }),
           priceCurrency: "USD",
         },
-        seller: { "@type": "Person", name: "Hormaz Daruwala", url: SITE_URL },
+        seller: { "@id": PERSON_ID },
       },
     })),
   };
   return (
     <section className="mx-auto w-full max-w-4xl px-5 py-28 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -59,12 +65,12 @@ export default function PricingPage() {
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Freelance pricing</h1>
       <p className="mt-4 max-w-2xl leading-relaxed text-white/60">
         Transparent starting prices for freelance engagements with Hormaz
-        Daruwala, a Mumbai-based full-stack, Web3, and mobile engineer with
-        5+ years in production. Every engagement includes a written scope,
+        Daruwala, a Mumbai-based full-stack, Web3, and mobile developer.
+        Every engagement includes a written scope,
         weekly demos, and source handover. Final quotes depend on scope,
         integrations, and timeline — email{" "}
         <a className="underline" href="mailto:hormazdaruwala86@gmail.com">hormazdaruwala86@gmail.com</a>{" "}
-        or use the contact form with budget and timeline for a fixed quote
+        or <a className="underline" href="/contact">share your project scope</a> with budget and timeline for a fixed quote
         within 24 hours. Machine-readable pricing for agents lives at{" "}
         <a className="underline" href="/pricing.md">/pricing.md</a> and in the
         schema.org Offer data on this page.

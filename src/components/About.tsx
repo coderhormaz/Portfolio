@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { ArrowUpRight, Asterisk } from "lucide-react";
 import { education, profile } from "@/data/portfolio";
-import { CountUp, Reveal, SectionHead } from "./ui";
+import { Reveal, SectionHead } from "./ui";
 
 const services = [
   { n: "01", t: "Full-stack platforms", d: "Next.js, APIs, Postgres, auth & RBAC, admin systems that scale." },
@@ -16,10 +16,10 @@ const services = [
 ];
 
 const facts = [
-  { v: 5, s: "+", l: "Years shipping" },
-  { v: 15, s: "+", l: "Hackathons" },
-  { v: 4, s: "", l: "Roles led" },
-  { v: 10, s: "+", l: "Live launches" },
+  { value: "4+", label: "Years of development" },
+  { value: "20+", label: "Hackathons" },
+  { value: "4", label: "Roles led" },
+  { value: "10+", label: "Live launches" },
 ];
 
 export default function About() {
@@ -46,7 +46,7 @@ export default function About() {
             <Reveal>
               <p className="max-w-2xl text-[15px] sm:text-base lg:text-xl leading-relaxed text-white/60">
                 I&apos;m Hormaz, a Mumbai-based <span className="font-semibold text-white">full-stack developer</span> with{" "}
-                5+ years in production. I completed full-stack work at <span className="rounded-full bg-[#ece8de] px-2.5 py-0.5 text-black text-[0.9em]">AISkool</span>: auth
+                4+ years of development experience. I completed full-stack work at <span className="rounded-full bg-[#ece8de] px-2.5 py-0.5 text-black text-[0.9em]">AISkool</span>: auth
                 with RBAC, APIs from scratch, and a zero-loss Supabase to self-hosted Postgres migration on VPS. I headed
                 the IT department at Techshala and compete in hackathons across India.
               </p>
@@ -100,11 +100,11 @@ export default function About() {
               {/* facts */}
               <div className="grid grid-cols-2 gap-px bg-white/10">
                 {facts.map((f) => (
-                  <div key={f.l} className="bg-[#131313] px-5 py-4">
+                  <div key={f.label} className="bg-[#131313] px-5 py-4">
                     <p className="font-display text-2xl font-bold tracking-tight text-[#ff4d00]">
-                      <CountUp to={f.v} suffix={f.s} />
+                      {f.value}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">{f.l}</p>
+                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">{f.label}</p>
                   </div>
                 ))}
               </div>

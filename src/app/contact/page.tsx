@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, SITE_URL } from "@/lib/site";
 import { profile } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
     "Contact Hormaz Daruwala for freelance or full-time work: email, location, availability, and project inquiry details. Replies within 24 hours.",
-  alternates: {
-    canonical: `${SITE_URL}/contact`,
-    types: { "text/markdown": `${SITE_URL}/contact.md` },
-  },
+  alternates: pageAlternates("/contact"),
 };
 
 export default function ContactPage() {
@@ -39,7 +36,7 @@ export default function ContactPage() {
         you will get a concrete next step rather than a generic reply. He
         works from {profile.location} with clients worldwide and is
         currently {profile.availability.toLowerCase()}. An interactive
-        contact form with validation lives on the homepage at /#contact,
+        <Link className="underline" href="/#contact">contact form</Link> is available on the homepage,
         and agents can validate inquiries programmatically via POST
         /api/contact with name, email, and message fields.
       </p>

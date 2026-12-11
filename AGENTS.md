@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# AGENTS.md — Hormaz Daruwala Portfolio (hormazdaruwala.vercel.app)
+# AGENTS.md — Hormaz Daruwala Portfolio (hormazdaruwala.com)
 
 Instructions for AI coding agents working in this repo.
 

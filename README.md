@@ -81,14 +81,15 @@ fails the deploy with API error 10061.)
 
 Notes:
 
-- The canonical URL is still `https://hormazdaruwala.vercel.app`
-  (`src/lib/site.ts`). When you attach a custom domain on Cloudflare, set
-  `NEXT_PUBLIC_SITE_URL` accordingly in the Workers Builds variables.
-- `NEXT_PUBLIC_*` values are inlined at build time, as with Next.js.
+- The Next.js and Workers builds both default to `https://hormazdaruwala.com`
+  in `src/lib/site.ts`. Attach the apex to the `portfolio` Worker under
+  Settings → Domains & Routes. Remove any stale production override for
+  `NEXT_PUBLIC_SITE_URL`.
+- Requests reaching the app on the legacy Vercel hosts or
+  `www.hormazdaruwala.com` receive a permanent redirect that preserves
+  the path and query. The legacy Vercel deployment must be active to
+  serve its redirects. Route `www` to the Worker or configure the
+  equivalent redirect at Cloudflare.
 - No file in `public/` may exceed 25 MiB (Workers Static Assets limit).
 - `vinext build` rewrites `.next/types/routes.d.ts`; run `npm run build`
   (Next.js) after it before a standalone `npx tsc --noEmit`.
-
-## Notes
-
-- The live link previously listed for this site (portfolio-oyoj.vercel.app) currently returns a 404, so there's no Live Demo section here until the deployment is fixed / re-linked — the code in this repo is the current version of the site.

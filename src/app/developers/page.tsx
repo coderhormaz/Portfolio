@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { pageAlternates, SITE_HOST } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Developers",
   description:
-    "Hormaz Daruwala developer portal: public REST API, OpenAPI spec, MCP server, quickstart, sandbox, and agent auth for hormazdaruwala.vercel.app.",
-  alternates: {
-    canonical: `${SITE_URL}/developers`,
-    types: { "text/markdown": `${SITE_URL}/developers.md` },
-  },
+    "Hormaz Daruwala developer portal: public REST API, OpenAPI spec, MCP server, quickstart, sandbox, and agent auth.",
+  alternates: pageAlternates("/developers"),
 };
 
 export default function DevelopersPage() {
@@ -23,7 +20,7 @@ export default function DevelopersPage() {
       </h1>
       <p className="mt-4 leading-relaxed text-white/60">
         Everything an AI agent or developer needs to integrate with
-        hormazdaruwala.vercel.app: a public read-only REST API, a typed
+        {SITE_HOST}: a public read-only REST API, a typed
         OpenAPI specification, a Streamable HTTP MCP server, an NLWeb ask
         endpoint, sandbox documentation, and WorkOS auth.md agent
         authentication. No API key is needed for reads. All GET endpoints

@@ -8,10 +8,24 @@ import Skills from "@/components/Skills";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import { marqueeItems } from "@/data/portfolio";
+import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
 export default function Home() {
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    author: { "@id": PERSON_ID },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
+      />
       <Hero />
       <Marquee items={marqueeItems} />
       <About />
@@ -25,16 +39,6 @@ export default function Home() {
       <Skills />
       <Faq />
       <Contact />
-      {/* Agent entry points: public API + docs linked from homepage */}
-      <nav aria-label="Developer and agent resources" className="sr-only">
-        <a href="/docs">API documentation</a>
-        <a href="/developers">Developer portal</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/openapi.json">OpenAPI specification</a>
-        <a href="/llms.txt">Agent index (llms.txt)</a>
-        <a href="/auth.md">Agent auth</a>
-        <a href="https://github.com/coderhormaz/Portfolio">Source repo with AGENTS.md</a>
-      </nav>
       {/* Declarative WebMCP preview surface (programmatic registration lives in WebMCP.tsx).
           `hidden` keeps the tool markup in the DOM for scanners while removing it
           from the accessibility tree (no aria-hidden focusables). */}

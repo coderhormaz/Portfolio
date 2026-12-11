@@ -46,17 +46,17 @@ export default function Hero() {
             <div className={styles.identity}>
               <span>{profile.name}</span>
               <span className={styles.identityRule} aria-hidden="true" />
-              <span>Full-stack engineer</span>
+              <span>Next.js · PostgreSQL · Web3</span>
             </div>
 
             <h1 id="hero-title" className={styles.title}>
-              <span>I turn ideas</span>{" "}
-              <em>into software.</em>
+              <span>Full-stack developer</span>{" "}
+              <em>in Mumbai.</em>
             </h1>
 
             <p className={styles.description}>
-              I build web, mobile, and Web3 products, from the interface to the
-              infrastructure that runs them.
+              I build Next.js and PostgreSQL platforms with authentication and admin
+              tools, plus React Native apps and Web3 projects.
             </p>
 
             <div className={styles.actions}>
@@ -77,6 +77,7 @@ export default function Hero() {
             )}
 
             <div className={styles.links}>
+              <a href="/about">About Hormaz <ArrowUpRight size={15} aria-hidden="true" /></a>
               <a href={profile.resume} download={profile.resumeLabel}>
                 <FileText size={15} aria-hidden="true" /> Résumé
               </a>

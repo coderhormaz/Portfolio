@@ -7,35 +7,20 @@ import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import WebMCP from "@/components/WebMCP";
 import { PreloaderGate } from "@/components/Preloader";
-import { faqJsonLd } from "@/components/Faq";
-import { SITE_URL } from "@/lib/site";
+import { profile } from "@/data/portfolio";
+import { pageAlternates, PERSON_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hormaz Daruwala — Full-Stack, Web3 & Design Engineer",
+    default: SITE_TITLE,
     template: "%s | Hormaz Daruwala",
   },
-  description:
-    "Hormaz Daruwala — Mumbai full-stack developer (Next.js, Web3, mobile). 5+ years shipping production platforms. Open for freelance.",
-  keywords: [
-    "Hormaz Daruwala",
-    "Full Stack Developer Mumbai",
-    "Freelance Next.js Developer",
-    "Web3 Engineer India",
-    "Solidity Base Developer",
-    "React Native Developer",
-    "UI/UX Designer",
-  ],
+  description: SITE_DESCRIPTION,
   authors: [{ name: "Hormaz Daruwala", url: SITE_URL }],
   creator: "Hormaz Daruwala",
   publisher: "Hormaz Daruwala",
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: SITE_URL,
-    types: {
-      "text/markdown": `${SITE_URL}/index.md`,
-    },
-  },
+  alternates: pageAlternates("/"),
   robots: {
     index: true,
     follow: true,
@@ -47,13 +32,12 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Hormaz Daruwala — Engineer and Designer",
-    description:
-      "Production platforms, on-chain systems and apps with editorial-grade design.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
     url: SITE_URL,
     siteName: "Hormaz Daruwala",
-    locale: "en_US",
+    locale: "en_IN",
     images: [
       {
         url: `${SITE_URL}/og-image.jpg`,
@@ -65,9 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hormaz Daruwala — Full-Stack, Web3 & Design Engineer",
-    description:
-      "Production platforms, on-chain systems and apps with editorial-grade design.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [`${SITE_URL}/og-image.jpg`],
   },
   icons: {
@@ -130,14 +113,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Hormaz Daruwala",
-    url: SITE_URL,
-    description:
-      "Mumbai full-stack developer building Next.js platforms, Web3 apps and mobile products. 5+ years in production, 15+ hackathons, open for freelance and full-time roles.",
+    "@id": PERSON_ID,
+    name: profile.name,
+    alternateName: "coderhormaz",
+    url: `${SITE_URL}/about`,
+    description: SITE_DESCRIPTION,
     jobTitle: "Full-Stack Developer",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
     knowsAbout: [
@@ -146,29 +131,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "PostgreSQL",
       "Solidity",
       "React Native",
+      "AI agents",
       "UI/UX Design",
     ],
-    sameAs: [
-      "https://github.com/coderhormaz",
-      "https://linkedin.com/in/hormazdaruwala",
-    ],
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Hormaz Daruwala — Portfolio",
-    url: SITE_URL,
-    author: { "@type": "Person", name: "Hormaz Daruwala" },
-  };
-
-  const serviceJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Freelance Full-Stack, Web3 & Mobile Engineering",
-    provider: { "@type": "Person", name: "Hormaz Daruwala", url: SITE_URL },
-    areaServed: "Worldwide",
-    url: `${SITE_URL}/pricing`,
+    sameAs: [profile.github, profile.linkedin, profile.devfolio],
   };
 
   return (
@@ -184,24 +150,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c"),
           }}
         />
         <PreloaderGate>

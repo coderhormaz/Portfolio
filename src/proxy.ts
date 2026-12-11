@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { HOME_MARKDOWN, markdownFor, genericMarkdownFor } from "@/lib/markdown";
+import { genericMarkdownFor, markdownFor } from "@/lib/markdown";
+import { PAGE_MARKDOWN, PRODUCTION_SITE_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { SKILL_DOCS } from "@/lib/skills";
 
-const SITE = "https://hormazdaruwala.vercel.app";
 const BOT_UAS = [
   "gptbot",
   "claudebot",
@@ -15,28 +15,53 @@ const BOT_UAS = [
   "deepseekbot",
 ];
 
-function linkHeader(path: string): string {
-  const md = path.endsWith(".md") || path.endsWith(".txt") ? path : "/index.md";
-  return [
-    `</sitemap.xml>; rel="sitemap"`,
-    `<${md}>; rel="alternate"; type="text/markdown"`,
-    `<${SITE}/openapi.json>; rel="service-desc"`,
-    `<${SITE}/.well-known/api-catalog>; rel="service-desc"`,
-  ].join(", ");
-}
+const REDIRECT_HOSTS = new Set([
+  "hormaz.vercel.app",
+  "hormazdaruwala.vercel.app",
+  "www.hormazdaruwala.com",
+]);
+const markdownAlternates: Readonly<Record<string, string | undefined>> = PAGE_MARKDOWN;
+const htmlPagesByMarkdown = new Map<string, string>(
+  Object.entries(PAGE_MARKDOWN).map(([page, markdown]) => [markdown, page]),
+);
 
-function withLink(res: NextResponse, path: string): NextResponse {
-  res.headers.set("Link", linkHeader(path));
-  const vary = res.headers.get("Vary");
-  res.headers.set("Vary", vary ? `${vary}, Accept` : "Accept");
+function withDiscovery(res: NextResponse, path: string): NextResponse {
+  const links = [
+    `<${SITE_URL}/sitemap.xml>; rel="sitemap"`,
+    `<${SITE_URL}/openapi.json>; rel="service-desc"`,
+    `<${SITE_URL}/.well-known/api-catalog>; rel="service-desc"`,
+  ];
+  const markdown = markdownAlternates[path];
+  const html = htmlPagesByMarkdown.get(path);
+  if (markdown) links.push(`<${SITE_URL}${markdown}>; rel="alternate"; type="text/markdown"`);
+  if (html) links.push(`<${SITE_URL}${html}>; rel="canonical"`);
+  res.headers.set("Link", links.join(", "));
   return res;
 }
 
-function markdownResponse(body: string, status = 200): NextResponse {
-  const res = new NextResponse(body, { status });
-  res.headers.set("Content-Type", "text/markdown; charset=utf-8");
-  res.headers.set("Vary", "Accept");
-  return res;
+function markdownResponse(request: NextRequest, body: string, status = 200): NextResponse {
+  return new NextResponse(request.method === "HEAD" ? null : body, {
+    status,
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "private, no-store",
+      Vary: status === 404 ? "Accept, User-Agent" : "Accept",
+    },
+  });
+}
+
+function prefersMarkdown(accept: string): boolean {
+  let markdownQuality = 0;
+  let htmlQuality = 0;
+  for (const value of accept.toLowerCase().split(",")) {
+    const [type, ...parameters] = value.trim().split(";");
+    const quality = parameters.find((parameter) => /^\s*q\s*=/.test(parameter));
+    const weight = quality ? Number(quality.split("=")[1]?.trim()) : 1;
+    if (!(weight > 0 && weight <= 1)) continue;
+    if (type.trim() === "text/markdown") markdownQuality = Math.max(markdownQuality, weight);
+    if (type.trim() === "text/html") htmlQuality = Math.max(htmlQuality, weight);
+  }
+  return markdownQuality > 0 && markdownQuality >= htmlQuality;
 }
 
 function isBot(ua: string): boolean {
@@ -45,16 +70,11 @@ function isBot(ua: string): boolean {
 }
 
 const KNOWN_EXACT = new Set([
-  "/",
-  "/about",
-  "/contact",
-  "/privacy",
-  "/pricing",
-  "/docs",
-  "/developers",
+  ...Object.keys(PAGE_MARKDOWN),
+  ...Object.values(PAGE_MARKDOWN),
+  ...Object.keys(SKILL_DOCS).map((name) => `/skills/${name}.md`),
   "/ask",
   "/openapi.json",
-  "/plugin.json",
   "/schemamap.xml",
   "/sitemap.xml",
   "/robots.txt",
@@ -62,18 +82,11 @@ const KNOWN_EXACT = new Set([
   "/llms-full.txt",
   "/llms.md",
   "/auth.md",
-  "/pricing.md",
-  "/index.md",
   "/agents.md",
   "/agent.md",
   "/developer.md",
-  "/developers.md",
   "/api.md",
   "/skill.md",
-  "/docs.md",
-  "/about.md",
-  "/contact.md",
-  "/privacy.md",
   "/api",
   "/api/v1",
   "/v1",
@@ -89,13 +102,13 @@ const KNOWN_EXACT = new Set([
   "/api/batch",
   "/api/mcp",
   "/api/docs-mcp",
+  "/api/docs-mcp/server-card",
+  "/api/mcp/server-card",
   "/api/agent/identity",
   "/api/agent/claim",
   "/api/agent/events",
   "/api/agent/key",
   "/api/llms.txt",
-  "/sandbox",
-  "/sandbox.md",
   "/plugin.json",
   "/docs/llms.txt",
   "/developers/llms.txt",
@@ -117,109 +130,106 @@ const KNOWN_EXACT = new Set([
   "/feeds/pricing.jsonl",
 ]);
 
-function isKnown(path: string): boolean {
-  if (KNOWN_EXACT.has(path)) return true;
-  if (path.startsWith("/.well-known/")) return true;
-  if (path.startsWith("/api/") || path.startsWith("/api/v1/")) return true;
-  if (path.startsWith("/skills/")) return true;
-  if (path.startsWith("/feeds/")) return true;
-  if (path.endsWith(".md") || path.endsWith(".txt")) {
-    const base = path.replace(/\.md$/, "").replace(/\.txt$/, "");
-    if (KNOWN_EXACT.has(base) || KNOWN_EXACT.has(`${base}.md`)) return true;
-  }
-  if (path.startsWith("/_next/")) return true;
-  if (/\.(png|jpg|jpeg|svg|ico|mp4|pdf|webmanifest|xml|json)$/.test(path)) return true;
-  return false;
+function isDocumented(path: string): boolean {
+  return KNOWN_EXACT.has(path) ||
+    /^\/api\/(?:jobs\/[^/]+|v1\/(?:profile|projects|experience|contact|health|sandbox))$/.test(path);
 }
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl;
   const path = url.pathname;
-  const accept = request.headers.get("accept") || "";
-  const ua = request.headers.get("user-agent") || "";
-  const wantsMarkdown = accept.includes("text/markdown");
-  const bot = isBot(ua);
+  const host = request.headers.get("host")?.split(":")[0].toLowerCase() || url.hostname;
+  if (REDIRECT_HOSTS.has(host)) {
+    const destination = new URL(PRODUCTION_SITE_URL);
+    destination.pathname = path;
+    destination.search = url.search;
+    return NextResponse.redirect(destination, 308);
+  }
+  const canRead = request.method === "GET" || request.method === "HEAD";
+  const wantsMarkdown = canRead && prefersMarkdown(request.headers.get("accept") || "");
+
+  const notFound = () => withDiscovery(
+    markdownResponse(
+      request,
+      `# Not found\n\nSee the [agent index](${SITE_URL}/llms.txt), [docs](${SITE_URL}/docs), or [sitemap](${SITE_URL}/sitemap.xml).\n`,
+      404,
+    ),
+    path,
+  );
 
   // ?mode=agent on homepage -> structured machine-readable view
-  if (path === "/" && url.searchParams.get("mode") === "agent") {
+  if (canRead && path === "/" && url.searchParams.get("mode") === "agent") {
     const res = NextResponse.json({
-      site: SITE,
-      name: "Hormaz Daruwala — Full-Stack, Web3 & Design Engineer",
-      description:
-        "Mumbai engineer: Next.js platforms, Web3, mobile. 5+ yrs, 15+ hackathons, open freelance.",
-      api_base: `${SITE}/api`,
+      site: SITE_URL,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      api_base: `${SITE_URL}/api`,
       endpoints: {
-        profile: `${SITE}/api/profile`,
-        projects: `${SITE}/api/projects?type=client&q=next`,
-        experience: `${SITE}/api/experience`,
-        contact: `${SITE}/api/contact`,
-        health: `${SITE}/api/health`,
-        sandbox: `${SITE}/api/sandbox`,
-        mcp: `${SITE}/api/mcp`,
-        ask: `${SITE}/ask`,
+        profile: `${SITE_URL}/api/profile`,
+        projects: `${SITE_URL}/api/projects?type=client&q=next`,
+        experience: `${SITE_URL}/api/experience`,
+        contact: `${SITE_URL}/api/contact`,
+        health: `${SITE_URL}/api/health`,
+        sandbox: `${SITE_URL}/api/sandbox`,
+        mcp: `${SITE_URL}/api/mcp`,
+        ask: `${SITE_URL}/ask`,
       },
       authentication: {
         required_for_reads: false,
-        gated: [`${SITE}/api`, `${SITE}/api/v1`],
+        gated: [`${SITE_URL}/api`, `${SITE_URL}/api/v1`],
         hint: '401 + WWW-Authenticate: Bearer resource_metadata="<prm>"',
-        resource_metadata: `${SITE}/.well-known/oauth-protected-resource`,
-        walkthrough: `${SITE}/auth.md`,
+        resource_metadata: `${SITE_URL}/.well-known/oauth-protected-resource`,
+        walkthrough: `${SITE_URL}/auth.md`,
       },
       docs: {
-        llms: `${SITE}/llms.txt`,
-        full: `${SITE}/llms-full.txt`,
-        docs: `${SITE}/docs`,
-        developers: `${SITE}/developers`,
-        openapi: `${SITE}/openapi.json`,
-        pricing: `${SITE}/pricing.md`,
+        llms: `${SITE_URL}/llms.txt`,
+        full: `${SITE_URL}/llms-full.txt`,
+        docs: `${SITE_URL}/docs`,
+        developers: `${SITE_URL}/developers`,
+        openapi: `${SITE_URL}/openapi.json`,
+        pricing: `${SITE_URL}/pricing.md`,
       },
       auth: {
-        walkthrough: `${SITE}/auth.md`,
-        resource_metadata: `${SITE}/.well-known/oauth-protected-resource`,
-        authorization_server: `${SITE}/.well-known/oauth-authorization-server`,
+        walkthrough: `${SITE_URL}/auth.md`,
+        resource_metadata: `${SITE_URL}/.well-known/oauth-protected-resource`,
+        authorization_server: `${SITE_URL}/.well-known/oauth-authorization-server`,
         schemes: ["anonymous", "identity_assertion", "service_auth"],
       },
-      docs_portal: `${SITE}/developers`,
+      docs_portal: `${SITE_URL}/developers`,
       capabilities: ["profile.lookup", "projects.search", "contact.validate", "ask.answer", "mcp.tools"],
     });
-    res.headers.set("Vary", "Accept");
-    return withLink(res, path);
+    return withDiscovery(res, path);
   }
 
-  // Markdown negotiation on homepage (acceptmarkdown.com check)
-  if (path === "/" && wantsMarkdown) {
-    const res = markdownResponse(HOME_MARKDOWN);
-    return withLink(res, path);
-  }
-
-  // Bot-UA markdown serving on homepage
-  if (path === "/" && bot) {
-    const res = markdownResponse(HOME_MARKDOWN);
-    return withLink(res, path);
-  }
-
-  // Generic .md twin: every page (content, API, well-known) has a markdown twin.
-  // Unknown twins get a generated doc (200) so agents can always append .md.
-  if (path.endsWith(".md")) {
-    const base = path.replace(/\.md$/, "") || "/";
-    // Skill-md artifacts (digests in the v0.2.0 index are computed over these exact bytes)
-    if (base.startsWith("/skills/")) {
-      const doc = SKILL_DOCS[base.slice("/skills/".length)];
-      if (doc) return withLink(markdownResponse(doc), path);
+  const markdown = markdownAlternates[path];
+  if (markdown) {
+    if (wantsMarkdown) {
+      const doc = markdownFor(path);
+      if (doc) return withDiscovery(markdownResponse(request, doc), path);
     }
-    const md = markdownFor(path) || markdownFor(base === "" ? "/" : base) || genericMarkdownFor(path);
-    return withLink(markdownResponse(md), path);
+    const res = NextResponse.next();
+    res.headers.set("Vary", "Accept");
+    // Next can replace Vary while rendering App Router HTML. Revalidate cached
+    // HTML so a later explicit Markdown request can reach negotiation.
+    res.headers.set("Cache-Control", "no-cache");
+    return withDiscovery(res, path);
   }
 
-  // Agent-friendly 404 markdown for unknown paths
-  if (!isKnown(path) && (wantsMarkdown || bot)) {
-    return withLink(
-      markdownResponse(
-        `# Not found\n\n${path} does not exist on hormazdaruwala.vercel.app.\n\n- Agent index: ${SITE}/llms.txt\n- Docs: ${SITE}/docs\n- Sitemap: ${SITE}/sitemap.xml\n`,
-        404,
-      ),
-      path,
-    );
+  if (canRead && path.endsWith(".md") && !KNOWN_EXACT.has(path)) {
+    const base = path.slice(0, -3);
+    return isDocumented(base)
+      ? withDiscovery(markdownResponse(request, genericMarkdownFor(path)), path)
+      : notFound();
+  }
+
+  // Real API routes retain their JSON errors for every Accept header.
+  if (
+    canRead && !isDocumented(path) &&
+    !/^\/(?:api|\.well-known|feeds|_next)\//.test(path) &&
+    !/\.(?:css|js|mjs|png|webp|avif|jpg|jpeg|svg|ico|mp4|pdf|webmanifest|xml|json|woff2|glb|txt)$/.test(path) &&
+    (wantsMarkdown || isBot(request.headers.get("user-agent") || ""))
+  ) {
+    return notFound();
   }
 
   // JSON 405 (not HTML) for unsupported API methods
@@ -233,19 +243,24 @@ export function proxy(request: NextRequest) {
           code: "method_not_allowed",
           message: `Method ${request.method} is not supported on ${path}.`,
           hint: "Use GET for reads and POST for contact, batch, MCP, ask, and agent endpoints. See /docs.",
-          docs: `${SITE}/docs`,
+          docs: `${SITE_URL}/docs`,
         },
       },
       { status: 405 },
     );
     res.headers.set("Allow", "GET, POST, OPTIONS");
-    return withLink(res, path);
+    return withDiscovery(res, path);
   }
 
-  // Pass through + Link/Vary headers
-  return withLink(NextResponse.next(), path);
+  return withDiscovery(NextResponse.next(), path);
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|ico|mp4|pdf)$).*)"],
+  matcher: [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "(?:hormaz\\.vercel\\.app|hormazdaruwala\\.vercel\\.app|www\\.hormazdaruwala\\.com)" }],
+    },
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|ico|mp4|pdf)$).*)",
+  ],
 };

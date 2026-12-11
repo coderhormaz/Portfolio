@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { fm, LAST_UPDATED } from "@/lib/markdown";
 
-const SITE = "https://hormazdaruwala.vercel.app";
+import { SITE_URL as SITE } from "@/lib/site";
 
 function skillDoc(
   name: string,

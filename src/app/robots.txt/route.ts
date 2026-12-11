@@ -3,15 +3,8 @@ import { SITE_URL } from "@/lib/site";
 const BODY = `User-agent: *
 Allow: /
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
 User-agent: PerplexityBot
 Allow: /
 

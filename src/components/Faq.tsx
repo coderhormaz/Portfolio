@@ -13,27 +13,17 @@ const faqs = [
   },
   {
     q: "What production experience does he have?",
-    a: "5+ years shipping production code including the AISkool EdTech platform with RBAC auth and a zero-data-loss Supabase to self-hosted PostgreSQL migration, plus Techshala's 10-module college platform and live client sites with CMS, bookings and eCommerce.",
+    a: "Hormaz built TechShala’s student platform for Vidyalankar Polytechnic, including event tools, role-based access and an admin dashboard. At AISkool, he worked on authentication, backend APIs and a migration from Supabase to self-hosted PostgreSQL. His client work also includes booking, eCommerce and content management.",
   },
   {
     q: "What is his Web3 and AI experience?",
-    a: "ETH Mumbai bounty winner for a decentralised AI agent marketplace with USDC pay-per-query on Base via x402 and ENS discovery, plus AI trading agents on Polygon and opBNB, token and NFT launchers, and Gemini-powered natural-language blockchain operations.",
+    a: "Hormaz was part of the ChainAgent team at ETHMumbai 2026. The project earned an Ethereum Name Service pool prize and used ENS for provider discovery and x402 for per-request USDC payments on Base Sepolia. His other Web3 work includes wallet tools, token launchers and AI trading assistants.",
   },
   {
     q: "How do I contact Hormaz about a project?",
     a: `Email ${profile.email} directly or use the contact form with your scope, budget and timeline. Include links to anything similar you like and you will get a reply within 24 hours.`,
   },
 ];
-
-export const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
 
 export default function Faq() {
   return (

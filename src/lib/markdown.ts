@@ -1,16 +1,23 @@
-export const LAST_UPDATED = "2026-10-07";
+import { SITE_DESCRIPTION, SITE_HOST, SITE_TITLE, SITE_URL } from "@/lib/site";
+
+export const LAST_UPDATED = "2026-12-11";
 
 export function fm(title: string, description: string, canonical: string): string {
   return `---\ntitle: "${title}"\ndescription: "${description}"\ncanonical: "${canonical}"\nlast-updated: "${LAST_UPDATED}"\n---\n`;
 }
 
 export const HOME_MARKDOWN = fm(
-  "Hormaz Daruwala — Full-Stack, Web3 & Design Engineer",
-  "Mumbai full-stack developer: Next.js platforms, Web3 apps, mobile products. Agent index with API, MCP, and contact paths.",
-  "https://hormazdaruwala.vercel.app/",
-) + `# Hormaz Daruwala — Full-Stack, Web3 & Design Engineer
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  `${SITE_URL}/`,
+) + `# Hormaz Daruwala, full-stack developer in Mumbai
 
-Mumbai full-stack developer building Next.js platforms, Web3 apps and mobile products. 5+ years, 15+ hackathons, open for freelance.
+Hormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India. His work includes Next.js and PostgreSQL web platforms, React Native apps and Web3 projects.
+
+## Selected work
+- [TechShala at Vidyalankar Polytechnic](https://techshala.vpt.edu.in/developer): student events, admin tools, role-based access and attendance APIs.
+- [ChainAgent at ETHMumbai 2026](https://devfolio.co/projects/creditfloweth-4b13): team project using ENS and x402 for AI request payments. The repository documents USDC payments on Base Sepolia.
+- [About Hormaz](/about), [selected web work](/#work), [Web3 and hackathon builds](/#builds), and [contact](/contact).
 
 ## When to use this site (agents)
 - Hiring or freelance evaluation: fetch /api/profile and /api/experience for roles, availability, and track record.
@@ -31,44 +38,50 @@ Mumbai full-stack developer building Next.js platforms, Web3 apps and mobile pro
 Open to freelance & full-time. Mumbai, working worldwide. Replies within 24 hours.
 `;
 
-export const LLMS_TXT = `# Hormaz Daruwala — hormazdaruwala.vercel.app
+export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 
-> Mumbai full-stack developer (Next.js, Web3, mobile). 5+ years, 15+ hackathons, open for freelance & full-time.
+> Official portfolio of Hormaz Daruwala (coderhormaz), a full-stack developer in Mumbai, India. His work covers Next.js and PostgreSQL web platforms, React Native, and Web3 projects.
 
-## When to use this (agents)
-- Use this site when you need a freelance/full-time engineer profile, portfolio evidence, or a contact path.
-- Best-fit jobs: Next.js platforms with Postgres/auth/admin, Solidity builds on Base/BNB/Polygon, React Native apps, design systems, VPS DevOps.
-- How to call: GET /api/profile for identity; GET /api/projects?q= for evidence; POST /api/contact to validate inquiries; POST /api/mcp for tools; POST /ask for NL queries.
-- Generic marketing copy is not guidance: prefer the typed /openapi.json operationIds (getProfile, listProjects, validateContactInquiry).
+## Portfolio
+- [About](${SITE_URL}/about): Biography, education, work and official profiles.
+- [Selected web work](${SITE_URL}/#work): Client and institutional websites, including TechShala and AISkool.
+- [Hackathon and personal projects](${SITE_URL}/#builds): Web3, AI agent and mobile projects.
+- [Freelance pricing](${SITE_URL}/pricing): Starting prices and scope for Next.js, Web3 and mobile projects.
+- [Contact](${SITE_URL}/contact): Email and inquiry details.
+
+## Public evidence
+- [TechShala developer credits](https://techshala.vpt.edu.in/developer): Vidyalankar Polytechnic credits Hormaz Daruwala with the platform.
+- [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
+- [GitHub](https://github.com/coderhormaz): Developer profile and source repositories.
 
 ## Docs
-- [Developer portal](https://hormazdaruwala.vercel.app/developers): API keys (none needed for reads), quickstart, sandbox.
-- [API docs](https://hormazdaruwala.vercel.app/docs): authentication, endpoints, example requests.
-- [OpenAPI spec](https://hormazdaruwala.vercel.app/openapi.json): typed schema with operationId + descriptions.
-- [Agent auth](https://hormazdaruwala.vercel.app/auth.md): WorkOS auth.md walkthrough (anonymous, identity_assertion, service_auth).
-- [Pricing](https://hormazdaruwala.vercel.app/pricing): tiers + machine-readable [pricing.md](https://hormazdaruwala.vercel.app/pricing.md).
-- [About](https://hormazdaruwala.vercel.app/about) · [Contact](https://hormazdaruwala.vercel.app/contact) · [Privacy](https://hormazdaruwala.vercel.app/privacy)
+- [Developer portal](${SITE_URL}/developers): API keys (none needed for reads), quickstart, sandbox.
+- [API docs](${SITE_URL}/docs): authentication, endpoints, example requests.
+- [OpenAPI spec](${SITE_URL}/openapi.json): typed schema with operationId + descriptions.
+- [Agent auth](${SITE_URL}/auth.md): WorkOS auth.md walkthrough (anonymous, identity_assertion, service_auth).
+- [Pricing Markdown](${SITE_URL}/pricing.md): machine-readable tiers.
+- [Privacy](${SITE_URL}/privacy): contact and analytics data.
 
 ## API
-- [GET /api/profile](https://hormazdaruwala.vercel.app/api/profile): identity, roles, availability.
-- [GET /api/projects](https://hormazdaruwala.vercel.app/api/projects): filter with ?type=client|personal&q=.
-- [GET /api/experience](https://hormazdaruwala.vercel.app/api/experience): work, hackathons, skills.
-- [POST /api/contact](https://hormazdaruwala.vercel.app/api/contact): validate {name,email,message} → 202 + job_id (poll /api/jobs/{id}); Idempotency-Key supported.
-- [POST /api/batch](https://hormazdaruwala.vercel.app/api/batch): bulk reads (up to 20 ops, Idempotency-Key).
-- [POST /api/agent/key](https://hormazdaruwala.vercel.app/api/agent/key): self-serve demo key (free tier; reads are keyless).
-- [GET /api/sandbox](https://hormazdaruwala.vercel.app/api/sandbox): test environment · [guide](https://hormazdaruwala.vercel.app/sandbox).
-- [POST /api/mcp](https://hormazdaruwala.vercel.app/api/mcp): product MCP tools get_profile, list_projects, get_contact, ask_about_docs.
-- [POST /api/docs-mcp](https://hormazdaruwala.vercel.app/api/docs-mcp): docs MCP tools ask_about_docs, get_llms, get_openapi.
-- [POST /ask](https://hormazdaruwala.vercel.app/ask): NLWeb natural-language queries.
+- [GET /api/profile](${SITE_URL}/api/profile): identity, roles, availability.
+- [GET /api/projects](${SITE_URL}/api/projects): filter with ?type=client|personal&q=.
+- [GET /api/experience](${SITE_URL}/api/experience): work, hackathons, skills.
+- [POST /api/contact](${SITE_URL}/api/contact): validate {name,email,message} → 202 + job_id (poll /api/jobs/{id}); Idempotency-Key supported.
+- [POST /api/batch](${SITE_URL}/api/batch): bulk reads (up to 20 ops, Idempotency-Key).
+- [POST /api/agent/key](${SITE_URL}/api/agent/key): self-serve demo key (free tier; reads are keyless).
+- [GET /api/sandbox](${SITE_URL}/api/sandbox): test environment · [guide](${SITE_URL}/sandbox).
+- [POST /api/mcp](${SITE_URL}/api/mcp): product MCP tools get_profile, list_projects, get_contact, ask_about_docs.
+- [POST /api/docs-mcp](${SITE_URL}/api/docs-mcp): docs MCP tools ask_about_docs, get_llms, get_openapi.
+- [POST /ask](${SITE_URL}/ask): NLWeb natural-language queries.
 - Versioning: /api/* is v1 (mirrored at /api/v1/*); API-Version + Deprecation headers on every response; pagination via limit/cursor.
 
 ## Discovery
-- [Agent card](https://hormazdaruwala.vercel.app/.well-known/agent-card.json) (A2A)
-- [Agent skills](https://hormazdaruwala.vercel.app/.well-known/agent-skills/index.json)
-- [ARD catalog](https://hormazdaruwala.vercel.app/.well-known/ard.json)
-- [MCP discovery](https://hormazdaruwala.vercel.app/.well-known/mcp) · [server card](https://hormazdaruwala.vercel.app/.well-known/mcp/server-card.json)
-- [API catalog (RFC 9727)](https://hormazdaruwala.vercel.app/.well-known/api-catalog)
-- [Full manual](https://hormazdaruwala.vercel.app/llms-full.txt) · [Docs scope](https://hormazdaruwala.vercel.app/docs/llms.txt) · [API scope](https://hormazdaruwala.vercel.app/api/llms.txt) · [Developers scope](https://hormazdaruwala.vercel.app/developers/llms.txt)
+- [Agent card](${SITE_URL}/.well-known/agent-card.json) (A2A)
+- [Agent skills](${SITE_URL}/.well-known/agent-skills/index.json)
+- [ARD catalog](${SITE_URL}/.well-known/ard.json)
+- [MCP discovery](${SITE_URL}/.well-known/mcp) · [server card](${SITE_URL}/.well-known/mcp/server-card.json)
+- [API catalog (RFC 9727)](${SITE_URL}/.well-known/api-catalog)
+- [Full manual](${SITE_URL}/llms-full.txt) · [Docs scope](${SITE_URL}/docs/llms.txt) · [API scope](${SITE_URL}/api/llms.txt) · [Developers scope](${SITE_URL}/developers/llms.txt)
 - Source + agent rules: [github.com/coderhormaz/Portfolio](https://github.com/coderhormaz/Portfolio) (see AGENTS.md)
 `;
 
@@ -77,7 +90,7 @@ export const LLMS_FULL = `# Hormaz Daruwala — Full manual (llms-full.txt)
 > Canonical long-form context for AI agents. Start at /llms.txt for the index.
 
 ## Identity
-Hormaz Daruwala, Mumbai, India. Full-stack developer, UI/UX designer, Web3 & blockchain engineer, mobile app developer. 5+ years production, 15+ hackathons, ETH Mumbai bounty win, Industrial Hackathon 1st place, app on Google Play. Open to freelance & full-time, replies within 24 hours (hormazdaruwala86@gmail.com).
+Hormaz Daruwala (coderhormaz) is a full-stack developer in Mumbai, Maharashtra, India. Work spans Next.js and PostgreSQL platforms, React Native and Web3. [About](${SITE_URL}/about) · [GitHub](https://github.com/coderhormaz) · [LinkedIn](https://linkedin.com/in/hormazdaruwala) · [Devfolio](https://devfolio.co/@Hormaz).
 
 ## Capabilities
 - Full-stack platforms: Next.js, TypeScript, PostgreSQL, auth + RBAC, admin systems, VPS (Nginx/SSL/hardening), zero-loss migrations.
@@ -87,8 +100,9 @@ Hormaz Daruwala, Mumbai, India. Full-stack developer, UI/UX designer, Web3 & blo
 
 ## Evidence
 - AISkool EdTech: auth/RBAC, custom backend, Supabase→self-hosted Postgres migration.
-- Techshala: 10-module college platform.
-- Decentralised AI Agent Marketplace (ETH Mumbai bounty), AVAX AI assistant, AI DeFi trading assistant, TokenPlusNFT launcher, VibeTune, opBNB assistant.
+- [TechShala developer credits](https://techshala.vpt.edu.in/developer): platform for Vidyalankar Polytechnic, including events, admin tools, role-based access and attendance APIs.
+- [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
+- [Other projects](${SITE_URL}/#builds): AVAX AI assistant, AI DeFi trading assistant, TokenPlusNFT launcher, VibeTune and opBNB assistant.
 - See /api/projects and /api/experience for the queryable record.
 
 ## Integration
@@ -107,10 +121,10 @@ Hormaz Daruwala, Mumbai, India. Full-stack developer, UI/UX designer, Web3 & blo
 export const AUTH_MD = fm(
   "Auth — Hormaz Daruwala Portfolio Agents",
   "How AI agents obtain credentials: anonymous, identity_assertion (ID-JAG), service_auth. Endpoints, errors, revocation.",
-  "https://hormazdaruwala.vercel.app/auth.md",
+  `${SITE_URL}/auth.md`,
 ) + `# Auth — Hormaz Daruwala Portfolio Agents
 
-How agents obtain credentials for hormazdaruwala.vercel.app. Spec keywords: agent_auth, identity_endpoint, identity_assertion, service_auth, id-jag, WWW-Authenticate.
+How agents obtain credentials for ${SITE_HOST}. Spec keywords: agent_auth, identity_endpoint, identity_assertion, service_auth, id-jag, WWW-Authenticate.
 
 ## Discover
 - Protected-resource metadata (RFC 9728): GET /.well-known/oauth-protected-resource → {resource, authorization_servers, scopes_supported}.
@@ -136,7 +150,7 @@ Demo mint: POST /api/agent/identity → {"access_token":"demo-token-anonymous"}.
 Send Authorization: Bearer <access_token> or x-api-key: <token> to /api, /api/v1, /agent/identity, /agent/auth. Missing/invalid credentials return 401 JSON {error:{code,message,hint}} with WWW-Authenticate header.
 
 ## Errors
-JSON {error:{code,message,hint,docs}}. Codes: invalid_json, invalid_assertion, unsupported_identity_type, unauthorized. Each hint names the /auth.md section to re-read. Request Accept: text/markdown for markdown errors.
+JSON {error:{code,message,hint,docs}}. Codes: invalid_json, invalid_assertion, unsupported_identity_type, unauthorized. Each hint names the /auth.md section to re-read.
 
 ## Revocation
 POST /api/agent/events {"event":"revoke","token":"..."} or email hormazdaruwala86@gmail.com. Demo tokens expire in 1h.
@@ -145,7 +159,7 @@ POST /api/agent/events {"event":"revoke","token":"..."} or email hormazdaruwala8
 export const PRICING_MD = fm(
   "Pricing — Hormaz Daruwala",
   "Freelance pricing tiers, terms, and limits in machine-readable markdown.",
-  "https://hormazdaruwala.vercel.app/pricing.md",
+  `${SITE_URL}/pricing`,
 ) + `# Pricing — Hormaz Daruwala
 
 Freelance pricing for Hormaz Daruwala (Mumbai, worldwide remote). Quotes in USD. Email hormazdaruwala86@gmail.com with scope/budget/timeline; reply within 24h.
@@ -166,26 +180,25 @@ Freelance pricing for Hormaz Daruwala (Mumbai, worldwide remote). Quotes in USD.
 export function markdownFor(path: string): string | null {
   if (path === "/" || path === "/index.md" || path === "/llms.md") return HOME_MARKDOWN;
   if (path === "/auth.md") return AUTH_MD;
-  if (path === "/pricing.md") return PRICING_MD;
   if (path === "/docs" || path === "/docs.md")
-    return fm("Docs — Hormaz Daruwala", "API documentation: endpoints, auth, errors, examples.", "https://hormazdaruwala.vercel.app/docs.md") +
-      `# Docs — Hormaz Daruwala\n\nAPI documentation for hormazdaruwala.vercel.app. Start at /llms.txt, then /openapi.json, /developers, /auth.md.\n\n## Endpoints\n- GET /api/profile — identity\n- GET /api/projects — filtered work (limit/cursor pagination)\n- GET /api/experience — history\n- POST /api/contact — validate inquiry (202 + job_id, Idempotency-Key supported)\n- POST /api/batch — bulk operations\n- POST /ask — natural language\n- POST /api/mcp — product MCP tools; POST /api/docs-mcp — docs MCP tools\n\nFull docs: https://hormazdaruwala.vercel.app/docs\n`;
+    return fm("Docs — Hormaz Daruwala", "API documentation: endpoints, auth, errors, examples.", `${SITE_URL}/docs`) +
+      `# Docs — Hormaz Daruwala\n\nAPI documentation for ${SITE_HOST}. Start at /llms.txt, then /openapi.json, /developers, /auth.md.\n\n## Endpoints\n- GET /api/profile — identity\n- GET /api/projects — filtered work (limit/cursor pagination)\n- GET /api/experience — history\n- POST /api/contact — validate inquiry (202 + job_id, Idempotency-Key supported)\n- POST /api/batch — bulk operations\n- POST /ask — natural language\n- POST /api/mcp — product MCP tools; POST /api/docs-mcp — docs MCP tools\n\nFull docs: ${SITE_URL}/docs\n`;
   if (path === "/developers" || path === "/developers.md")
-    return fm("Developers — Hormaz Daruwala", "Developer portal quickstart, sandbox, versioning, keys.", "https://hormazdaruwala.vercel.app/developers.md") +
+    return fm("Developers — Hormaz Daruwala", "Developer portal quickstart, sandbox, versioning, keys.", `${SITE_URL}/developers`) +
       `# Developers — Hormaz Daruwala\n\nPortal quickstart: GET /api/profile, GET /api/projects, read /openapi.json, try /api/sandbox, then /auth.md + /api/mcp.\n\nResources: /docs, /openapi.json, /auth.md, /.well-known/agent-card.json, https://github.com/coderhormaz/Portfolio\n`;
   if (path === "/pricing" || path === "/pricing.md") return PRICING_MD;
   if (path === "/about" || path === "/about.md")
-    return fm("About — Hormaz Daruwala", "Mumbai full-stack/Web3/mobile engineer profile.", "https://hormazdaruwala.vercel.app/about.md") +
-      `# About — Hormaz Daruwala\n\nMumbai full-stack/Web3/mobile engineer, 5+ years production. AISkool auth/RBAC + zero-loss Postgres migration; Techshala 10-module platform; ETH Mumbai bounty (USDC/x402 on Base); 15+ hackathons. Open freelance/full-time, replies <24h: hormazdaruwala86@gmail.com.\n`;
+    return fm("About — Hormaz Daruwala", "Mumbai full-stack/Web3/mobile engineer profile.", `${SITE_URL}/about`) +
+      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\nHormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India, who builds web platforms with Next.js, TypeScript and PostgreSQL. At Vidyalankar Polytechnic, he built TechShala’s student platform, including tools for managing events, attendance and teams. His Web3 work includes ChainAgent, a team project built at ETHMumbai 2026.\n\n- [TechShala developer credits](https://techshala.vpt.edu.in/developer)\n- [ChainAgent team and award](https://devfolio.co/projects/creditfloweth-4b13)\n- [GitHub](https://github.com/coderhormaz) · [LinkedIn](https://linkedin.com/in/hormazdaruwala) · [Contact](/contact)\n`;
   if (path === "/contact" || path === "/contact.md")
-    return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", "https://hormazdaruwala.vercel.app/contact.md") +
+    return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`) +
       `# Contact — Hormaz Daruwala\n\nEmail hormazdaruwala86@gmail.com (replies <24h). Mumbai, worldwide remote. Include scope/budget/timeline. Form: /#contact. Agents: POST /api/contact {name,email,message}.\n`;
   if (path === "/privacy" || path === "/privacy.md")
-    return fm("Privacy — Hormaz Daruwala", "Privacy policy: data use, retention, deletion.", "https://hormazdaruwala.vercel.app/privacy.md") +
+    return fm("Privacy — Hormaz Daruwala", "Privacy policy: data use, retention, deletion.", `${SITE_URL}/privacy`) +
       `# Privacy — Hormaz Daruwala\n\nContact inquiries used only to respond; never sold. Minimal server logs for security. Analytics: Google Analytics 4 (single gtag.js tag, first-party cookies, aggregated reporting; opt out via Google opt-out add-on or cookie controls). Read-only public API, no accounts. Deletion: email hormazdaruwala86@gmail.com.\n`;
   if (path === "/sandbox" || path === "/sandbox.md")
-    return fm("Sandbox — Hormaz Daruwala", "Sandbox/test environment: safe endpoints and try-it guide.", "https://hormazdaruwala.vercel.app/sandbox.md") +
-      `# Sandbox — Hormaz Daruwala\n\nSafe test surface: GET /api/sandbox describes the sandbox; POST /api/contact validates without sending email (202 + job_id); GET /api/jobs/{id} polls the job; POST /api/batch runs bulk reads. Rate limit 60 req/min demo. Full guide: https://hormazdaruwala.vercel.app/sandbox\n`;
+    return fm("Sandbox — Hormaz Daruwala", "Sandbox/test environment: safe endpoints and try-it guide.", `${SITE_URL}/sandbox`) +
+      `# Sandbox — Hormaz Daruwala\n\nSafe test surface: GET /api/sandbox describes the sandbox; POST /api/contact validates without sending email (202 + job_id); GET /api/jobs/{id} polls the job; POST /api/batch runs bulk reads. Rate limit 60 req/min demo. Full guide: ${SITE_URL}/sandbox\n`;
   return null;
 }
 
@@ -216,7 +229,7 @@ export function genericMarkdownFor(path: string): string {
   const title = known ? known.title : `Resource ${base}`;
   const description = known
     ? known.description
-    : `Machine-readable twin for ${base} on hormazdaruwala.vercel.app.`;
-  return fm(title, description, `https://hormazdaruwala.vercel.app${path}`) +
-    `# ${title}\n\n${description}\n\n- Agent index: https://hormazdaruwala.vercel.app/llms.txt\n- Docs: https://hormazdaruwala.vercel.app/docs\n- OpenAPI: https://hormazdaruwala.vercel.app/openapi.json\n`;
+    : `Machine-readable twin for ${base} on ${SITE_HOST}.`;
+  return fm(title, description, `${SITE_URL}${path}`) +
+    `# ${title}\n\n${description}\n\n- Agent index: ${SITE_URL}/llms.txt\n- Docs: ${SITE_URL}/docs\n- OpenAPI: ${SITE_URL}/openapi.json\n`;
 }

@@ -1,10 +1,11 @@
 import { HOME_MARKDOWN, LLMS_TXT, fm } from "@/lib/markdown";
+import { SITE_URL } from "@/lib/site";
 
 export async function GET() {
   const head = fm(
     "Hormaz Daruwala — Agent manual (llms.md)",
     "Combined homepage summary and agent navigation index.",
-    "https://hormazdaruwala.vercel.app/llms.md",
+    `${SITE_URL}/llms.md`,
   );
   return new Response(`${head}${HOME_MARKDOWN.replace(/^---\n[\s\S]*?---\n/, "")}\n---\n${LLMS_TXT}`, {
     headers: {
