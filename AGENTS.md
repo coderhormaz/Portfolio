@@ -42,3 +42,27 @@ Instructions for AI coding agents working in this repo.
 - When adding a page, also add: sitemap entry, `alternates.types`
   `text/markdown` twin, and a link from the homepage nav + `llms.txt`.
 - Verify with `npm run build` and `npx tsc --noEmit` before finishing.
+
+## Cloudflare deployment (vinext + Workers Builds)
+
+- Cloudflare target runs via vinext: `vite.config.ts` + `cloudflare.config.ts`
+  (new `cf` config — there is intentionally no `wrangler.*`). Worker name is
+  `hormazdaruwala-portfolio` and must match the Worker connected in the
+  dashboard. Cache is Response Store self-contained (no auxiliary Worker);
+  images use the Cloudflare Images binding.
+- Workers Builds (git-push deploys) settings, set in the dashboard:
+  build command empty, deploy `npm run deploy:vinext`, preview
+  `npm exec -- vinext-cloudflare previews deploy`. Node 22 via `.nvmrc`.
+- `npm run dev`/`build`/`start` still run plain Next.js (Vercel path).
+  `dev:vinext`/`build:vinext`/`start:vinext` are the Cloudflare path.
+- No file under `public/` may exceed 25 MiB (Workers Static Assets per-file
+  limit) — a deploy fails outright otherwise.
+- `vinext build` rewrites `.next/types/routes.d.ts`, which breaks Next's
+  generated `validator.ts` for a standalone `tsc`. Verify in this order:
+  `npm run build:vinext && npm run build && npx tsc --noEmit && npm run lint`
+  (the Next build regenerates its types). `.cloudflare/types` is in the
+  tsconfig include (Workers globals); write fetch/JSON code type-safely.
+- Held majors (peer-blocked, do not bump without rechecking):
+  `typescript` <6.1 (`eslint-config-next@16.5.1` peer `<6.1.0`),
+  `eslint` 9.x (eslint-config-next's bundled plugins cap peer `^9`).
+  `next`/`eslint-config-next`/`@types/react` move together with React 19.3.

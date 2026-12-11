@@ -48,7 +48,7 @@ function ContactForm() {
           from_name: "Hormaz Portfolio",
         }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as { success?: boolean; message?: string };
       if (!res.ok || !data.success) throw new Error(data.message || "Send failed");
       setSent(true);
     } catch {
