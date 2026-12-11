@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker } from "cf/config";
+import { bindings, defineConfig, defineWorker, triggers } from "cf/config";
 import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflare/cache/config";
 
 const cache = await createWorkersResponseStoreSelfContainedConfig({
@@ -13,7 +13,10 @@ export default defineConfig({
   worker: defineWorker({
     ...cache,
     name: "portfolio",
-    domains: ["hormazdaruwala.com", "www.hormazdaruwala.com"],
+    triggers: [
+      triggers.fetch({ pattern: "hormazdaruwala.com/*", zone: "hormazdaruwala.com" }),
+      triggers.fetch({ pattern: "www.hormazdaruwala.com/*", zone: "hormazdaruwala.com" }),
+    ],
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-11",
     assets: {
