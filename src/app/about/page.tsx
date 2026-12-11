@@ -1,7 +1,10 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, PERSON_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { profile, education } from "@/data/portfolio";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { education } from "@/data/portfolio";
 import { chainAgentStudy, techShalaStudy } from "@/data/case-studies";
+import { officialProfiles, profileSummary } from "@/data/profile-content";
+import { personSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("/about", ABOUT_TITLE, ABOUT_DESCRIPTION);
 
@@ -13,7 +16,7 @@ export default function AboutPage() {
     url: `${SITE_URL}/about`,
     name: "About Hormaz Daruwala",
     isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: { "@id": PERSON_ID },
+    mainEntity: personSchema,
   };
 
   return (
@@ -26,11 +29,7 @@ export default function AboutPage() {
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">About Hormaz Daruwala</h1>
       <h2 className="mt-8 text-2xl font-bold">Who is Hormaz Daruwala?</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        Hormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India,
-        who builds web platforms with Next.js, TypeScript and PostgreSQL. At Vidyalankar
-        Polytechnic, he helped build TechShala’s student platform, including tools for managing
-        events, attendance and teams. His Web3 work includes ChainAgent, a team project
-        built at ETHMumbai 2026.
+        {profileSummary}
       </p>
       <h2 className="mt-8 text-2xl font-bold">Next.js and PostgreSQL development</h2>
       <p className="mt-3 leading-relaxed text-white/70">
@@ -61,9 +60,11 @@ export default function AboutPage() {
         ))}
       </ul>
       <p className="mt-6 text-white/60">
-        <a className="underline" href={profile.github}>GitHub</a> ·{" "}
-        <a className="underline" href={profile.linkedin}>LinkedIn</a> ·{" "}
-        <a className="underline" href={profile.devfolio}>Devfolio</a> ·{" "}
+        {officialProfiles.map(({ label, url }) => (
+          <Fragment key={url}>
+            <a className="underline" href={url}>{label}</a> ·{" "}
+          </Fragment>
+        ))}
         <Link className="underline" href="/contact">Contact Hormaz</Link> ·{" "}
         <Link className="underline" href="/developers">Developer resources</Link>
       </p>

@@ -11,17 +11,23 @@ import Contact from "@/components/Contact";
 import { marqueeItems } from "@/data/portfolio";
 import { caseStudies } from "@/data/case-studies";
 import { HOME_DESCRIPTION, pageMetadata, PERSON_ID, SITE_NAME, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { personSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("/", SITE_TITLE, HOME_DESCRIPTION);
 
 export default function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": WEBSITE_ID,
-    name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    author: { "@id": PERSON_ID },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        publisher: { "@id": PERSON_ID },
+      },
+      personSchema,
+    ],
   };
 
   return (

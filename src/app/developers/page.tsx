@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { pageAlternates, SITE_HOST } from "@/lib/site";
+import { pageMetadata, SITE_HOST } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Developers",
-  description:
-    "Hormaz Daruwala developer portal: public REST API, OpenAPI spec, MCP server, quickstart, sandbox, and agent auth.",
-  alternates: pageAlternates("/developers"),
-};
+export const metadata = pageMetadata(
+  "/developers",
+  "Developers | Hormaz Daruwala",
+  "Start using the portfolio REST API and MCP server. Explore the OpenAPI spec, authentication guide, sandbox and examples for developers and agents.",
+);
 
 export default function DevelopersPage() {
   return (

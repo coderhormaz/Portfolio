@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { ArrowUp, ArrowUpRight, Copy, Check, Send, RotateCcw, Clock, Briefcase, MapPin, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Copy, Check, Send, RotateCcw, Briefcase, MapPin, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { Magnetic, Reveal } from "./ui";
 
@@ -74,7 +74,7 @@ function ContactForm() {
         </span>
         <p className="font-display mt-4 text-2xl font-bold">Message sent</p>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-white/60">
-          Thanks for reaching out. I read everything myself and reply within 24 hours.
+          Thanks for reaching out. I’ll reply by email.
         </p>
         <button
           onClick={reset}
@@ -225,12 +225,6 @@ export default function Contact() {
                     Tell me about your project.
                   </p>
                   <ul className="mt-6 space-y-4 text-[15px]">
-                    <li className="flex items-center gap-3">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/25">
-                        <Clock className="h-4 w-4" />
-                      </span>
-                      Replies within 24 hours
-                    </li>
                     <li className="flex items-center gap-3">
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/25">
                         <Briefcase className="h-4 w-4" />

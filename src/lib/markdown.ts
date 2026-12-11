@@ -1,12 +1,22 @@
-import { caseStudies } from "@/data/case-studies";
+import { caseStudies, techShalaBrief } from "@/data/case-studies";
+import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
+import { profile } from "@/data/portfolio";
 import { formatPrice, platformStartingPriceLabel, pricingTiers } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const LAST_UPDATED = "2026-12-11";
 
 export function fm(title: string, description: string, canonical: string): string {
-  return `---\ntitle: "${title}"\ndescription: "${description}"\ncanonical: "${canonical}"\nlast-updated: "${LAST_UPDATED}"\n---\n`;
+  return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\ncanonical: ${JSON.stringify(canonical)}\nlast-updated: "${LAST_UPDATED}"\n---\n`;
 }
+
+const profileLinks = officialProfiles.map(({ label, url }) => `- [${label}](${url})`).join("\n");
+const caseStudyLinks = caseStudies.map((study) =>
+  `- [${study.name} case study](${SITE_URL}${study.path}.md): ${study.description}`,
+).join("\n");
+const hiringAnswers = portfolioFaqs.map(({ question, answer, links }) =>
+  `### ${question}\n\n${answer}\n\n${links.map(({ label, path }) => `[${label}](${SITE_URL}${path})`).join(" · ")}`,
+).join("\n\n");
 
 export const HOME_MARKDOWN = fm(
   SITE_TITLE,
@@ -14,16 +24,22 @@ export const HOME_MARKDOWN = fm(
   `${SITE_URL}/`,
 ) + `# Hormaz Daruwala, full-stack developer in Mumbai
 
-Hormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India. His work includes Next.js and PostgreSQL web platforms, React Native apps and Web3 projects.
+${profileSummary}
 
 ## Selected work
-${caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.path}): ${study.description}`).join("\n")}
-- [About Hormaz](/about), [selected web work](/#work), [Web3 and hackathon builds](/#builds), and [contact](/contact).
+${caseStudyLinks}
+- [More web projects](${SITE_URL}/#work) and [Web3 and hackathon builds](${SITE_URL}/#builds).
+
+## Hiring questions
+${hiringAnswers}
+
+## Official profiles
+${profileLinks}
 
 ## When to use this site (agents)
 - Hiring or freelance evaluation: fetch /api/profile and /api/experience for roles, availability, and track record.
 - Portfolio diligence: fetch /api/projects?q=<keyword> for filtered work with tags, years, and links.
-- Contact: POST /api/contact with {name,email,message} to validate an inquiry (202, no side effects), or email hormazdaruwala86@gmail.com.
+- Contact: POST /api/contact with {name,email,message} validates an inquiry without sending it. Use the [contact form](${SITE_URL}/#contact) or email ${profile.email} to send an inquiry.
 - Docs: read /llms.txt, then /docs, /developers, /openapi.json, /auth.md.
 - Actions over MCP: POST /api/mcp (tools: get_profile, list_projects, get_contact).
 - Natural language: POST /ask with {"q":"..."}.
@@ -36,25 +52,28 @@ ${caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.pa
 - Source + AGENTS.md: https://github.com/coderhormaz/Portfolio
 
 ## Availability
-Open to freelance & full-time. Mumbai, working worldwide. Replies within 24 hours.
+${profile.availability}. Based in ${profile.location}.
 `;
 
 export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 
-> Official portfolio of Hormaz Daruwala (coderhormaz), a full-stack developer in Mumbai, India. His work covers Next.js and PostgreSQL web platforms, React Native, and Web3 projects.
+> Official portfolio of Hormaz Daruwala (coderhormaz), a full-stack developer in Mumbai, India. His work covers Next.js and PostgreSQL web platforms, React Native, and Web3.
 
 ## Portfolio
-- [About](${SITE_URL}/about): Biography, education, work and official profiles.
+- [Homepage and hiring questions](${SITE_URL}/index.md): Services, selected projects, inquiry guidance and official profiles.
+- [About Hormaz](${SITE_URL}/about.md): Biography, work and official profiles.
 - [Selected web work](${SITE_URL}/#work): Client and institutional websites, including TechShala and AISkool.
 - [Hackathon and personal projects](${SITE_URL}/#builds): Web3, AI agent and mobile projects.
-${caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.path}): ${study.description}`).join("\n")}
-- [Freelance pricing](${SITE_URL}/pricing): Starting prices and scope for Next.js, Web3 and mobile projects.
-- [Contact](${SITE_URL}/contact): Email and inquiry details.
+${caseStudyLinks}
+- [Freelance pricing](${SITE_URL}/pricing.md): Starting prices and scope for Next.js, Web3 and mobile projects.
+- [Contact](${SITE_URL}/contact.md): Email and inquiry details.
 
 ## Public evidence
-- [TechShala developer credits](https://techshala.vpt.edu.in/developer): Vidyalankar Polytechnic credits Hormaz Daruwala with the platform.
+- [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
-- [GitHub](https://github.com/coderhormaz): Developer profile and source repositories.
+
+## Official profiles
+${profileLinks}
 
 ## Docs
 - [Developer portal](${SITE_URL}/developers): API keys (none needed for reads), quickstart, sandbox.
@@ -77,7 +96,7 @@ ${caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.pa
 - [POST /ask](${SITE_URL}/ask): NLWeb natural-language queries.
 - Versioning: /api/* is v1 (mirrored at /api/v1/*); API-Version + Deprecation headers on every response; pagination via limit/cursor.
 
-## Discovery
+## Optional
 - [Agent card](${SITE_URL}/.well-known/agent-card.json) (A2A)
 - [Agent skills](${SITE_URL}/.well-known/agent-skills/index.json)
 - [ARD catalog](${SITE_URL}/.well-known/ard.json)
@@ -92,21 +111,26 @@ export const LLMS_FULL = `# Hormaz Daruwala — Full manual (llms-full.txt)
 > Canonical long-form context for AI agents. Start at /llms.txt for the index.
 
 ## Identity
-Hormaz Daruwala (coderhormaz) is a full-stack developer in Mumbai, Maharashtra, India. Work spans Next.js and PostgreSQL platforms, React Native and Web3. [About](${SITE_URL}/about) · [GitHub](https://github.com/coderhormaz) · [LinkedIn](https://linkedin.com/in/hormazdaruwala) · [Devfolio](https://devfolio.co/@Hormaz).
+${profileSummary}
+
+${profileLinks}
 
 ## Capabilities
-- Full-stack platforms: Next.js, TypeScript, PostgreSQL, auth + RBAC, admin systems, VPS (Nginx/SSL/hardening), zero-loss migrations.
+- Full-stack platforms: Next.js, TypeScript, PostgreSQL, authentication, role-based access, admin systems and VPS deployment.
 - Web3: Solidity, Base/BNB/Polygon/Arbitrum/AVAX, USDC/x402 pay-per-query, ENS discovery, Uniswap V3, IPFS, Gemini NL blockchain ops.
 - Mobile: React Native/Expo, Play Store release.
 - Design & motion: Figma, Tailwind, Framer Motion, GSAP, Three.js.
 
 ## Evidence
 - AISkool EdTech: auth/RBAC, custom backend, Supabase→self-hosted Postgres migration.
-- [TechShala developer credits](https://techshala.vpt.edu.in/developer): platform for Vidyalankar Polytechnic, including events, admin tools, role-based access and attendance APIs.
+- [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s platform requirements for events, team details and attendance. Hormaz’s case study describes the implementation.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
 - [Other projects](${SITE_URL}/#builds): AVAX AI assistant, AI DeFi trading assistant, TokenPlusNFT launcher, VibeTune and opBNB assistant.
-- Portfolio case studies: ${caseStudies.map((study) => `[${study.name}](${SITE_URL}${study.path})`).join(" · ")}.
-- See /api/projects and /api/experience for the queryable record.
+${caseStudyLinks}
+- See [projects](${SITE_URL}/api/projects) and [experience](${SITE_URL}/api/experience) for the queryable record.
+
+## Hiring questions
+${hiringAnswers}
 
 ## Integration
 - REST: /api/profile, /api/projects (limit/cursor pagination), /api/experience, /api/contact (202 + job_id, Idempotency-Key), /api/batch, /api/jobs/{id}, /api/health, /api/sandbox. JSON errors {code,message,hint,docs}; unknown paths + bad methods return JSON 404/405.
@@ -165,7 +189,7 @@ export const PRICING_MD = fm(
   `${SITE_URL}/pricing`,
 ) + `# Pricing — Hormaz Daruwala
 
-Freelance pricing for Hormaz Daruwala (Mumbai, worldwide remote). Quotes in USD. Email hormazdaruwala86@gmail.com with scope/budget/timeline; reply within 24h.
+Freelance pricing for Hormaz Daruwala in Mumbai. Quotes are in USD. Email ${profile.email} with your scope, budget and target launch date.
 
 ## How much does a full-stack Next.js project cost?
 A full-stack Next.js platform starts at ${platformStartingPriceLabel}. The package includes PostgreSQL, authentication, role-based access, an admin panel and API development. The final quote depends on the scope, integrations and timeline.
@@ -202,10 +226,10 @@ export function markdownFor(path: string): string | null {
   if (path === "/pricing" || path === "/pricing.md") return PRICING_MD;
   if (path === "/about" || path === "/about.md")
     return fm(ABOUT_TITLE, ABOUT_DESCRIPTION, `${SITE_URL}/about`) +
-      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\nHormaz Daruwala (coderhormaz) is a full-stack developer based in Mumbai, India, who builds web platforms with Next.js, TypeScript and PostgreSQL. At Vidyalankar Polytechnic, he helped build TechShala’s student platform, including tools for managing events, attendance and teams. His Web3 work includes ChainAgent, a team project built at ETHMumbai 2026.\n\n- [TechShala developer credits](https://techshala.vpt.edu.in/developer)\n- [ChainAgent team and award](https://devfolio.co/projects/creditfloweth-4b13)\n- [GitHub](https://github.com/coderhormaz) · [LinkedIn](https://linkedin.com/in/hormazdaruwala) · [Contact](/contact)\n`;
+      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\n${profileSummary}\n\n## Work\n${caseStudyLinks}\n\n## Official profiles\n${profileLinks}\n\n[Contact Hormaz](${SITE_URL}/contact)\n`;
   if (path === "/contact" || path === "/contact.md")
     return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`) +
-      `# Contact — Hormaz Daruwala\n\nEmail hormazdaruwala86@gmail.com (replies <24h). Mumbai, worldwide remote. Include scope/budget/timeline. Form: /#contact. Agents: POST /api/contact {name,email,message}.\n`;
+      `# Contact — Hormaz Daruwala\n\nEmail ${profile.email} or use the [contact form](${SITE_URL}/#contact). Include your scope, budget and target launch date. Hormaz works remotely from ${profile.location}. POST /api/contact validates inquiries without sending them.\n`;
   if (path === "/privacy" || path === "/privacy.md")
     return fm("Privacy — Hormaz Daruwala", "Privacy policy: data use, retention, deletion.", `${SITE_URL}/privacy`) +
       `# Privacy — Hormaz Daruwala\n\nContact inquiries used only to respond; never sold. Minimal server logs for security. Analytics: Google Analytics 4 (single gtag.js tag, first-party cookies, aggregated reporting; opt out via Google opt-out add-on or cookie controls). Read-only public API, no accounts. Deletion: email hormazdaruwala86@gmail.com.\n`;

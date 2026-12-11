@@ -118,9 +118,9 @@ export default function HeroVisual() {
     <figure className={styles.stage} data-model-view={view}>
       <div className={styles.artwork}>
         <picture>
-          <source media="(max-width: 29rem)" srcSet="/hero-studio-night-768.png" />
+          <source media="(max-width: 29rem)" srcSet="/hero-studio-night-768.webp" type="image/webp" />
           <Image
-            src="/hero-studio-night.png"
+            src="/hero-studio-night.webp"
             alt="A nighttime coding desk with two displays, an audio controller, and headphones under blue and amber lighting"
             width={1280}
             height={1143}

@@ -7,8 +7,7 @@ import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import WebMCP from "@/components/WebMCP";
 import { PreloaderGate } from "@/components/Preloader";
-import { profile } from "@/data/portfolio";
-import { pageAlternates, PERSON_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { pageAlternates, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -110,48 +109,12 @@ const spacemono = localFont({
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": PERSON_ID,
-    name: profile.name,
-    alternateName: "coderhormaz",
-    url: `${SITE_URL}/about`,
-    description: SITE_DESCRIPTION,
-    jobTitle: "Full-Stack Developer",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mumbai",
-      addressRegion: "Maharashtra",
-      addressCountry: "IN",
-    },
-    knowsAbout: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Solidity",
-      "React Native",
-      "AI agents",
-      "UI/UX Design",
-    ],
-    sameAs: [profile.github, profile.linkedin, profile.devfolio],
-  };
-
   return (
     <html
       lang="en"
       className={`dark ${grotesk.variable} ${instrument.variable} ${inter.variable} ${spacemono.variable}`}
     >
-      <head>
-        <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-      </head>
       <body id="top" className="grain min-h-screen overflow-x-clip bg-[#0a0a0c] text-[#ece8de] antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
         <PreloaderGate>
           <SmoothScroll />
           <CustomCursor />

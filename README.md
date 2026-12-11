@@ -1,6 +1,6 @@
 # Portfolio — Hormaz Daruwala
 
-My current personal portfolio site. Built with Next.js 16 and React 19, with smooth scrolling, animated project modals and a custom cursor.
+[Hormaz Daruwala's portfolio](https://hormazdaruwala.com/) showcases his Next.js, PostgreSQL, React Native and Web3 work as a full-stack developer in Mumbai. It includes the [TechShala student events platform](https://hormazdaruwala.com/work/techshala) and the [ChainAgent x402 and ENS prototype](https://hormazdaruwala.com/work/chainagent).
 
 ## Features
 

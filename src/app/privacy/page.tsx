@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import { pageAlternates, SITE_HOST } from "@/lib/site";
+import { pageMetadata, SITE_HOST } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description:
-    "Privacy policy: what data is collected, how contact inquiries are used, cookies, analytics, and contact details.",
-  alternates: pageAlternates("/privacy"),
-};
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy | Hormaz Daruwala",
+  "How this portfolio handles contact inquiries, cookies and analytics, and how to request access, correction or deletion of your information.",
+);
 
 export default function PrivacyPage() {
   return (
@@ -35,8 +33,7 @@ export default function PrivacyPage() {
         correction, or deletion of your inquiry data at any time by
         emailing hormazdaruwala86@gmail.com from the address you used, and
         deletion will be confirmed within 7 days. This policy may be
-        updated as features change; the sitemap last-modified date
-        reflects the latest revision.
+        updated as features change.
       </p>
     </section>
   );

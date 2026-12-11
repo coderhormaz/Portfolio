@@ -11,6 +11,11 @@ export type CaseStudy = {
   sources: readonly { label: string; url: string }[];
 };
 
+export const techShalaBrief = {
+  label: "Vidyalankar Polytechnic’s TechShala Website brief (S-16)",
+  url: "https://hackathon.vpt.edu.in/problem-statements/",
+};
+
 export const techShalaStudy: CaseStudy = {
   path: "/work/techshala",
   name: "TechShala",
@@ -25,23 +30,20 @@ export const techShalaStudy: CaseStudy = {
     { label: "Organisation", value: "TechShala, Vidyalankar Polytechnic" },
     { label: "Project period", value: "2025–2026" },
     { label: "Role", value: "Platform design, development and deployment" },
-    { label: "Website credits", value: "TechShala Committee, including Hormaz Daruwala and Abuzaid Inamdar" },
     { label: "Stack", value: "Next.js, React, TypeScript, Tailwind CSS, Supabase and PostgreSQL" },
   ],
   breakdown: {
     heading: "How the platform supports event operations",
     points: [
-      "Public event pages give students a place to see what the committee is running. The Techfest 2026 series page groups activities under one event listing.",
+      "Public event pages give students a place to see the committee’s events and workshops.",
       "The admin dashboard brings event management, team membership and role management together for organisers.",
       "College email verification and role-based access distinguish campus identity from permissions to manage the platform.",
       "Attendance and certificate verification have dedicated APIs so organisers can track participation and check issued certificates.",
     ],
   },
   sources: [
-    { label: "TechShala developer credit", url: "https://techshala.vpt.edu.in/developer" },
-    { label: "Vidyalankar Polytechnic’s project brief", url: "https://hackathon.vpt.edu.in/our-team/" },
-    { label: "Techfest 2026 event series and website credits", url: "https://techshala.vpt.edu.in/events/group/techfest-2026" },
-    { label: "GitHub profile and TechShala role", url: "https://github.com/coderhormaz#-highlights" },
+    techShalaBrief,
+    { label: "Hormaz’s TechShala role on Devfolio", url: "https://devfolio.co/@Hormaz" },
   ],
 };
 

@@ -1,16 +1,11 @@
-import { profile } from "@/data/portfolio";
-import { SITE_URL } from "@/lib/site";
+import { personSchema } from "@/lib/structured-data";
 
 export async function GET() {
   const line = JSON.stringify({
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    url: SITE_URL,
-    jobTitle: "Full-Stack Developer",
-    address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+    ...personSchema,
   });
-  return new Response(line, {
+  return new Response(`${line}\n`, {
     headers: { "Content-Type": "application/x-ndjson; charset=utf-8" },
   });
 }

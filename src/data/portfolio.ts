@@ -176,8 +176,6 @@ export const clientProjects: Project[] = [
     description:
       "Consultation booking, skincare eCommerce (cart, orders, stock alerts), revenue analytics dashboard, admin controls and doctor profile.",
     tags: ["Next.js", "PostgreSQL", "eCommerce", "Booking"],
-    link: "https://tarannumkhan.in",
-    linkLabel: "tarannumkhan.in",
     featured: true,
     video: "/tarannumkhan.mp4",
     year: "2026",
@@ -200,7 +198,7 @@ export const clientProjects: Project[] = [
     description:
       "Complete company website with fully customisable CMS-style admin panel and technical SEO optimisation.",
     tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
-    link: "https://marudharmetals.com",
+    link: "https://www.marudharmetals.com/",
     linkLabel: "marudharmetals.com",
     year: "2025",
     role: "Full-stack · SEO",
@@ -221,7 +219,7 @@ export const clientProjects: Project[] = [
     description:
       "Corporate website for Pune's Expandable Polystyrene manufacturer: product catalogue (EPS resin, white EPS), company information, FAQ and enquiry flows.",
     tags: ["Next.js", "Corporate", "SEO", "Manufacturing"],
-    link: "https://markobenz.com",
+    link: "https://www.markobenz.com/",
     linkLabel: "markobenz.com",
     year: "2026",
     role: "Full-stack · design",
@@ -285,8 +283,6 @@ export const clientProjects: Project[] = [
     description:
       "Public event pages and an admin platform for event organisers, with role-based access, attendance tracking and certificate verification.",
     tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
-    link: "https://techshala.vpt.edu.in",
-    linkLabel: "techshala.vpt.edu.in",
     caseStudy: techShalaStudy.path,
     year: "2025–2026",
     role: "IT Department Head · architect",
@@ -298,7 +294,6 @@ export const clientProjects: Project[] = [
     metrics: [
       { v: "10", l: "admin modules" },
       { v: "RBAC", l: "role-based access" },
-      { v: "Live", l: "college ecosystem" },
     ],
   },
 ];
@@ -338,9 +333,7 @@ export const personalProjects: Project[] = [
     video: "/avaxai.mp4",
     year: "2025",
     role: "Full-stack · AI orchestration",
-    link: "https://avax-ai.vercel.app/",
-    linkLabel: "Live demo",
-    repo: "https://github.com/coderhormaz/AVAX_Team1_hackathon",
+    repo: "https://github.com/coderhormaz/avalanche-ai-assistant",
     highlights: [
       "Turned plain-English intent into audited contract calls through an AI planning layer.",
       "Token metadata pinned to IPFS so minted assets survive any single host going down.",
@@ -398,8 +391,6 @@ export const personalProjects: Project[] = [
       "Facial emotion detection (OpenCV + FER), voice commands, Spotify 30s previews across 686 tracks, mood timeline + dynamic theming.",
     tags: ["OpenCV", "Python", "Web Speech API", "Spotify API"],
     image: "/vibe-tune-ai.jpeg",
-    link: "https://vibe-tune-ai.vercel.app",
-    linkLabel: "Live demo",
     repo: "https://github.com/coderhormaz/vibe-tune-ai",
     year: "2025",
     role: "Full-stack · ML integration",
@@ -423,9 +414,7 @@ export const personalProjects: Project[] = [
     video: "/bnbai.mp4",
     year: "2025",
     role: "Full-stack · design",
-    link: "https://bnb-hackathon-bombay.vercel.app/",
-    linkLabel: "Live demo",
-    repo: "https://github.com/coderhormaz/BNB_Hackathon",
+    repo: "https://github.com/coderhormaz/opbnb-ai-assistant",
     highlights: [
       "Query opBNB chain state through natural language instead of raw JSON-RPC calls.",
       "Secure auth with automatic wallet provisioning keeps the first-run flow to one tap.",
@@ -448,7 +437,6 @@ export const personalProjects: Project[] = [
     role: "Smart contracts · frontend",
     link: "https://kingsdontquit.netlify.app/",
     linkLabel: "Live demo",
-    repo: "https://github.com/coderhormaz/TokenPlusNFTlauncher",
     highlights: [
       "One deploy flow covers both ERC-20 tokens and ERC-721 collections with editable tokenomics.",
       "Drawing board generates collection art in-browser before minting.",

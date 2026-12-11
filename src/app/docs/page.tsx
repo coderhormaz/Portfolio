@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
-import { pageAlternates, SITE_URL } from "@/lib/site";
+import { pageMetadata, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "API Docs",
-  description:
-    "Hormaz Daruwala API documentation: authentication, endpoints, example requests, errors, sandbox, and MCP.",
-  alternates: pageAlternates("/docs"),
-};
+export const metadata = pageMetadata(
+  "/docs",
+  "API Docs | Hormaz Daruwala",
+  "Find portfolio API endpoints, authentication requirements, example requests, error responses and links to the OpenAPI and MCP documentation.",
+);
 
 const endpoints = [
   { m: "GET", p: "/api/profile", d: "Public profile, roles, availability. No auth." },

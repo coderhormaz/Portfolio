@@ -20,6 +20,7 @@ const REDIRECT_HOSTS = new Set([
   "hormazdaruwala.vercel.app",
   "www.hormazdaruwala.com",
 ]);
+const productionHost = new URL(PRODUCTION_SITE_URL).hostname;
 const markdownAlternates: Readonly<Record<string, string | undefined>> = PAGE_MARKDOWN;
 const htmlPagesByMarkdown = new Map<string, string>(
   Object.entries(PAGE_MARKDOWN).map(([page, markdown]) => [markdown, page]),
@@ -28,6 +29,7 @@ const htmlPagesByMarkdown = new Map<string, string>(
 function withDiscovery(res: NextResponse, path: string): NextResponse {
   const links = [
     `<${SITE_URL}/sitemap.xml>; rel="sitemap"`,
+    `<${SITE_URL}/llms.txt>; rel="describedby"; type="text/plain"`,
     `<${SITE_URL}/openapi.json>; rel="service-desc"`,
     `<${SITE_URL}/.well-known/api-catalog>; rel="service-desc"`,
   ];
@@ -139,7 +141,10 @@ export function proxy(request: NextRequest) {
   const url = request.nextUrl;
   const path = url.pathname;
   const host = request.headers.get("host")?.split(":")[0].toLowerCase() || url.hostname;
-  if (REDIRECT_HOSTS.has(host)) {
+  const protocol = request.headers.has("cf-ray")
+    ? request.headers.get("x-forwarded-proto") || url.protocol.slice(0, -1)
+    : url.protocol.slice(0, -1);
+  if (REDIRECT_HOSTS.has(host) || (host === productionHost && protocol === "http")) {
     const destination = new URL(PRODUCTION_SITE_URL);
     destination.pathname = path;
     destination.search = url.search;
@@ -198,6 +203,8 @@ export function proxy(request: NextRequest) {
       docs_portal: `${SITE_URL}/developers`,
       capabilities: ["profile.lookup", "projects.search", "contact.validate", "ask.answer", "mcp.tools"],
     });
+    res.headers.set("X-Robots-Tag", "noindex");
+    res.headers.set("Cache-Control", "private, no-store");
     return withDiscovery(res, path);
   }
 

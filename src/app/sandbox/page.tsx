@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { pageAlternates, SITE_HOST, SITE_URL } from "@/lib/site";
+import { pageMetadata, SITE_HOST, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Sandbox",
-  description:
-    "Hormaz Daruwala API sandbox: safe test endpoints, try-it examples, rate limits, and how to exercise the API without side effects.",
-  alternates: pageAlternates("/sandbox"),
-};
+export const metadata = pageMetadata(
+  "/sandbox",
+  "Sandbox | Hormaz Daruwala",
+  "Try example portfolio API requests and learn how the sandbox handles contact validation, batch reads and rate limits.",
+);
 
 export default function SandboxPage() {
   return (

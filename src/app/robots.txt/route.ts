@@ -4,8 +4,11 @@ const BODY = `User-agent: *
 Allow: /
 
 User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml

@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { pageAlternates, SITE_URL } from "@/lib/site";
+import { pageMetadata, SITE_URL } from "@/lib/site";
 import { profile } from "@/data/portfolio";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Hormaz Daruwala for freelance or full-time work: email, location, availability, and project inquiry details. Replies within 24 hours.",
-  alternates: pageAlternates("/contact"),
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact | Hormaz Daruwala",
+  "Email Mumbai-based developer Hormaz Daruwala about freelance Next.js and PostgreSQL projects or full-time roles. Include your scope, budget and timeline.",
+);
 
 export default function ContactPage() {
   return (
@@ -29,25 +27,21 @@ export default function ContactPage() {
       <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">Contact · Hormaz Daruwala</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Contact</h1>
       <p className="mt-4 leading-relaxed text-white/60">
-        The fastest way to reach Hormaz Daruwala about freelance projects
-        or full-time roles is email at {profile.email} — every message is
-        read personally and answered within 24 hours. Include your scope,
-        budget, and timeline, plus links to anything similar you like, and
-        you will get a concrete next step rather than a generic reply. He
-        works from {profile.location} with clients worldwide and is
-        currently {profile.availability.toLowerCase()}. An interactive
-        <Link className="underline" href="/#contact">contact form</Link> is available on the homepage,
-        and agents can validate inquiries programmatically via POST
-        /api/contact with name, email, and message fields.
+        To discuss a freelance project or full-time role, email Hormaz at{" "}
+        <a className="underline" href={`mailto:${profile.email}`}>{profile.email}</a>{" "}
+        or use the <Link className="underline" href="/#contact">contact form</Link>.
+        Include your scope, budget and target launch date. Hormaz works remotely
+        from {profile.location}.
       </p>
       <ul className="mt-6 space-y-2 text-white/70">
-        <li>Email: <a className="underline" href={`mailto:${profile.email}`}>{profile.email}</a></li>
         <li>Phone: {profile.phone}</li>
-        <li>Location: {profile.location} (worldwide remote)</li>
-        <li>GitHub: <a className="underline" href={profile.github}>{profile.github}</a></li>
-        <li>LinkedIn: <a className="underline" href={profile.linkedin}>{profile.linkedin}</a></li>
-        <li>API: <Link className="underline" href="/api/contact">/api/contact</Link></li>
+        <li><a className="underline" href={profile.github}>GitHub</a></li>
+        <li><a className="underline" href={profile.linkedin}>LinkedIn</a></li>
       </ul>
+      <p className="mt-6 text-sm text-white/65">
+        Agents can validate an inquiry through the <Link className="underline" href="/docs">portfolio API</Link>.
+        To send the inquiry, use email or the contact form.
+      </p>
     </section>
   );
 }

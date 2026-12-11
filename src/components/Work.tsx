@@ -70,9 +70,11 @@ export default function Work() {
                 </div>
                 <div className="p-6">
                   <p className="text-sm leading-relaxed text-black/60">{p.description}</p>
-                  <a href={p.caseStudy ?? p.link} target={p.caseStudy ? undefined : "_blank"} rel="noreferrer" className="mt-4 inline-flex items-center gap-2 font-bold">
-                    {p.caseStudy ? "Read case study" : "Visit site"} <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  {(p.caseStudy || p.link) && (
+                    <a href={p.caseStudy ?? p.link} target={p.caseStudy ? undefined : "_blank"} rel="noreferrer" className="mt-4 inline-flex items-center gap-2 font-bold">
+                      {p.caseStudy ? "Read case study" : "Visit site"} <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -133,14 +135,16 @@ export default function Work() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
                   <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white bg-black/35 backdrop-blur px-3 py-1.5 rounded-full border border-white/20 break-all">
-                        {p.linkLabel}
-                      </span>
+                      {p.linkLabel && (
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white bg-black/35 backdrop-blur px-3 py-1.5 rounded-full border border-white/20 break-all">
+                          {p.linkLabel}
+                        </span>
+                      )}
                       <span className="font-display text-5xl sm:text-6xl font-bold leading-[0.85] text-white/25 shrink-0">0{i + 1}</span>
                     </div>
                     <div className="text-white">
                       <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
-                        {p.caseStudy ? "Institutional project" : <><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live in production</>}
+                        {p.caseStudy ? "Institutional project" : "Client project"}
                       </div>
                       <h3 className="font-display mt-1 text-[1.7rem] sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.02] text-balance">
                         {p.title}
@@ -159,18 +163,20 @@ export default function Work() {
                       ))}
                     </div>
                   </div>
-                  <a
-                    href={p.caseStudy ?? p.link}
-                    target={p.caseStudy ? undefined : "_blank"}
-                    rel="noreferrer"
-                    aria-label={p.caseStudy ? `Read case study: ${p.title}` : `Visit site: ${p.title}`}
-                    className="group/btn inline-flex w-fit items-center gap-2.5 rounded-full bg-[#131313] py-1.5 pl-1.5 pr-5 text-sm font-bold text-[#ece8de] transition hover:bg-[#ff4d00] hover:text-white"
-                  >
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ece8de] text-black transition group-hover/btn:rotate-45">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                    {p.caseStudy ? "Read case study" : "Visit site"}
-                  </a>
+                  {(p.caseStudy || p.link) && (
+                    <a
+                      href={p.caseStudy ?? p.link}
+                      target={p.caseStudy ? undefined : "_blank"}
+                      rel="noreferrer"
+                      aria-label={p.caseStudy ? `Read case study: ${p.title}` : `Visit site: ${p.title}`}
+                      className="group/btn inline-flex w-fit items-center gap-2.5 rounded-full bg-[#131313] py-1.5 pl-1.5 pr-5 text-sm font-bold text-[#ece8de] transition hover:bg-[#ff4d00] hover:text-white"
+                    >
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ece8de] text-black transition group-hover/btn:rotate-45">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                      {p.caseStudy ? "Read case study" : "Visit site"}
+                    </a>
+                  )}
                 </div>
               </motion.article>
             ))}
