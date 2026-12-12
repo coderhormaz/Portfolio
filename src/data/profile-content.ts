@@ -1,4 +1,4 @@
-import { chainAgentStudy, techShalaStudy } from "@/data/case-studies";
+import { aiSkoolStudy, chainAgentStudy, techShalaStudy } from "@/data/case-studies";
 import { profile } from "@/data/portfolio";
 
 export const profileSummary =
@@ -18,8 +18,11 @@ export const portfolioFaqs = [
   },
   {
     question: "What work has Hormaz done on student platforms?",
-    answer: "Hormaz helped build Vidyalankar Polytechnic’s TechShala platform, which paired public event pages with admin tools for events, attendance and teams. At AISkool, his work included authentication, backend APIs and a migration from Supabase to self-hosted PostgreSQL. The TechShala case study explains how event operations and permissions fit together.",
-    links: [{ label: "TechShala student platform case study", path: techShalaStudy.path }],
+    answer: "Hormaz migrated AI Skool’s existing site to self-hosted PostgreSQL, then used that data to build a new Next.js learning platform with a redesigned course catalogue and staff publishing tools. He also helped build Vidyalankar Polytechnic’s TechShala platform, including public event pages and tools for managing attendance and teams.",
+    links: [
+      { label: "AI Skool migration and rebuild", path: aiSkoolStudy.path },
+      { label: "TechShala student platform case study", path: techShalaStudy.path },
+    ],
   },
   {
     question: "What did Hormaz build with ENS and x402?",

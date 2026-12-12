@@ -1,13 +1,14 @@
-import { caseStudies, techShalaBrief } from "@/data/case-studies";
+import { aiSkoolCredit, caseStudies, techShalaBrief } from "@/data/case-studies";
 import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
 import { profile } from "@/data/portfolio";
 import { formatPrice, platformStartingPriceLabel, pricingTiers } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const LAST_UPDATED = "2026-12-11";
+export const PORTFOLIO_UPDATED = "2026-12-12";
 
-export function fm(title: string, description: string, canonical: string): string {
-  return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\ncanonical: ${JSON.stringify(canonical)}\nlast-updated: "${LAST_UPDATED}"\n---\n`;
+export function fm(title: string, description: string, canonical: string, lastUpdated = LAST_UPDATED): string {
+  return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\ncanonical: ${JSON.stringify(canonical)}\nlast-updated: "${lastUpdated}"\n---\n`;
 }
 
 const profileLinks = officialProfiles.map(({ label, url }) => `- [${label}](${url})`).join("\n");
@@ -22,6 +23,7 @@ export const HOME_MARKDOWN = fm(
   SITE_TITLE,
   HOME_DESCRIPTION,
   `${SITE_URL}/`,
+  PORTFOLIO_UPDATED,
 ) + `# Hormaz Daruwala, full-stack developer in Mumbai
 
 ${profileSummary}
@@ -62,13 +64,14 @@ export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 ## Portfolio
 - [Homepage and hiring questions](${SITE_URL}/index.md): Services, selected projects, inquiry guidance and official profiles.
 - [About Hormaz](${SITE_URL}/about.md): Biography, work and official profiles.
-- [Selected web work](${SITE_URL}/#work): Client and institutional websites, including TechShala and AISkool.
+- [Selected web work](${SITE_URL}/#work): Client and institutional websites, including AI Skool and TechShala.
 - [Hackathon and personal projects](${SITE_URL}/#builds): Web3, AI agent and mobile projects.
 ${caseStudyLinks}
 - [Freelance pricing](${SITE_URL}/pricing.md): Starting prices and scope for Next.js, Web3 and mobile projects.
 - [Contact](${SITE_URL}/contact.md): Email and inquiry details.
 
 ## Public evidence
+- [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
 
@@ -122,7 +125,7 @@ ${profileLinks}
 - Design & motion: Figma, Tailwind, Framer Motion, GSAP, Three.js.
 
 ## Evidence
-- AISkool EdTech: auth/RBAC, custom backend, Supabase→self-hosted Postgres migration.
+- Hormaz migrated AI Skool’s existing site, then used its data to build a new Next.js learning platform and redesign the learner and staff interfaces. [AI Skool’s developer credit](${aiSkoolCredit.url}) documents his course administration, authentication and database work.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s platform requirements for events, team details and attendance. Hormaz’s case study describes the implementation.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
 - [Other projects](${SITE_URL}/#builds): AVAX AI assistant, AI DeFi trading assistant, TokenPlusNFT launcher, VibeTune and opBNB assistant.
@@ -212,8 +215,13 @@ export function markdownFor(path: string): string | null {
       .join("\n");
     const sources = study.sources.map(({ label, url }) => `- [${label}](${url})`).join("\n");
 
-    return fm(study.title, study.description, `${SITE_URL}${study.path}`) +
-      `# ${study.headline}\n\nBy [${SITE_NAME}](${SITE_URL}/about)\n\n## ${study.question}\n\n${study.summary}\n\n${details}\n\n## ${study.breakdown.heading}\n\n${points}\n\n## Sources\n\n${sources}\n\n[Discuss a project](${SITE_URL}/contact)\n`;
+    const date = study.publishedOn ? ` · ${study.publishedOn}` : "";
+    const figure = study.image
+      ? `\n\n![${study.image.alt}](${SITE_URL}${study.image.src})\n\n${study.image.caption}`
+      : "";
+
+    return fm(study.title, study.description, `${SITE_URL}${study.path}`, study.publishedOn) +
+      `# ${study.headline}\n\nBy [${SITE_NAME}](${SITE_URL}/about)${date}\n\n## ${study.question}\n\n${study.summary}${figure}\n\n${details}\n\n## ${study.breakdown.heading}\n\n${points}\n\n## Sources\n\n${sources}\n\n[Discuss a project](${SITE_URL}/contact)\n`;
   }
   if (path === "/" || path === "/index.md" || path === "/llms.md") return HOME_MARKDOWN;
   if (path === "/auth.md") return AUTH_MD;
@@ -225,7 +233,7 @@ export function markdownFor(path: string): string | null {
       `# Developers — Hormaz Daruwala\n\nPortal quickstart: GET /api/profile, GET /api/projects, read /openapi.json, try /api/sandbox, then /auth.md + /api/mcp.\n\nResources: /docs, /openapi.json, /auth.md, /.well-known/agent-card.json, https://github.com/coderhormaz/Portfolio\n`;
   if (path === "/pricing" || path === "/pricing.md") return PRICING_MD;
   if (path === "/about" || path === "/about.md")
-    return fm(ABOUT_TITLE, ABOUT_DESCRIPTION, `${SITE_URL}/about`) +
+    return fm(ABOUT_TITLE, ABOUT_DESCRIPTION, `${SITE_URL}/about`, PORTFOLIO_UPDATED) +
       `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\n${profileSummary}\n\n## Work\n${caseStudyLinks}\n\n## Official profiles\n${profileLinks}\n\n[Contact Hormaz](${SITE_URL}/contact)\n`;
   if (path === "/contact" || path === "/contact.md")
     return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`) +

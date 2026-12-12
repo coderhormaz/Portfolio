@@ -30,6 +30,7 @@ export const PAGE_MARKDOWN = {
   "/docs": "/docs.md",
   "/developers": "/developers.md",
   "/sandbox": "/sandbox.md",
+  "/work/aiskool": "/work/aiskool.md",
   "/work/techshala": "/work/techshala.md",
   "/work/chainagent": "/work/chainagent.md",
 } as const;
@@ -46,8 +47,11 @@ export function pageMetadata(
   title: string,
   description: string,
   type: "website" | "article" = "website",
+  image = { src: "/og-image.jpg", width: 1200, height: 630, alt: SITE_NAME },
 ): Metadata {
   const alternates = pageAlternates(path);
+  const { src, width, height, alt } = image;
+  const imageUrl = `${SITE_URL}${src}`;
   return {
     title: { absolute: title },
     description,
@@ -59,8 +63,8 @@ export function pageMetadata(
       url: alternates.canonical,
       siteName: SITE_NAME,
       locale: "en_IN",
-      images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: imageUrl, width, height, alt }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/og-image.jpg`] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: imageUrl, alt }] },
   };
 }

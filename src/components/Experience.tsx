@@ -82,11 +82,10 @@ export default function Experience() {
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
-                <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
+                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-6">
                   {[
                     { v: "4", l: "Roles", hot: true },
                     { v: "10+", l: "Modules shipped", hot: false },
-                    { v: "0", l: "Data lost in migration", hot: false },
                   ].map((s) => (
                     <div key={s.l} className="min-w-0 rounded-2xl border border-white/10 bg-black/30 px-3 py-4 text-center transition hover:border-[#ff4d00]/50">
                       <p className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${s.hot ? "text-[#ff4d00]" : ""}`}>{s.v}</p>

@@ -1,5 +1,5 @@
 import { SITE_HOST } from "@/lib/site";
-import { chainAgentStudy, techShalaStudy, type CaseStudy } from "@/data/case-studies";
+import { aiSkoolStudy, chainAgentStudy, techShalaStudy, type CaseStudy } from "@/data/case-studies";
 
 export const profile = {
   name: "Hormaz Daruwala",
@@ -60,15 +60,14 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     role: "Full Stack Developer",
-    org: "AISkool.com",
+    org: "AI Skool",
     orgDetail: "AI & Robotics EdTech Platform",
     period: "Apr 2026 – Jul 2026",
     points: [
-      "Redesigned and enhanced the admin panel, improving usability for course, event and student management.",
-      "Architected complete auth system: registration, login, sessions and role-based access control.",
-      "Built backend APIs from scratch, replacing Supabase managed layer with optimised custom server logic.",
-      "Led zero-data-loss migration from Supabase to self-hosted PostgreSQL on a dedicated VPS.",
-      "Managed full VPS lifecycle: Nginx, SSL, deployment pipelines and security hardening.",
+      "Migrated the original site and moved its database from Supabase to self-hosted PostgreSQL.",
+      "Used the migrated data to build a new Next.js platform and designed its learner and staff interfaces.",
+      "Built course administration, backend APIs, registration, sign-in and role-based access.",
+      "Managed the virtual private server, Nginx and HTTPS for the platform.",
     ],
     tags: ["Next.js", "PostgreSQL", "VPS", "Auth", "Nginx"],
   },
@@ -115,6 +114,7 @@ export type Project = {
   /** Project website or submission */
   link?: string;
   caseStudy?: CaseStudy["path"];
+  institutional?: boolean;
   /** source repository */
   repo?: string;
   linkLabel?: string;
@@ -147,25 +147,24 @@ export function posterFor(p: { video?: string; poster?: string }): string | unde
 
 export const clientProjects: Project[] = [
   {
-    title: "AISkool.com",
+    title: aiSkoolStudy.name,
     subtitle: "AI & Robotics EdTech Platform",
     description:
-      "Admin panel redesign, full auth system with RBAC, Supabase → self-hosted PostgreSQL VPS migration, Nginx/SSL management, hardening and UI overhaul.",
-    tags: ["Next.js", "PostgreSQL", "VPS", "Auth", "Nginx"],
-    link: "https://aiskool.com",
+      "Migrated aiskool.com from Supabase to self-hosted PostgreSQL, then used its data to build a new Next.js learning platform with a redesigned course catalogue and staff publishing tools.",
+    tags: ["Next.js", "PostgreSQL", "UI/UX design", "EdTech", "VPS", "Auth", "Nginx"],
+    link: "https://aiskool.com/",
     linkLabel: "aiskool.com",
+    caseStudy: aiSkoolStudy.path,
     featured: true,
-    image: "/aiskool.png",
+    image: aiSkoolStudy.image.src,
     year: "2026",
-    role: "Full-stack · infrastructure",
+    role: "Full-stack development and UI/UX design",
     highlights: [
-      "Designed and shipped registration, login, sessions and role-based access control end to end.",
-      "Replaced the managed Supabase layer with custom server logic and optimised queries.",
-      "Led a zero-data-loss migration from Supabase to self-hosted PostgreSQL on a dedicated VPS.",
-      "Owned Nginx, SSL, deployment pipelines and security hardening for the whole stack.",
+      "Moved the existing site and its database to self-hosted PostgreSQL before building the new application.",
+      "Redesigned course discovery around individual courses and grade-level programmes.",
+      "Built course publishing tools, backend APIs, sign-in and role-based access.",
     ],
     metrics: [
-      { v: "0", l: "records lost in migration" },
       { v: "RBAC", l: "role-based access" },
       { v: "VPS", l: "self-hosted" },
     ],
@@ -284,6 +283,7 @@ export const clientProjects: Project[] = [
       "Public event pages and an admin platform for event organisers, with role-based access, attendance tracking and certificate verification.",
     tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
     caseStudy: techShalaStudy.path,
+    institutional: true,
     year: "2025–2026",
     role: "IT Department Head · architect",
     highlights: [

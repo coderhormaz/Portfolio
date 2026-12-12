@@ -28,11 +28,13 @@ export default function Faq() {
               <p className="mt-2 text-sm leading-relaxed text-white/60 sm:text-[15px]">
                 {answer}
               </p>
-              {links.map(({ label, path }) => (
-                <Link key={path} href={path} className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-accent-soft">
-                  {label}
-                </Link>
-              ))}
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                {links.map(({ label, path }) => (
+                  <Link key={path} href={path} className="text-sm underline underline-offset-4 hover:text-accent-soft">
+                    {label}
+                  </Link>
+                ))}
+              </div>
             </details>
           ))}
         </div>

@@ -1,11 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { clientProjects } from "@/data/portfolio";
+import { clientProjects, type Project } from "@/data/portfolio";
 import { SectionHead } from "./ui";
 import ProjectArt from "./ProjectArt";
+
+function WorkCover({ project, index }: { project: Project; index: number }) {
+  if (!project.image) return <ProjectArt index={index} tall decor={false} />;
+  return (
+    <Image
+      src={project.image}
+      alt={`${project.title} homepage`}
+      fill
+      sizes="(max-width: 639px) 90vw, (max-width: 1023px) 70vw, 50vw"
+      className="bg-white object-cover object-top"
+    />
+  );
+}
 
 export default function Work() {
   const reduce = useReducedMotion();
@@ -62,9 +76,9 @@ export default function Work() {
           <div className="mt-8 space-y-4">
             {clientProjects.map((p, i) => (
               <article key={p.title} className="overflow-hidden rounded-[1.5rem] bg-[#f2efe7] text-[#131313] ring-1 ring-white/10">
-                <div className="relative overflow-hidden p-6">
-                  <div className="absolute inset-0"><ProjectArt index={i} tall decor={false} /></div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                <div className={`relative overflow-hidden p-6 ${p.image ? "flex aspect-video flex-col justify-end text-white" : ""}`}>
+                  <div className="absolute inset-0"><WorkCover project={p} index={i} /></div>
+                  <div className={`absolute inset-0 bg-gradient-to-t ${p.image ? "from-black/90 via-black/15" : "from-black/55 via-black/10"} to-transparent`} />
                   <h3 className="font-display relative text-3xl font-bold">{p.title}</h3>
                   <p className="font-serif-accent relative text-lg opacity-90">{p.subtitle}</p>
                 </div>
@@ -130,9 +144,9 @@ export default function Work() {
                 {/* cover: fixed share of the card, type sized to always fit inside */}
                 <div className="relative h-[47%] min-h-0 shrink-0 overflow-hidden">
                   <motion.div style={{ x: artX }} className="absolute -inset-x-[4%] inset-y-0">
-                    <ProjectArt index={i} tall decor={false} />
+                    <WorkCover project={p} index={i} />
                   </motion.div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${p.image ? "from-black/90 via-black/15" : "from-black/55 via-black/10"} to-transparent`} />
                   <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
                       {p.linkLabel && (
@@ -144,7 +158,7 @@ export default function Work() {
                     </div>
                     <div className="text-white">
                       <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
-                        {p.caseStudy ? "Institutional project" : "Client project"}
+                        {p.institutional ? "Institutional project" : "Client project"}
                       </div>
                       <h3 className="font-display mt-1 text-[1.7rem] sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.02] text-balance">
                         {p.title}

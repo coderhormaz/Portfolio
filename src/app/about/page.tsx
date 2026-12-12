@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { education } from "@/data/portfolio";
-import { chainAgentStudy, techShalaStudy } from "@/data/case-studies";
+import { aiSkoolStudy, chainAgentStudy, techShalaStudy } from "@/data/case-studies";
 import { officialProfiles, profileSummary } from "@/data/profile-content";
 import { personSchema } from "@/lib/structured-data";
 
@@ -34,8 +34,11 @@ export default function AboutPage() {
       <h2 className="mt-8 text-2xl font-bold">Next.js and PostgreSQL development</h2>
       <p className="mt-3 leading-relaxed text-white/70">
         My full-stack work includes authentication, role-based access, backend APIs and admin
-        dashboards. At AISkool I worked on authentication and the move from Supabase to
-        self-hosted PostgreSQL. Client work also includes consultation booking, eCommerce and
+        dashboards. I migrated AI Skool’s existing site to self-hosted PostgreSQL, then used its
+        data to build a new learning platform. The{" "}
+        <Link className="underline" href={aiSkoolStudy.path}>AI Skool case study</Link>{" "}
+        shows the new course catalogue and explains what changed for learners and staff.
+        Client work also includes consultation booking, eCommerce and
         corporate content management. See my{" "}
         <Link className="underline" href="/#work">selected web projects</Link> or{" "}
         <Link className="underline" href="/pricing">freelance Next.js pricing</Link>.

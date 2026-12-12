@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/aiskool.png", destination: "/aiskool-learning-platform.webp", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

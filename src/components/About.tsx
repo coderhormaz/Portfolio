@@ -12,7 +12,7 @@ const services = [
   { n: "02", t: "Web3 & agents", d: "Solidity, multi-chain swaps, Pyth oracles, AI trading agents." },
   { n: "03", t: "Mobile apps", d: "React Native / Expo, published on Play Store with real users." },
   { n: "04", t: "Design & motion", d: "Figma to Framer-motion: design systems, 3D, GSAP-level polish." },
-  { n: "05", t: "VPS & DevOps", d: "Nginx, SSL, migrations with zero loss, hardening, pipelines." },
+  { n: "05", t: "VPS & DevOps", d: "Nginx, HTTPS, PostgreSQL migrations and deployment pipelines." },
 ];
 
 const facts = [
@@ -46,8 +46,8 @@ export default function About() {
             <Reveal>
               <p className="max-w-2xl text-[15px] sm:text-base lg:text-xl leading-relaxed text-white/60">
                 I&apos;m Hormaz, a Mumbai-based <span className="font-semibold text-white">full-stack developer</span> with{" "}
-                4+ years of development experience. I completed full-stack work at <span className="rounded-full bg-[#ece8de] px-2.5 py-0.5 text-black text-[0.9em]">AISkool</span>: auth
-                with RBAC, APIs from scratch, and a zero-loss Supabase to self-hosted Postgres migration on VPS. I headed
+                4+ years of development experience. I migrated the original <span className="rounded-full bg-[#ece8de] px-2.5 py-0.5 text-black text-[0.9em]">AI Skool</span>{" "}
+                site, then used its data to build a new learning platform and redesign how students find courses. I headed
                 the IT department at Techshala and compete in hackathons across India.
               </p>
             </Reveal>

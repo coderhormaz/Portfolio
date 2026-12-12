@@ -1,15 +1,64 @@
 export type CaseStudy = {
-  path: "/work/techshala" | "/work/chainagent";
+  path: "/work/aiskool" | "/work/techshala" | "/work/chainagent";
   name: string;
   headline: string;
   title: string;
   description: string;
   question: string;
   summary: string;
+  publishedOn?: string;
+  image?: { src: string; width: number; height: number; alt: string; caption: string };
   details: readonly { label: string; value: string }[];
   breakdown: { heading: string; ordered?: boolean; points: readonly string[] };
   sources: readonly { label: string; url: string }[];
 };
+
+export const aiSkoolCredit = {
+  label: "AI Skool’s developer credit for Hormaz Daruwala",
+  url: "https://aiskool.com/developer",
+};
+
+export const aiSkoolStudy = {
+  path: "/work/aiskool",
+  name: "AI Skool",
+  headline: "How I migrated AI Skool and built its new learning platform",
+  title: "AI Skool Website Migration and Rebuild | Hormaz Daruwala",
+  description:
+    "Hormaz Daruwala migrated AI Skool to self-hosted PostgreSQL, then built a new Next.js learning platform around its data with course previews and staff publishing tools.",
+  question: "What did I build for AI Skool?",
+  summary:
+    "I first migrated AI Skool’s existing site, moving its database from Supabase to self-hosted PostgreSQL. I then used that data to build a new learning platform in Next.js. I redesigned how students find courses and open lessons, and built tools for staff to publish courses and manage access.",
+  publishedOn: "2026-12-12",
+  image: {
+    src: "/aiskool-learning-platform.webp",
+    width: 1344,
+    height: 790,
+    alt: "AI Skool’s homepage with a robot beside the programme and school enquiry buttons, and navigation for Builder Hub and Learning Paths.",
+    caption: "The rebuilt AI Skool homepage. Families can explore programmes, while schools have a separate enquiry route.",
+  },
+  details: [
+    { label: "Client", value: "AI Skool, a robotics, coding and AI education platform for schools and young learners" },
+    { label: "My role", value: "Full-stack development and UI/UX design" },
+    { label: "Database migration", value: "Supabase to self-hosted PostgreSQL" },
+    { label: "New application", value: "Next.js and React" },
+  ],
+  breakdown: {
+    heading: "How did the migration lead to a new platform?",
+    ordered: true,
+    points: [
+      "I moved the original site first. Once its database was on a virtual private server, I wrote the backend APIs for the replacement application against those migrated records. AI Skool’s existing data became the starting point for the new build.",
+      "I designed the navigation around two different tasks. A family choosing a programme can browse individual courses or grade-level bundles in Learning Paths. A student looking for something to make can go straight to projects, competitions and resources in Builder Hub.",
+      "I built the course administration tools, sign-in and role-based permissions. Staff can organise lessons and publish the curriculum. On the App Inventor course page, visitors can watch a preview and see the reading and video lessons. Learners sign in to open the lessons assigned to them.",
+    ],
+  },
+  sources: [
+    aiSkoolCredit,
+    { label: "AI Skool’s rebuilt homepage", url: "https://aiskool.com/" },
+    { label: "App Inventor course preview and curriculum", url: "https://aiskool.com/learning-paths/courses/app-inventor" },
+    { label: "AI Skool’s grade-level programmes", url: "https://aiskool.com/learning-paths/levels" },
+    { label: "Student projects and competitions in Builder Hub", url: "https://aiskool.com/builder-hub" },
+  ],
+} satisfies CaseStudy;
 
 export const techShalaBrief = {
   label: "Vidyalankar Polytechnic’s TechShala Website brief (S-16)",
@@ -80,4 +129,4 @@ export const chainAgentStudy: CaseStudy = {
   ],
 };
 
-export const caseStudies = [techShalaStudy, chainAgentStudy];
+export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy];

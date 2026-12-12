@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/data/case-studies";
 import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
@@ -17,6 +18,8 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         mainEntityOfPage: url,
         isPartOf: { "@id": WEBSITE_ID },
         author: { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME, url: `${SITE_URL}/about` },
+        datePublished: study.publishedOn,
+        image: study.image && `${SITE_URL}${study.image.src}`,
         citation: study.sources.map(({ url: citation }) => citation),
       },
       {
@@ -43,10 +46,29 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
       <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight sm:text-5xl">{study.headline}</h1>
       <p className="mt-4 text-sm text-white/65">
         By <Link href="/about" className="underline underline-offset-4 hover:text-white">{SITE_NAME}</Link>
+        {study.publishedOn && (
+          <> · <time dateTime={study.publishedOn}>{new Date(study.publishedOn).toLocaleDateString("en-GB", {
+            day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+          })}</time></>
+        )}
       </p>
 
       <h2 className="mt-10 text-2xl font-bold">{study.question}</h2>
       <p className="mt-3 leading-relaxed text-white/75">{study.summary}</p>
+
+      {study.image && (
+        <figure className="mt-8">
+          <Image
+            src={study.image.src}
+            width={study.image.width}
+            height={study.image.height}
+            alt={study.image.alt}
+            sizes="(max-width: 768px) 100vw, 720px"
+            className="h-auto w-full rounded-xl"
+          />
+          <figcaption className="mt-2 text-sm leading-relaxed text-white/65">{study.image.caption}</figcaption>
+        </figure>
+      )}
 
       <dl className="mt-8 grid gap-4 rounded-xl border border-white/15 p-5 sm:grid-cols-2">
         {study.details.map(({ label, value }) => (
