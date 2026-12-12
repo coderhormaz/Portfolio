@@ -8,16 +8,28 @@ import { clientProjects, type Project } from "@/data/portfolio";
 import { SectionHead } from "./ui";
 import ProjectArt from "./ProjectArt";
 
-function WorkCover({ project, index }: { project: Project; index: number }) {
-  if (!project.image) return <ProjectArt index={index} tall decor={false} />;
+function ScreenshotHeader({ project }: { project: Project }) {
+  if (!project.image) return null;
   return (
-    <Image
-      src={project.image}
-      alt={`${project.title} homepage`}
-      fill
-      sizes="(max-width: 639px) 90vw, (max-width: 1023px) 70vw, 50vw"
-      className="bg-white object-cover object-top"
-    />
+    <>
+      <div className="relative aspect-[1344/790] max-h-[44%] w-full shrink-0 bg-[#f5f8fa]">
+        <Image
+          src={project.image}
+          alt={`${project.title} homepage`}
+          fill
+          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 70vw, 50vw"
+          className="object-contain"
+        />
+      </div>
+      <div className="flex shrink-0 items-center justify-between gap-3 px-5 pt-4 sm:px-6">
+        <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{project.title}</h3>
+        {project.link && (
+          <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4">
+            Visit site <ArrowUpRight className="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -76,12 +88,16 @@ export default function Work() {
           <div className="mt-8 space-y-4">
             {clientProjects.map((p, i) => (
               <article key={p.title} className="overflow-hidden rounded-[1.5rem] bg-[#f2efe7] text-[#131313] ring-1 ring-white/10">
-                <div className={`relative overflow-hidden p-6 ${p.image ? "flex aspect-video flex-col justify-end text-white" : ""}`}>
-                  <div className="absolute inset-0"><WorkCover project={p} index={i} /></div>
-                  <div className={`absolute inset-0 bg-gradient-to-t ${p.image ? "from-black/90 via-black/15" : "from-black/55 via-black/10"} to-transparent`} />
-                  <h3 className="font-display relative text-3xl font-bold">{p.title}</h3>
-                  <p className="font-serif-accent relative text-lg opacity-90">{p.subtitle}</p>
-                </div>
+                {p.image ? (
+                  <ScreenshotHeader project={p} />
+                ) : (
+                  <div className="relative overflow-hidden p-6">
+                    <div className="absolute inset-0"><ProjectArt index={i} tall decor={false} /></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                    <h3 className="font-display relative text-3xl font-bold">{p.title}</h3>
+                    <p className="font-serif-accent relative text-lg opacity-90">{p.subtitle}</p>
+                  </div>
+                )}
                 <div className="p-6">
                   <p className="text-sm leading-relaxed text-black/60">{p.description}</p>
                   {(p.caseStudy || p.link) && (
@@ -142,36 +158,40 @@ export default function Work() {
                 data-hover
               >
                 {/* cover: fixed share of the card, type sized to always fit inside */}
-                <div className="relative h-[47%] min-h-0 shrink-0 overflow-hidden">
-                  <motion.div style={{ x: artX }} className="absolute -inset-x-[4%] inset-y-0">
-                    <WorkCover project={p} index={i} />
-                  </motion.div>
-                  <div className={`absolute inset-0 bg-gradient-to-t ${p.image ? "from-black/90 via-black/15" : "from-black/55 via-black/10"} to-transparent`} />
-                  <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-3">
-                      {p.linkLabel && (
-                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white bg-black/35 backdrop-blur px-3 py-1.5 rounded-full border border-white/20 break-all">
-                          {p.linkLabel}
-                        </span>
-                      )}
-                      <span className="font-display text-5xl sm:text-6xl font-bold leading-[0.85] text-white/25 shrink-0">0{i + 1}</span>
-                    </div>
-                    <div className="text-white">
-                      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
-                        {p.institutional ? "Institutional project" : "Client project"}
+                {p.image ? (
+                  <ScreenshotHeader project={p} />
+                ) : (
+                  <div className="relative h-[47%] min-h-0 shrink-0 overflow-hidden">
+                    <motion.div style={{ x: artX }} className="absolute -inset-x-[4%] inset-y-0">
+                      <ProjectArt index={i} tall decor={false} />
+                    </motion.div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                    <div className="relative flex h-full flex-col justify-between p-5 sm:p-6">
+                      <div className="flex items-start justify-between gap-3">
+                        {p.linkLabel && (
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white bg-black/35 backdrop-blur px-3 py-1.5 rounded-full border border-white/20 break-all">
+                            {p.linkLabel}
+                          </span>
+                        )}
+                        <span className="font-display text-5xl sm:text-6xl font-bold leading-[0.85] text-white/25 shrink-0">0{i + 1}</span>
                       </div>
-                      <h3 className="font-display mt-1 text-[1.7rem] sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.02] text-balance">
-                        {p.title}
-                      </h3>
-                      <p className="font-serif-accent mt-0.5 text-base sm:text-lg leading-snug opacity-90 truncate">{p.subtitle}</p>
+                      <div className="text-white">
+                        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85">
+                          {p.institutional ? "Institutional project" : "Client project"}
+                        </div>
+                        <h3 className="font-display mt-1 text-[1.7rem] sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.02] text-balance">
+                          {p.title}
+                        </h3>
+                        <p className="font-serif-accent mt-0.5 text-base sm:text-lg leading-snug opacity-90 truncate">{p.subtitle}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 {/* body */}
                 <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 p-5 sm:p-6">
                   <div className="min-w-0">
                     <p className="text-[13px] sm:text-sm leading-relaxed text-black/60">{p.description}</p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className={`mt-3 flex flex-wrap gap-1.5 ${p.image ? "[@media(max-height:740px)]:hidden" : ""}`}>
                       {p.tags.slice(0, 4).map((t) => (
                         <span key={t} className="rounded-full bg-black/[0.05] border border-black/10 px-2.5 py-1 text-[11px] font-medium text-black/60">{t}</span>
                       ))}
