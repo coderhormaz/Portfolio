@@ -5,21 +5,15 @@ import Image from "next/image";
 import { useRef } from "react";
 import { ArrowUpRight, Asterisk } from "lucide-react";
 import { education, profile } from "@/data/portfolio";
+import { aiSkoolStudy, chainAgentStudy, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
 import { Reveal, SectionHead } from "./ui";
 
 const services = [
-  { n: "01", t: "Full-stack platforms", d: "Next.js, APIs, Postgres, auth & RBAC, admin systems that scale." },
-  { n: "02", t: "Web3 & agents", d: "Solidity, multi-chain swaps, Pyth oracles, AI trading agents." },
-  { n: "03", t: "Mobile apps", d: "React Native / Expo, published on Play Store with real users." },
-  { n: "04", t: "Design & motion", d: "Figma to Framer-motion: design systems, 3D, GSAP-level polish." },
-  { n: "05", t: "VPS & DevOps", d: "Nginx, HTTPS, PostgreSQL migrations and deployment pipelines." },
-];
-
-const facts = [
-  { value: "4+", label: "Years of development" },
-  { value: "20+", label: "Hackathons" },
-  { value: "4", label: "Roles led" },
-  { value: "10+", label: "Live launches" },
+  { title: "Learning platforms", detail: "Course catalogues, lesson publishing and student access", href: aiSkoolStudy.path },
+  { title: "Dashboards and admin tools", detail: "Event registration, attendance and staff permissions", href: techShalaStudy.path },
+  { title: "Database migrations", detail: "Moving an app from Supabase to self-hosted PostgreSQL", href: `${aiSkoolStudy.path}#migration-checklist` },
+  { title: "Mobile apps", detail: "React Native and Expo apps with reminders and home-screen widgets", href: parsiCalendarStudy.path },
+  { title: "Web3 prototypes", detail: "Provider discovery with ENS and per-request payments with x402", href: chainAgentStudy.path },
 ];
 
 export default function About() {
@@ -33,10 +27,10 @@ export default function About() {
       <div className="relative mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8">
         <SectionHead
           index="01"
-          eyebrow="About · Who I am"
+          eyebrow="About my work"
           lines={[
-            <>I build the product</>,
-            <>and run the <span className="font-serif-accent font-normal text-[#ff4d00]">infrastructure.</span></>,
+            <>From the first screen</>,
+            <>to the <span className="font-serif-accent font-normal text-[#ff4d00]">database.</span></>,
           ]}
         />
 
@@ -45,17 +39,17 @@ export default function About() {
           <div className="min-w-0">
             <Reveal>
               <p className="max-w-2xl text-[15px] sm:text-base lg:text-xl leading-relaxed text-white/60">
-                I&apos;m Hormaz, a Mumbai-based <span className="font-semibold text-white">full-stack developer</span> with{" "}
-                4+ years of development experience. I migrated the original <span className="rounded-full bg-[#ece8de] px-2.5 py-0.5 text-black text-[0.9em]">AI Skool</span>{" "}
-                site, then used its data to build a new learning platform and redesign how students find courses. I headed
-                the IT department at Techshala and compete in hackathons across India.
+                A student wants to get to the next lesson. The person running the course needs
+                to know who can open it and how to change it. I design both sides of that
+                experience, write the APIs and run the server.
               </p>
             </Reveal>
 
             <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
               {services.map((s, i) => (
-                <motion.div
-                  key={s.n}
+                <motion.a
+                  key={s.href}
+                  href={s.href}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -63,13 +57,13 @@ export default function About() {
                   className="group grid grid-cols-[36px_1fr_auto] sm:grid-cols-[48px_1fr_auto] items-start sm:items-center gap-3 sm:gap-4 py-4 sm:py-5 transition hover:bg-white/[0.04] px-2 -mx-2 rounded-xl"
                   data-hover
                 >
-                  <span className="font-mono text-xs text-[#ff4d00] pt-1 sm:pt-0">({s.n})</span>
+                  <span className="font-mono text-xs text-[#ff4d00] pt-1 sm:pt-0">0{i + 1}</span>
                   <div className="min-w-0">
-                    <p className="font-display text-base sm:text-lg lg:text-xl font-bold tracking-tight text-balance">{s.t}</p>
-                    <p className="mt-0.5 text-[13px] sm:text-sm text-white/50">{s.d}</p>
+                    <h3 className="font-display text-base sm:text-lg lg:text-xl font-bold tracking-tight text-balance">{s.title}</h3>
+                    <p className="mt-0.5 text-[13px] sm:text-sm text-white/65">{s.detail}</p>
                   </div>
-                  <ArrowUpRight className="hidden sm:block h-5 w-5 shrink-0 opacity-0 transition group-hover:opacity-100 group-hover:rotate-45 text-[#ff4d00]" />
-                </motion.div>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 transition group-hover:rotate-45 text-[#ff4d00]" />
+                </motion.a>
               ))}
             </div>
           </div>
@@ -94,20 +88,13 @@ export default function About() {
                   </span>
                 </div>
                 <p className="font-display relative mt-5 text-2xl font-bold leading-tight text-balance sm:text-[1.7rem]">
-                  Full-stack engineer for web, mobile and on-chain products.
+                  <a href="/about" className="hover:text-accent-soft">Hormaz Daruwala ↗</a>
                 </p>
               </div>
-              {/* facts */}
-              <div className="grid grid-cols-2 gap-px bg-white/10">
-                {facts.map((f) => (
-                  <div key={f.label} className="bg-[#131313] px-5 py-4">
-                    <p className="font-display text-2xl font-bold tracking-tight text-[#ff4d00]">
-                      {f.value}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">{f.label}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="border-y border-white/10 px-5 py-4 leading-relaxed text-white/70 sm:px-6">
+                I work remotely from Mumbai, where I’m studying information technology.
+                You can find my code on <a className="underline" rel="me" href={profile.github}>GitHub as coderhormaz</a>.
+              </p>
               {/* education */}
               <div className="space-y-3 p-5 sm:p-6">
                 {education.map((e) => (

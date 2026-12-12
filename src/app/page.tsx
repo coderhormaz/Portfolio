@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import About from "@/components/About";
@@ -10,8 +9,8 @@ import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 import { marqueeItems } from "@/data/portfolio";
 import { caseStudies } from "@/data/case-studies";
-import { HOME_DESCRIPTION, pageMetadata, PERSON_ID, SITE_NAME, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { personSchema } from "@/lib/structured-data";
+import { HOME_DESCRIPTION, pageMetadata, PERSON_ID, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { personSchema, websiteSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("/", SITE_TITLE, HOME_DESCRIPTION);
 
@@ -19,14 +18,24 @@ export default function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": WEBSITE_ID,
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-        publisher: { "@id": PERSON_ID },
-      },
+      websiteSchema,
       personSchema,
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#page`,
+        name: SITE_TITLE,
+        description: HOME_DESCRIPTION,
+        url: `${SITE_URL}/`,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+        hasPart: caseStudies.map((study) => ({
+          "@type": "Article",
+          "@id": `${SITE_URL}${study.path}#article`,
+          url: `${SITE_URL}${study.path}`,
+          headline: study.headline,
+          author: { "@id": PERSON_ID },
+        })),
+      },
     ],
   };
 
@@ -45,13 +54,6 @@ export default function Home() {
       />
       <Experience />
       <Work />
-      <nav aria-label="Project case studies" className="mx-auto flex w-full max-w-[1440px] flex-wrap gap-x-6 gap-y-3 px-5 py-6 text-sm sm:px-6 lg:px-8">
-        {caseStudies.map((study) => (
-          <Link key={study.path} href={study.path} className="font-semibold underline underline-offset-4 hover:text-accent-soft">
-            {study.name} case study
-          </Link>
-        ))}
-      </nav>
       <Projects />
       <Skills />
       <Faq />

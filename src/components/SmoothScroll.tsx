@@ -5,6 +5,7 @@ import Lenis from "lenis";
 
 export default function SmoothScroll() {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       duration: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -16,7 +17,7 @@ export default function SmoothScroll() {
        sync Lenis to the target section so it doesn't fight the native jump. */
     const initialHash = window.location.hash;
     if (initialHash && initialHash !== "#") {
-      const el = document.querySelector(initialHash);
+      const el = document.getElementById(initialHash.slice(1));
       if (el) {
         requestAnimationFrame(() =>
           lenis.scrollTo(el as HTMLElement, { immediate: true, offset: 0 })
@@ -30,7 +31,7 @@ export default function SmoothScroll() {
       if (!anchor) return;
       const id = anchor.getAttribute("href");
       if (!id || id === "#") return;
-      const el = document.querySelector(id);
+      const el = document.getElementById(id.slice(1));
       if (el) {
         e.preventDefault();
         // CSS scroll-margin-top already offsets anchors; keep Lenis in sync with it

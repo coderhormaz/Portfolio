@@ -3,6 +3,7 @@
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { experiences } from "@/data/portfolio";
+import { aiSkoolCredit, techShalaStudy } from "@/data/case-studies";
 import { Reveal, SectionHead } from "./ui";
 
 export default function Experience() {
@@ -61,8 +62,8 @@ export default function Experience() {
       <div className="mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8">
         <SectionHead
           index="02"
-          eyebrow="Experience · Where I've shipped"
-          lines={[<>Proof, not <span className="font-serif-accent font-normal text-[#ff4d00]">promises.</span></>]}
+          eyebrow="Experience"
+          lines={[<>Where I’ve <span className="font-serif-accent font-normal text-[#ff4d00]">worked.</span></>]}
         />
 
         <div ref={ref} className="mt-8 sm:mt-14 grid min-w-0 gap-8 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr]">
@@ -72,26 +73,21 @@ export default function Experience() {
               <div className="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#ff4d00]/15 blur-[80px]" />
               <Reveal>
                 <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#ff4d00]">
-                  The short version
+                  One recurring problem
                 </p>
                 <p className="font-display mt-3 text-xl sm:text-2xl font-bold leading-snug tracking-tight text-balance">
-                  Real platforms with real users, teams that ship, infrastructure that holds.
+                  Who should be able to change what?
                 </p>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/55">
-                  I leave every codebase, team and server better than I found it.
+                  At TechShala, a student could browse events while an organiser could
+                  record attendance. At AI Skool, a learner could open a lesson while
+                  staff could publish it. Both projects needed clear permissions.
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-6">
-                  {[
-                    { v: "4", l: "Roles", hot: true },
-                    { v: "10+", l: "Modules shipped", hot: false },
-                  ].map((s) => (
-                    <div key={s.l} className="min-w-0 rounded-2xl border border-white/10 bg-black/30 px-3 py-4 text-center transition hover:border-[#ff4d00]/50">
-                      <p className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${s.hot ? "text-[#ff4d00]" : ""}`}>{s.v}</p>
-                      <p className="mt-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-white/40 leading-relaxed">{s.l}</p>
-                    </div>
-                  ))}
+                <div className="mt-6 grid gap-4 border-t border-white/10 pt-6 text-sm">
+                  <a className="underline underline-offset-4 hover:text-accent-soft" href={aiSkoolCredit.url}>Read AI Skool’s developer credit</a>
+                  <a className="underline underline-offset-4 hover:text-accent-soft" href={techShalaStudy.path}>See my work on TechShala</a>
                 </div>
               </Reveal>
             </div>

@@ -73,7 +73,19 @@ export const MCP_TOOLS = [
 
 export function callMcpTool(name: string, args: Record<string, unknown>) {
   if (name === "get_profile") {
-    const full = { name: profile.name, roles: profile.roles, email: profile.email, availability: profile.availability, site: SITE_URL };
+    const full = {
+      name: profile.name,
+      tagline: profile.tagline,
+      roles: profile.roles,
+      email: profile.email,
+      availability: profile.availability,
+      location: profile.location,
+      site: SITE_URL,
+      github: profile.github,
+      linkedin: profile.linkedin,
+      devfolio: profile.devfolio,
+      googlePlay: profile.googlePlay,
+    };
     return pick(full, args.fields);
   }
   if (name === "list_projects") {

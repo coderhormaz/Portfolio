@@ -13,6 +13,8 @@ export async function GET() {
     portfolio: profile.portfolio,
     github: profile.github,
     linkedin: profile.linkedin,
+    devfolio: profile.devfolio,
+    googlePlay: profile.googlePlay,
     stats,
     docs: `${SITE_URL}/docs`,
     openapi: `${SITE_URL}/openapi.json`,

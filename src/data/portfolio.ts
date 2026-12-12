@@ -1,5 +1,5 @@
 import { SITE_HOST } from "@/lib/site";
-import { aiSkoolStudy, chainAgentStudy, techShalaStudy, type CaseStudy } from "@/data/case-studies";
+import { aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaStudy, type CaseStudy } from "@/data/case-studies";
 
 export const profile = {
   name: "Hormaz Daruwala",
@@ -12,14 +12,15 @@ export const profile = {
     "Mobile App Developer",
   ],
   tagline:
-    "4+ years building web apps, blockchain systems and mobile experiences. 20+ hackathons, 1 first-place win, an ETH Mumbai bounty, and an app published on Google Play.",
+    "Freelance full-stack developer in Mumbai. I build Next.js and PostgreSQL platforms for teams managing courses, bookings and orders. I also built Parsi Calendar for Android.",
   email: "hormazdaruwala86@gmail.com",
   phone: "+91 9082920942",
   location: "Mumbai, India",
   portfolio: SITE_HOST,
   github: "https://github.com/coderhormaz",
-  linkedin: "https://linkedin.com/in/hormazdaruwala",
+  linkedin: "https://www.linkedin.com/in/hormazdaruwala/",
   devfolio: "https://devfolio.co/@Hormaz",
+  googlePlay: "https://play.google.com/store/apps/developer?id=Hormaz+Daruwala",
   availability: "Open to freelance & full-time",
   resume: "/Hormaz_Resume.pdf",
   resumeLabel: "Hormaz_Daruwala_Resume.pdf",
@@ -28,7 +29,7 @@ export const profile = {
 export const stats = [
   { value: "4+", label: "Years of development experience" },
   { value: "20+", label: "Hackathons competed" },
-  { value: "2", label: "Major wins · 1st + ETH bounty" },
+  { value: "2", label: "First place and an ETHMumbai team pool prize" },
   { value: "10+", label: "Live client & Web3 launches" },
 ];
 
@@ -73,12 +74,12 @@ export const experiences: Experience[] = [
   },
   {
     role: "IT Department Head",
-    org: "Techshala",
+    org: "TechShala",
     orgDetail: "Vidyalankar Polytechnic",
     period: "Jul 2025 – Apr 2026",
     points: [
       "Led the college student IT body, overseeing technical projects, workshops and developer mentorship.",
-      "Architected techshala.vpt.edu.in with a 10-module admin panel: events, users, leaderboard, freelance, VAC tracks, team + RBAC.",
+      "Built the TechShala site and admin tools for events, attendance, team membership and certificate checks.",
     ],
     tags: ["Leadership", "Next.js", "PostgreSQL", "Admin Panel"],
   },
@@ -100,7 +101,7 @@ export const experiences: Experience[] = [
     period: "2023 · 2024",
     points: [
       "Led teams shortlisted for the SIH main hackathon at the all-India level twice, beyond the internal college round.",
-      "Drove technical direction, task splits and judging-criteria strategy across the builds.",
+      "Chose the stack, split the work across the team and prepared the demo for judging.",
     ],
     tags: ["Leadership", "Strategy", "Full Stack"],
   },
@@ -173,7 +174,7 @@ export const clientProjects: Project[] = [
     title: "Aurenext",
     subtitle: "Dermatology & Skincare Platform",
     description:
-      "Consultation booking, skincare eCommerce (cart, orders, stock alerts), revenue analytics dashboard, admin controls and doctor profile.",
+      "Patients can book a consultation and order skincare products. I built the dashboard the clinic uses to check orders, stock and revenue.",
     tags: ["Next.js", "PostgreSQL", "eCommerce", "Booking"],
     featured: true,
     video: "/tarannumkhan.mp4",
@@ -195,7 +196,7 @@ export const clientProjects: Project[] = [
     title: "Marudhar Metals",
     subtitle: "Corporate site + CMS admin",
     description:
-      "Complete company website with fully customisable CMS-style admin panel and technical SEO optimisation.",
+      "I built the company website and a content editor so the Marudhar Metals team can update its own pages. I also set up metadata and crawl controls.",
     tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
     link: "https://www.marudharmetals.com/",
     linkLabel: "marudharmetals.com",
@@ -204,7 +205,6 @@ export const clientProjects: Project[] = [
     highlights: [
       "CMS-style admin so the client updates content without developer involvement.",
       "Technical SEO pass covering metadata, structure and crawl behaviour.",
-      "Delivered as a complete company website, not a template reskin.",
     ],
     metrics: [
       { v: "CMS", l: "client editable" },
@@ -216,7 +216,7 @@ export const clientProjects: Project[] = [
     title: "Markobenz Industries",
     subtitle: "EPS manufacturer · corporate site",
     description:
-      "Corporate website for Pune's Expandable Polystyrene manufacturer: product catalogue (EPS resin, white EPS), company information, FAQ and enquiry flows.",
+      "I built a catalogue for a Pune manufacturer of expandable polystyrene. Buyers can compare resin grades, read the company’s policies and request a quote.",
     tags: ["Next.js", "Corporate", "SEO", "Manufacturing"],
     link: "https://www.markobenz.com/",
     linkLabel: "markobenz.com",
@@ -237,7 +237,7 @@ export const clientProjects: Project[] = [
     title: "Discover Technologies",
     subtitle: "Digital studio website",
     description:
-      "Studio site for websites, LMS platforms and custom software: services, selected work showcase, internship applications and project enquiry flow.",
+      "I built separate paths for businesses looking for a software studio and students applying for internships. Each project links to the finished site.",
     tags: ["Next.js", "Studio", "CMS", "Internships"],
     link: "https://discovertechnologies.co.in",
     linkLabel: "discovertechnologies.co.in",
@@ -258,7 +258,7 @@ export const clientProjects: Project[] = [
     title: "Language Seva",
     subtitle: "Language training & services platform",
     description:
-      "Complete language services platform: self-paced and trainer-led courses (Mandarin, Japanese, Korean, Spanish and more), student login, translation across 50+ languages, interpretation, corporate services and certificate verification.",
+      "Students can compare self-paced and teacher-led courses, sign in and verify their certificates. Businesses can enquire about translation and interpreting.",
     tags: ["Next.js", "EdTech", "Courses", "Student Login"],
     link: "https://languageseva.com",
     linkLabel: "languageseva.com",
@@ -346,17 +346,20 @@ export const personalProjects: Project[] = [
     ],
   },
   {
-    title: "Parsi Calendar",
-    subtitle: "Published on Google Play",
+    title: parsiCalendarStudy.name,
+    subtitle: "Shenshai calendar for Android",
     description:
-      "Mobile app for the Parsi/Zoroastrian community, with Parsi + Gregorian events, reminders, monthly / weekly / agenda views.",
+      "A React Native app for Parsi dates, festivals and family events. Check the Shenshai date on a home-screen widget or set a reminder for an upcoming Navjote.",
+    link: parsiCalendarListing.url,
+    linkLabel: "View on Google Play",
+    caseStudy: parsiCalendarStudy.path,
     tags: ["React Native", "Expo", "TypeScript", "Mobile"],
     year: "2026",
     role: "Sole developer · design · release",
     highlights: [
       "Built the Parsi and Gregorian event model so both calendars stay in sync from one dataset.",
-      "Shipped reminder scheduling that survives device reboot and time-zone changes.",
-      "Took it through the full Play Store review and published it for real users.",
+      "Added reminders with a preview of when each notification will fire.",
+      "Designed home-screen widgets for the current Parsi date and upcoming personal events.",
     ],
     metrics: [
       { v: "1", l: "app on Play Store" },
@@ -598,7 +601,7 @@ export type Hackathon = {
 };
 
 export const hackathons: Hackathon[] = [
-  { name: "ETH Mumbai 2026", result: "Bounty Win", kind: "bounty" },
+  { name: "ETHMumbai 2026", result: "ENS pool prize · Team Code Blockerz", kind: "bounty" },
   { name: "Industrial Hackathon 2026", result: "1st Place", kind: "first" },
   { name: "Smart India Hackathon", result: "Main Event Shortlist · 2×", kind: "selected" },
   { name: "ETHGlobal New Delhi 2025", result: "Participant", kind: "participant" },

@@ -1,15 +1,19 @@
 export type CaseStudy = {
-  path: "/work/aiskool" | "/work/techshala" | "/work/chainagent";
+  path: "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar";
   name: string;
+  specialty: string;
+  topics: readonly string[];
   headline: string;
   title: string;
   description: string;
   question: string;
   summary: string;
-  publishedOn?: string;
+  publishedOn: string;
+  modifiedOn?: string;
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   details: readonly { label: string; value: string }[];
   breakdown: { heading: string; ordered?: boolean; points: readonly string[] };
+  checklist?: { heading: string; points: readonly string[] };
   sources: readonly { label: string; url: string }[];
 };
 
@@ -21,8 +25,10 @@ export const aiSkoolCredit = {
 export const aiSkoolStudy = {
   path: "/work/aiskool",
   name: "AI Skool",
+  specialty: "Learning platform",
+  topics: ["learning platform", "Supabase", "PostgreSQL migration", "database migration", "course catalogue"],
   headline: "How I migrated AI Skool and built its new learning platform",
-  title: "AI Skool Website Migration and Rebuild | Hormaz Daruwala",
+  title: "AI Skool’s PostgreSQL Migration & Rebuild | Hormaz Daruwala",
   description:
     "Hormaz Daruwala migrated AI Skool to self-hosted PostgreSQL, then built a new Next.js learning platform around its data with course previews and staff publishing tools.",
   question: "What did I build for AI Skool?",
@@ -51,6 +57,15 @@ export const aiSkoolStudy = {
       "I built the course administration tools, sign-in and role-based permissions. Staff can organise lessons and publish the curriculum. On the App Inventor course page, visitors can watch a preview and see the reading and video lessons. Learners sign in to open the lessons assigned to them.",
     ],
   },
+  checklist: {
+    heading: "What should you check before switching a learning platform to a new database?",
+    points: [
+      "Pick a course that already has learners. Compare its lesson order, previews and published status on the old site and the replacement.",
+      "Open the same course as a visitor, an enrolled learner and a learner on a different programme. Check which lessons each person can open, including through a saved link.",
+      "Ask a staff member to edit a draft, preview it and publish it. Check that the right students can see the change and that a learner account can’t publish a lesson.",
+      "List the jobs the previous provider handled alongside the database. Include sign-in, file storage, scheduled backups and recovery in the handover plan.",
+    ],
+  },
   sources: [
     aiSkoolCredit,
     { label: "AI Skool’s rebuilt homepage", url: "https://aiskool.com/" },
@@ -68,13 +83,17 @@ export const techShalaBrief = {
 export const techShalaStudy: CaseStudy = {
   path: "/work/techshala",
   name: "TechShala",
+  specialty: "Campus events",
+  topics: ["Vidyalankar Polytechnic", "student events", "attendance", "certificate verification"],
   headline: "Building TechShala’s student events platform",
   title: "TechShala Student Events Platform | Hormaz Daruwala",
   description:
     "How Hormaz Daruwala built TechShala’s Next.js platform for Vidyalankar Polytechnic, including event operations, an admin dashboard and role-based access.",
-  question: "What did Hormaz Daruwala build for TechShala?",
+  question: "What did I build for TechShala?",
   summary:
-    "Hormaz Daruwala worked with the TechShala Committee to build Vidyalankar Polytechnic’s student technology platform. The platform pairs public event pages with an admin dashboard for managing events, teams and roles. His work also covered college email verification, role-based access, attendance tracking and certificate verification.",
+    "I worked with the TechShala Committee at Vidyalankar Polytechnic to build a site for student events. A student needs to find a workshop. The organiser needs to know who attended and whether a certificate is valid. I built the public pages and the dashboard that connects those tasks.",
+  publishedOn: "2026-12-11",
+  modifiedOn: "2026-12-12",
   details: [
     { label: "Organisation", value: "TechShala, Vidyalankar Polytechnic" },
     { label: "Project period", value: "2025–2026" },
@@ -82,12 +101,11 @@ export const techShalaStudy: CaseStudy = {
     { label: "Stack", value: "Next.js, React, TypeScript, Tailwind CSS, Supabase and PostgreSQL" },
   ],
   breakdown: {
-    heading: "How the platform supports event operations",
+    heading: "Who can publish an event or verify attendance?",
     points: [
-      "Public event pages give students a place to see the committee’s events and workshops.",
-      "The admin dashboard brings event management, team membership and role management together for organisers.",
-      "College email verification and role-based access distinguish campus identity from permissions to manage the platform.",
-      "Attendance and certificate verification have dedicated APIs so organisers can track participation and check issued certificates.",
+      "I separated college email verification from staff permissions. A verified address tells the platform someone belongs to the college. Their role determines which events and teams they can manage.",
+      "Organisers can publish events and maintain the committee roster from one dashboard. Students can browse the public pages without entering the admin area.",
+      "I wrote separate APIs for recording attendance and checking issued certificates. The first answers who took part in an event. The second lets someone check a certificate after the event has ended.",
     ],
   },
   sources: [
@@ -99,13 +117,17 @@ export const techShalaStudy: CaseStudy = {
 export const chainAgentStudy: CaseStudy = {
   path: "/work/chainagent",
   name: "ChainAgent",
-  headline: "ChainAgent’s ENS discovery and x402 payments",
-  title: "ChainAgent x402 and ENS Case Study | Hormaz Daruwala",
+  specialty: "ENS & x402",
+  topics: ["ETHMumbai", "ENS", "x402", "Web3", "blockchain", "Base Sepolia", "USDC"],
+  headline: "How ChainAgent finds an AI provider and pays per request",
+  title: "ChainAgent at ETHMumbai 2026 | ENS, x402 & Hormaz Daruwala",
   description:
     "How the ChainAgent team used ENS discovery and x402 for per-request USDC payments on Base Sepolia, and earned an ENS pool prize at ETHMumbai 2026.",
   question: "How does ChainAgent use ENS and x402?",
   summary:
-    "ChainAgent is a hackathon prototype for paying per AI request. It uses Ethereum Name Service (ENS) metadata to help clients find a provider and its pricing, then uses x402 to request payment in USDC. The repository documents payment verification on Base Sepolia. ChainAgent earned an ENS pool prize at ETHMumbai 2026.",
+    "At ETHMumbai 2026, I worked with Code Blockerz on ChainAgent. Our prototype used Ethereum Name Service (ENS) records to find an AI provider and its price. We used x402 to request payment for a single query and verified USDC payments on the Base Sepolia testnet. Our team received an ENS pool prize.",
+  publishedOn: "2026-12-11",
+  modifiedOn: "2026-12-12",
   details: [
     { label: "Event", value: "ETHMumbai 2026" },
     { label: "Team", value: "Code Blockerz" },
@@ -129,4 +151,39 @@ export const chainAgentStudy: CaseStudy = {
   ],
 };
 
-export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy];
+export const parsiCalendarListing = {
+  label: "Parsi Calendar – Shenshai on Google Play",
+  url: "https://play.google.com/store/apps/details?id=tech.hormaz.calendar",
+};
+
+export const parsiCalendarStudy: CaseStudy = {
+  path: "/work/parsi-calendar",
+  name: "Parsi Calendar",
+  specialty: "Android app",
+  topics: ["Android", "Shenshai", "React Native", "Expo", "Google Play"],
+  headline: "Building Parsi Calendar for Android",
+  title: "Parsi Calendar for Android | Hormaz Daruwala",
+  description:
+    "Hormaz Daruwala built Parsi Calendar – Shenshai with React Native and Expo. See how the Android app handles Parsi dates, family events and reminders.",
+  question: "What can you do with Parsi Calendar?",
+  summary:
+    "I built Parsi Calendar for people who keep track of family events in both the Shenshai and Gregorian calendars. You can check today’s Roj and Mah, look up a festival or set a reminder for a Navjote. I designed the Android app, built it with React Native and Expo, and published it on Google Play under my own name.",
+  publishedOn: "2026-12-12",
+  details: [
+    { label: "My role", value: "Design, development and Android release" },
+    { label: "Built with", value: "React Native, Expo and TypeScript" },
+    { label: "Calendar", value: "Parsi Shenshai and Gregorian dates" },
+    { label: "Distribution", value: "Google Play" },
+  ],
+  breakdown: {
+    heading: "How the calendar fits into a day",
+    points: [
+      "For a quick check, the Today screen shows the Parsi day (Roj) and month (Mah). The home-screen widget puts those details beside the time period (Geh) so you can read them without opening the app.",
+      "For planning ahead, the month and week views put festivals alongside personal events. The agenda collects upcoming dates into a list, which is easier to skim when you’re looking for the next family occasion.",
+      "You can attach a reminder to an event and check when it will go off before saving. A separate widget shows upcoming personal events.",
+    ],
+  },
+  sources: [parsiCalendarListing],
+};
+
+export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy, parsiCalendarStudy];

@@ -7,15 +7,15 @@ export const SITE_URL =
 
 export const SITE_HOST = new URL(SITE_URL).host;
 export const SITE_NAME = "Hormaz Daruwala";
-export const SITE_TITLE = "Hormaz Daruwala | Full-Stack Developer in Mumbai";
+export const SITE_TITLE = "Hormaz Daruwala | Freelance Full-Stack Developer in Mumbai";
 export const SITE_DESCRIPTION =
-  "Hormaz Daruwala is a Mumbai full-stack developer who builds Next.js and PostgreSQL platforms, React Native apps, and Web3 projects with AI agents.";
+  "Hormaz Daruwala is a freelance full-stack developer in Mumbai. His work includes AI Skool’s learning platform, Parsi Calendar for Android and the ChainAgent team prototype.";
 export const HOME_DESCRIPTION =
-  "Explore Hormaz Daruwala’s Next.js and PostgreSQL work in Mumbai, including TechShala’s student platform and ChainAgent, an ETHMumbai 2026 team project.";
+  "Hire Hormaz Daruwala, a freelance Next.js and PostgreSQL developer in Mumbai. Explore AI Skool’s platform rebuild, see project pricing and discuss your brief.";
 export const ABOUT_TITLE = "About Hormaz Daruwala | Mumbai Full-Stack Developer";
 export const ABOUT_DESCRIPTION =
-  "Get to know Hormaz Daruwala, a Mumbai full-stack developer. See his work on TechShala and ChainAgent, plus his education and official profiles.";
-export const PRICING_TITLE = "Freelance Next.js Pricing | Hormaz Daruwala";
+  "Meet Hormaz Daruwala (coderhormaz), the Mumbai developer behind Parsi Calendar. Read his AI Skool and TechShala case studies and find his official profiles.";
+export const PRICING_TITLE = "Freelance Next.js Development Pricing | Hormaz Daruwala";
 export const PRICING_DESCRIPTION =
   "See starting prices and scope for freelance Next.js platforms, landing pages, Web3 builds and mobile apps. Contact Hormaz Daruwala for a project quote.";
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -33,6 +33,7 @@ export const PAGE_MARKDOWN = {
   "/work/aiskool": "/work/aiskool.md",
   "/work/techshala": "/work/techshala.md",
   "/work/chainagent": "/work/chainagent.md",
+  "/work/parsi-calendar": "/work/parsi-calendar.md",
 } as const;
 
 export function pageAlternates(path: keyof typeof PAGE_MARKDOWN) {

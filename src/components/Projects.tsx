@@ -151,7 +151,7 @@ function BuildCard({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         {p.award === "bounty" && (
           <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff4d00] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black shadow-lg">
-            <Medal className="h-3 w-3" /> Bounty
+            <Medal className="h-3 w-3" /> ENS pool prize
           </span>
         )}
       </div>
@@ -182,7 +182,7 @@ function BuildCard({
         </div>
         {p.caseStudy && (
           <Link href={p.caseStudy} className="relative z-20 mt-4 inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-accent-soft underline underline-offset-4 hover:text-white">
-            Read case study <ArrowUpRight aria-hidden="true" className="size-4" />
+            Read the {p.title.split(" · ")[0]} case study <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         )}
       </div>
@@ -212,12 +212,10 @@ export default function Projects() {
       <div className="mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8">
         <SectionHead
           index="04"
-          eyebrow="Playground · Hackathons and side builds"
+          eyebrow="Hackathons and personal projects"
           lines={[
-            <>Built fast,</>,
-            <>
-              <span className="font-serif-accent font-normal text-[#ff4d00]">finished</span> faster.
-            </>,
+            <>Mobile apps and</>,
+            <><span className="font-serif-accent font-normal text-[#ff4d00]">Web3 prototypes.</span></>,
           ]}
         />
 

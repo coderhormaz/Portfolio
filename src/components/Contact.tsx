@@ -7,11 +7,12 @@ import { useRef } from "react";
 import { ArrowUp, ArrowUpRight, Copy, Check, Send, RotateCcw, Briefcase, MapPin, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { Magnetic, Reveal } from "./ui";
+import { trackContact } from "./ContactTracking";
 
 const inputCls =
   "w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-[15px] text-white placeholder:text-white/30 outline-none backdrop-blur transition focus:border-[#ff4d00]/70 focus:bg-white/[0.06]";
 
-function ContactForm() {
+export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -21,6 +22,7 @@ function ContactForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     if (name.trim().length < 2) {
       setError("Please tell me your name.");
       return;
@@ -50,12 +52,14 @@ function ContactForm() {
       });
       const data = (await res.json()) as { success?: boolean; message?: string };
       if (!res.ok || !data.success) throw new Error(data.message || "Send failed");
-      setSent(true);
     } catch {
       setError("Couldn't send just now. Please try again or email me directly.");
+      return;
     } finally {
       setSending(false);
     }
+    setSent(true);
+    trackContact("form");
   }
 
   function reset() {
@@ -121,7 +125,7 @@ function ContactForm() {
       <div className="mt-3">
         <div className="mb-1.5 flex items-baseline justify-between">
           <label htmlFor="cf-msg" className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/45">
-            Project details *
+            Project or role *
           </label>
           <span className="font-mono text-[10px] text-white/30 tabular-nums">{message.length}/1000</span>
         </div>
@@ -129,7 +133,7 @@ function ContactForm() {
           id="cf-msg"
           rows={5}
           maxLength={1000}
-          placeholder="What are we building? Budget and timeline help."
+          placeholder="What would you like to build? A rough budget and timeline help. For a role, share the job description."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className={`${inputCls} min-h-[140px] resize-y`}
@@ -171,6 +175,7 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
+      trackContact("copy_email");
       setTimeout(() => setCopied(false), 1600);
     } catch {}
   }
@@ -187,14 +192,13 @@ export default function Contact() {
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.35em] text-[#ff4d00]">(06) · Got a project in mind?</p>
           </Reveal>
-          <a href={`mailto:${profile.email}`} data-hover className="group mt-6 block min-w-0">
-            <span className="font-display h-display-talk block font-bold leading-[0.9] tracking-[-0.04em] transition-colors duration-500 group-hover:text-[#ff4d00]">
-              LET&apos;S TALK
-            </span>
-            <span className="font-serif-accent mt-2 block text-[clamp(1.4rem,6vw,3rem)] text-white/60 transition group-hover:text-white">
-              and make it unforgettable
-            </span>
-          </a>
+          <h2 className="font-display mt-6 text-balance text-[clamp(3rem,8vw,7rem)] font-bold leading-none tracking-[-0.05em]">
+            Let’s talk about <span className="font-serif-accent text-accent-soft">your project.</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl leading-relaxed text-white/70">
+            Tell me what you want people to do on your site and what gets in the way today.
+            You can also <a className="underline underline-offset-4" href="/pricing">check pricing and timelines</a> before getting in touch.
+          </p>
 
           <Reveal delay={0.15}>
             <div className="mt-8 sm:mt-10 flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center justify-center gap-2.5 sm:gap-3">
@@ -219,17 +223,17 @@ export default function Contact() {
                 <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-white/15 blur-[80px]" />
                 <div className="relative flex h-full flex-col">
                   <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-white/70">
-                    Prefer talking?
+                    Hormaz Daruwala
                   </p>
                   <p className="font-display mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-                    Tell me about your project.
+                    Available for projects and full-time roles.
                   </p>
                   <ul className="mt-6 space-y-4 text-[15px]">
                     <li className="flex items-center gap-3">
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/25">
                         <Briefcase className="h-4 w-4" />
                       </span>
-                      Freelance and full-time roles
+                      Next.js, PostgreSQL and React Native
                     </li>
                     <li className="flex items-center gap-3">
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/25">
@@ -302,7 +306,7 @@ export default function Contact() {
             </a>
           </div>
           <div className="overflow-hidden px-2" aria-hidden="true">
-            <p className="font-display whitespace-nowrap text-center font-bold leading-[0.85] tracking-tight text-white/[0.045] text-[clamp(4rem,13.5vw,12rem)]">HORMAZ®</p>
+            <p className="font-display whitespace-nowrap text-center font-bold leading-[0.85] tracking-tight text-white/[0.045] text-[clamp(4rem,13.5vw,12rem)]">HORMAZ</p>
           </div>
         </footer>
       </section>

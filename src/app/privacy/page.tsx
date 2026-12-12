@@ -16,12 +16,14 @@ export default function PrivacyPage() {
         data needed to operate: contact inquiries you submit (name, email,
         message) are used solely to respond to your project or hiring
         inquiry and are never sold or shared with third parties except the
-        form-delivery provider that forwards your message to the site
+        form-delivery provider, Web3Forms, that forwards your message to the site
         owner. Server logs (IP, user agent, requested path) may be
         retained briefly by the hosting provider for security and abuse
         prevention. Analytics uses Google Analytics 4 (a single site-wide
         gtag.js tag): it sets first-party cookies to measure aggregated
-        page views, session duration, device type, and approximate region.
+        page views, session duration, device type and approximate region.
+        I also count email and phone link clicks, email copies and successful
+        form submissions. These events include the contact method only.
         No advertising identifiers are used and data is not sold. You can
         opt out with the Google Analytics opt-out add-on, your browser&apos;s
         Do-Not-Track or cookie controls, or any content blocker.

@@ -1,59 +1,52 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { skillGroups, marqueeItems } from "@/data/portfolio";
+import Link from "next/link";
+import { aiSkoolStudy, chainAgentStudy, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
 import { Reveal, SectionHead } from "./ui";
+
+const examples = [
+  {
+    study: aiSkoolStudy,
+    stack: "Next.js, PostgreSQL and Nginx",
+    work: "I moved the database from Supabase to a virtual private server, then used the existing data to build a new learning platform.",
+  },
+  {
+    study: techShalaStudy,
+    stack: "TypeScript, React and Supabase",
+    work: "I connected the public events calendar to staff tools for team permissions, attendance and certificate checks.",
+  },
+  {
+    study: chainAgentStudy,
+    stack: "Node.js, Express, ENS and x402",
+    work: "Our ETHMumbai prototype looked up AI providers and checked USDC payments on Base Sepolia before forwarding requests.",
+  },
+  {
+    study: parsiCalendarStudy,
+    stack: "React Native and Expo",
+    work: "I built an Android calendar with three ways to browse events and a widget that shows today’s Parsi date at a glance.",
+  },
+];
 
 export default function Skills() {
   return (
-    <section id="stack" className="relative bg-[#0a0a0c] text-[#ece8de] py-16 sm:py-24 lg:py-36 overflow-hidden">
-      <div className="mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8">
+    <section id="stack" className="bg-[#0a0a0c] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8">
         <SectionHead
           index="05"
-          eyebrow="Arsenal · Tools I reach for"
-          lines={[<>Fluent in <span className="font-serif-accent font-normal text-[#ff4d00]">shipping.</span></>]}
+          eyebrow="Technical skills"
+          lines={[<>The tools <span className="font-serif-accent font-normal text-accent-soft">behind the work.</span></>]}
         />
-
-        <div className="mt-8 sm:mt-12 grid min-w-0 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((g, gi) => (
-            <Reveal key={g.title} delay={gi * 0.07} className={gi === 2 ? "md:col-span-2 lg:col-span-1" : ""}>
-              <div className="h-full rounded-[1.25rem] sm:rounded-[1.75rem] border border-white/10 bg-[#141417] text-[#ece8de] p-5 sm:p-8 transition hover:-translate-y-1.5 duration-500 shadow-xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[#ff4d00]">0{gi + 1} · {g.title}</p>
-                <div className="mt-5 sm:mt-6 space-y-4 sm:space-y-5">
-                  {g.skills.map((s, si) => (
-                    <div key={s.name} className="min-w-0">
-                      <div className="mb-2 flex items-baseline justify-between gap-3">
-                        <span className="font-display min-w-0 truncate text-base sm:text-lg font-bold tracking-tight">{s.name}</span>
-                        <span className="font-mono text-xs text-white/40 shrink-0">{s.level}%</span>
-                      </div>
-                      <div className="h-[5px] overflow-hidden rounded-full bg-white/10">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${s.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1.2, delay: si * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                          className={`h-full rounded-full ${si % 2 ? "bg-[#6c5bff]" : "bg-[#ff4d00]"}`}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+        <div className="mt-10 divide-y divide-white/15 border-y border-white/15">
+          {examples.map(({ study, stack, work }) => (
+            <Reveal key={study.path}>
+              <div className="grid items-baseline gap-3 py-6 md:grid-cols-[1.2fr_1.5fr_0.7fr] md:gap-8">
+                <h3 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{stack}</h3>
+                <p className="leading-relaxed text-white/70">{work}</p>
+                <Link href={study.path} className="text-accent-soft underline underline-offset-4 hover:text-white md:justify-self-end">
+                  {study.name} <span aria-hidden="true">↗</span>
+                </Link>
               </div>
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={0.1}>
-          <div className="mt-4 sm:mt-6 overflow-hidden rounded-[1.25rem] sm:rounded-[1.75rem] border border-white/10 bg-white/[0.04]">
-            <div className="flex w-max animate-marquee gap-8 sm:gap-10 py-4 sm:py-5 pr-8 sm:pr-10">
-              {[...marqueeItems, ...marqueeItems].map((m, i) => (
-                <span key={i} className="flex items-center gap-8 sm:gap-10 whitespace-nowrap font-display text-base sm:text-lg font-bold uppercase tracking-wide">
-                  {m} <span className="text-[#ff4d00]">✦</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

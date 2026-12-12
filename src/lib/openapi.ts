@@ -70,6 +70,8 @@ export function openApiSpec() {
             portfolio: { type: "string" },
             github: { type: "string", format: "uri" },
             linkedin: { type: "string", format: "uri" },
+            devfolio: { type: "string", format: "uri" },
+            googlePlay: { type: "string", format: "uri" },
           },
         },
         Project: {
@@ -327,7 +329,14 @@ export function openApiSpec() {
             },
             query: { type: "string" },
             answer: { type: "string" },
-            results: { type: "array", items: { type: "object" } },
+            results: {
+              type: "array",
+              items: {
+                type: "object",
+                required: ["title", "url"],
+                properties: { title: { type: "string" }, url: { type: "string", format: "uri" } },
+              },
+            },
           },
         },
       },
@@ -604,7 +613,7 @@ export function openApiSpec() {
         get: {
           operationId: "askGet",
           summary: "NLWeb ask (GET)",
-          description: "Accepts ?q= natural language query. Returns {_meta, results}. SSE when Accept: text/event-stream.",
+          description: "Answers questions about projects, pricing, hiring and experience with source links. Supports SSE via Accept: text/event-stream.",
           parameters: [
             { name: "q", in: "query", required: false, schema: { type: "string" }, description: "Natural-language question." },
           ],
@@ -615,7 +624,7 @@ export function openApiSpec() {
         post: {
           operationId: "askPost",
           summary: "NLWeb ask (POST)",
-          description: "Accepts {q|query, prefer.streaming}. Returns {_meta, results} or SSE stream. Accepts Idempotency-Key for non-streaming calls.",
+          description: "Returns a portfolio answer with source links or an SSE stream via prefer.streaming. Accepts Idempotency-Key for non-streaming calls.",
           parameters: [IDEM_PARAM],
           requestBody: {
             required: false,

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CaseStudy } from "@/data/case-studies";
+import { caseStudies, type CaseStudy } from "@/data/case-studies";
 import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
 export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
   const url = `${SITE_URL}${study.path}`;
@@ -9,6 +10,9 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
+      personSchema,
+      websiteSchema,
+      breadcrumbs(study.name, url),
       {
         "@type": "Article",
         "@id": `${url}#article`,
@@ -17,17 +21,15 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         url,
         mainEntityOfPage: url,
         isPartOf: { "@id": WEBSITE_ID },
-        author: { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME, url: `${SITE_URL}/about` },
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        about: { "@type": "Thing", name: study.name },
+        keywords: study.topics,
+        inLanguage: "en",
         datePublished: study.publishedOn,
+        dateModified: study.modifiedOn ?? study.publishedOn,
         image: study.image && `${SITE_URL}${study.image.src}`,
         citation: study.sources.map(({ url: citation }) => citation),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: study.name, item: url },
-        ],
       },
     ],
   };
@@ -46,11 +48,10 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
       <h1 className="mt-5 text-balance text-4xl font-bold tracking-tight sm:text-5xl">{study.headline}</h1>
       <p className="mt-4 text-sm text-white/65">
         By <Link href="/about" className="underline underline-offset-4 hover:text-white">{SITE_NAME}</Link>
-        {study.publishedOn && (
-          <> · <time dateTime={study.publishedOn}>{new Date(study.publishedOn).toLocaleDateString("en-GB", {
-            day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-          })}</time></>
-        )}
+        {" · "}{study.modifiedOn ? "Updated" : "Published"}{" "}
+        <time dateTime={study.modifiedOn ?? study.publishedOn}>{new Date(study.modifiedOn ?? study.publishedOn).toLocaleDateString("en-GB", {
+          day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+        })}</time>
       </p>
 
       <h2 className="mt-10 text-2xl font-bold">{study.question}</h2>
@@ -84,15 +85,34 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         {study.breakdown.points.map((point) => <li key={point}>{point}</li>)}
       </StepList>
 
+      {study.checklist && (
+        <section id="migration-checklist" className="mt-10 border-y border-white/15 py-7">
+          <h2 className="text-balance text-2xl font-bold">{study.checklist.heading}</h2>
+          <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-white/75">
+            {study.checklist.points.map((point) => <li key={point}>{point}</li>)}
+          </ul>
+        </section>
+      )}
+
       <h2 className="mt-10 text-2xl font-bold">Sources</h2>
       <ul className="mt-3 space-y-2">
         {study.sources.map(({ label, url: source }) => (
           <li key={source}><a href={source} className="underline underline-offset-4 hover:text-accent-soft">{label}</a></li>
         ))}
       </ul>
-      <Link href="/contact" className="mt-10 inline-flex min-h-11 items-center rounded-full bg-bone px-5 font-bold text-ink hover:bg-accent-soft">
-        Discuss a project
-      </Link>
+      <div className="mt-10 flex flex-wrap items-center gap-5">
+        <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full bg-bone px-5 font-bold text-ink hover:bg-accent-soft">
+          Discuss a project
+        </Link>
+        <Link href="/pricing" className="underline underline-offset-4 hover:text-accent-soft">See freelance pricing</Link>
+      </div>
+      <nav aria-label="More case studies" className="mt-10 grid gap-3 border-t border-white/15 pt-6">
+        {caseStudies.filter((item) => item.path !== study.path).map((item) => (
+          <Link key={item.path} href={item.path} className="text-white/75 hover:text-accent-soft">
+            {item.name} · {item.specialty} <span aria-hidden="true">↗</span>
+          </Link>
+        ))}
+      </nav>
     </article>
   );
 }

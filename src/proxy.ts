@@ -137,7 +137,11 @@ function isDocumented(path: string): boolean {
     /^\/api\/(?:jobs\/[^/]+|v1\/(?:profile|projects|experience|contact|health|sandbox))$/.test(path);
 }
 
-export function proxy(request: NextRequest) {
+// Serve only our exact IndexNow verification file. Keep its location and key
+// out of the public repository. Rotate this digest together with the local key.
+const INDEXNOW_KEY_SHA256 = "fc764c47a271f183680224cb768ee2167fbc07acc5fbdfa103bf828cb99ac384";
+
+export async function proxy(request: NextRequest) {
   const url = request.nextUrl;
   const path = url.pathname;
   const host = request.headers.get("host")?.split(":")[0].toLowerCase() || url.hostname;
@@ -151,6 +155,16 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(destination, 308);
   }
   const canRead = request.method === "GET" || request.method === "HEAD";
+  if (canRead && /^\/[a-f0-9]{48}\.txt$/.test(path)) {
+    const key = path.slice(1, -4);
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+    const digest = Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+    if (digest === INDEXNOW_KEY_SHA256) {
+      return new NextResponse(request.method === "HEAD" ? null : key, {
+        headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+      });
+    }
+  }
   const wantsMarkdown = canRead && prefersMarkdown(request.headers.get("accept") || "");
 
   const notFound = () => withDiscovery(

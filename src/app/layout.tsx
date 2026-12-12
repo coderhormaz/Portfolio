@@ -4,10 +4,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
+import ContactTracking from "@/components/ContactTracking";
 import Navbar from "@/components/Navbar";
 import WebMCP from "@/components/WebMCP";
-import { PreloaderGate } from "@/components/Preloader";
-import { pageAlternates, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -15,11 +15,10 @@ export const metadata: Metadata = {
     template: "%s | Hormaz Daruwala",
   },
   description: SITE_DESCRIPTION,
-  authors: [{ name: "Hormaz Daruwala", url: SITE_URL }],
+  authors: [{ name: "Hormaz Daruwala", url: `${SITE_URL}/about` }],
   creator: "Hormaz Daruwala",
   publisher: "Hormaz Daruwala",
   metadataBase: new URL(SITE_URL),
-  alternates: pageAlternates("/"),
   robots: {
     index: true,
     follow: true,
@@ -29,28 +28,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    type: "website",
-    url: SITE_URL,
-    siteName: "Hormaz Daruwala",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Hormaz Daruwala — Full-Stack, Web3 and Design Engineer portfolio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/og-image.jpg`],
   },
   icons: {
     icon: [
@@ -115,27 +92,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`dark ${grotesk.variable} ${instrument.variable} ${inter.variable} ${spacemono.variable}`}
     >
       <body id="top" className="grain min-h-screen overflow-x-clip bg-[#0a0a0c] text-[#ece8de] antialiased">
-        <PreloaderGate>
-          <SmoothScroll />
-          <CustomCursor />
-          <WebMCP />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-[#ece8de] focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-black"
-          >
-            Skip to content
-          </a>
-          <Navbar />
-          <main id="main-content" className="min-w-0 overflow-x-clip">{children}</main>
-        </PreloaderGate>
+        <SmoothScroll />
+        <CustomCursor />
+        <ContactTracking />
+        <WebMCP />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-[#ece8de] focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-black"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main-content" className="min-w-0 overflow-x-clip">{children}</main>
       </body>
-      {/* Analytics deferred to browser idle so measurement never competes
-          with load, interaction, or LCP. Same ID/behavior as gtag.js. */}
+      {/* Queue early interactions while the analytics library waits for idle. */}
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID || "G-7L1Q3C3FYC"}`}
         strategy="lazyOnload"
       />
-      <Script id="ga-init" strategy="lazyOnload">
+      <Script id="ga-init" strategy="afterInteractive">
         {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID || "G-7L1Q3C3FYC"}');`}
       </Script>
     </html>

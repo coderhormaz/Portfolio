@@ -1,6 +1,13 @@
 # Portfolio — Hormaz Daruwala
 
-[Hormaz Daruwala's portfolio](https://hormazdaruwala.com/) showcases his Next.js, PostgreSQL, React Native and Web3 work as a full-stack developer in Mumbai. It includes the [TechShala student events platform](https://hormazdaruwala.com/work/techshala) and the [ChainAgent x402 and ENS prototype](https://hormazdaruwala.com/work/chainagent).
+I’m [Hormaz Daruwala](https://hormazdaruwala.com/about), a freelance full-stack developer in Mumbai. This repository powers [my portfolio](https://hormazdaruwala.com/) and its public API.
+
+## Project notes
+
+- [Migrating AI Skool from Supabase to self-hosted PostgreSQL](https://hormazdaruwala.com/work/aiskool) covers the Next.js rebuild and includes a [checklist for testing learner and staff access](https://hormazdaruwala.com/work/aiskool#migration-checklist).
+- [TechShala at Vidyalankar Polytechnic](https://hormazdaruwala.com/work/techshala) shows how campus events, attendance and certificate checks fit together.
+- [ChainAgent at ETHMumbai](https://hormazdaruwala.com/work/chainagent) walks through our team’s ENS discovery and x402 payment flow on Base Sepolia.
+- [Parsi Calendar for Android](https://hormazdaruwala.com/work/parsi-calendar) explains how I built a Shenshai calendar with React Native and Expo. [View the release on Google Play](https://play.google.com/store/apps/details?id=tech.hormaz.calendar).
 
 ## Features
 
@@ -92,3 +99,19 @@ Notes:
 - No file in `public/` may exceed 25 MiB (Workers Static Assets limit).
 - `vinext build` rewrites `.next/types/routes.d.ts`; run `npm run build`
   (Next.js) after it before a standalone `npx tsc --noEmit`.
+
+### Notifying search engines
+
+After publishing a new article or making a material update, check the affected
+paths against the live sitemap and the [IndexNow verification file](https://www.indexnow.org/documentation).
+Run with Node 22 and the local, Git-ignored `.env.indexnow.local`.
+
+```bash
+node --env-file=.env.indexnow.local scripts/indexnow.mjs /work/aiskool
+```
+
+Append `--submit` once to notify participating search engines for those paths.
+HTTP 200 or 202 acknowledges the request. Check actual indexing in webmaster tools.
+To rotate a lost key, generate 24 random bytes as lowercase hex, set
+`INDEXNOW_KEY` locally, and deploy the SHA-256 digest of that string as
+`INDEXNOW_KEY_SHA256` in `src/proxy.ts`. Keep the key itself out of Git.

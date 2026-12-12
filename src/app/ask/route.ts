@@ -1,25 +1,63 @@
+import { caseStudies } from "@/data/case-studies";
 import { clientProjects, personalProjects, profile, experiences } from "@/data/portfolio";
+import { formatPrice, pricingTiers } from "@/data/pricing";
+import { profileSummary } from "@/data/profile-content";
 import { SITE_URL } from "@/lib/site";
 
+const projects = [...clientProjects, ...personalProjects];
+const about = { title: "About Hormaz Daruwala", url: `${SITE_URL}/about` };
+const contact = { title: "Contact Hormaz Daruwala", url: `${SITE_URL}/contact` };
+const pricing = { title: "Pricing and scope", url: `${SITE_URL}/pricing` };
+
 function answerQuery(q: string) {
-  const query = q.toLowerCase();
-  const all = [...clientProjects, ...personalProjects];
-  const hits = query
-    ? all.filter((p) =>
-        `${p.title} ${p.subtitle} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(query.split(/\s+/)[0] || ""),
-      )
-    : all;
-  const text = query.includes("contact") || query.includes("hire") || query.includes("email")
-    ? `Contact ${profile.name} at ${profile.email} (${profile.location}, ${profile.availability}). Form: ${SITE_URL}/#contact.`
-    : query.includes("web3") || query.includes("blockchain") || query.includes("solidity")
-      ? `Web3 work: ${all.filter((p) => /base|solidity|web3|bnb|polygon|avax|arbitrum/i.test(p.tags.join(" ")) || /web3|blockchain|usdc|x402/i.test(p.description)).map((p) => p.title).slice(0, 5).join("; ")}.`
-      : query.includes("experience") || query.includes("work history")
-        ? `Roles: ${experiences.map((e) => `${e.role} @ ${e.org} (${e.period})`).join("; ")}.`
-        : `${profile.name}: ${profile.tagline} Top projects: ${hits.slice(0, 3).map((p) => p.title).join("; ")}.`;
-  return {
-    text,
-    sources: hits.slice(0, 3).map((p) => ({ title: p.title, url: p.link || SITE_URL })),
-  };
+  const query = q.toLowerCase().trim();
+  if (/\b(costs?|prices?|pricing|rates?|quote|budget|how much)\b/.test(query)) {
+    const prices = pricingTiers.map((tier) => `${tier.name} ${formatPrice(tier)}`);
+    return {
+      text: `Hormaz Daruwala’s freelance prices in USD. ${prices.join(" · ")}. The final quote depends on scope, integrations and timeline.`,
+      sources: [pricing, contact],
+    };
+  }
+  if (/\b(contact|hire|hiring|email|phone|available|availability|freelanc\w*)\b/.test(query)) {
+    return {
+      text: `${profile.name} works remotely from ${profile.location} and is open to freelance projects and full-time roles. Email ${profile.email} or use the contact form at ${contact.url}.`,
+      sources: [contact, pricing],
+    };
+  }
+  // Match complete topics before individual stack tags (e.g. React Native vs React).
+  const words = ` ${query.replace(/[^a-z0-9]+/g, " ")} `;
+  const matches = (term: string) => words.includes(` ${term.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `);
+  const namedProject = projects.find((project) => matches(project.title));
+  const study = namedProject
+    ? caseStudies.find(({ path }) => path === namedProject.caseStudy)
+    : caseStudies.find(({ name }) => matches(name) || matches(name.replaceAll(" ", "")))
+      ?? caseStudies.find(({ topics }) => topics.some(matches));
+  if (study) {
+    return {
+      text: `${profile.name} on ${study.name} — ${study.summary}`,
+      sources: [
+        { title: study.title, url: SITE_URL + study.path },
+        ...study.sources.map(({ label, url }) => ({ title: label, url })),
+      ],
+    };
+  }
+  if (/\b(work history|experience|roles|employment)\b/.test(query)) {
+    return {
+      text: experiences.map((e) => `${e.role} at ${e.org} (${e.period})`).join(" · "),
+      sources: [{ title: "Experience", url: `${SITE_URL}/#experience` }, about],
+    };
+  }
+  const hits = namedProject ? [namedProject] : projects.filter((project) => project.tags.some(matches)).slice(0, 3);
+  if (hits.length) {
+    return {
+      text: hits.map((p) => `${p.title} — ${p.description}`).join("\n"),
+      sources: hits.map((p) => ({
+        title: p.title,
+        url: p.caseStudy ? SITE_URL + p.caseStudy : p.link || p.repo || `${SITE_URL}/#${clientProjects.includes(p) ? "work" : "builds"}`,
+      })),
+    };
+  }
+  return { text: profileSummary, sources: [about, { title: "Selected work", url: `${SITE_URL}/#work` }] };
 }
 
 function payload(q: string) {
@@ -71,8 +109,8 @@ export async function POST(req: Request) {
   } catch {
     body = {};
   }
-  const q = body.q || body.query || "";
-  const streaming = Boolean(body["prefer.streaming"] || body.prefer?.streaming);
+  const q = typeof body?.q === "string" ? body.q : typeof body?.query === "string" ? body.query : "";
+  const streaming = Boolean(body?.["prefer.streaming"] || body?.prefer?.streaming);
   if (streaming) return handleAsk(q, true);
   const res = await handleAsk(q, false);
   if (idemKey) {

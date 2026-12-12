@@ -190,6 +190,27 @@ code, pre { overflow-wrap: break-word; }
 }
 
 /* ---------- motion safety ---------- */
+@media (scripting: none) {
+  /* Scroll reveals and the pinned project track normally depend on hydration. */
+  main [style*="opacity:0"],
+  main [style*="opacity: 0"],
+  main .will-change-transform {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  #work .sticky {
+    position: static;
+    height: auto;
+    overflow-x: auto;
+  }
+  #work > div:has(.sticky) { height: auto; }
+  #work article { height: auto; }
+  #work article > div:first-child { height: 14rem; }
+  #work .will-change-transform > a { height: auto; }
+  header button, #main-content button, #contact form { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

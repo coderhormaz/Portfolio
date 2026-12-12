@@ -2,21 +2,27 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { education } from "@/data/portfolio";
-import { aiSkoolStudy, chainAgentStudy, techShalaStudy } from "@/data/case-studies";
-import { officialProfiles, profileSummary } from "@/data/profile-content";
-import { personSchema } from "@/lib/structured-data";
+import { aiSkoolCredit, aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
+import { officialProfiles } from "@/data/profile-content";
+import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("/about", ABOUT_TITLE, ABOUT_DESCRIPTION);
 
 export default function AboutPage() {
+  const url = `${SITE_URL}/about`;
+  const profilePage = {
+    "@type": "ProfilePage",
+    "@id": `${url}#profile`,
+    url,
+    name: "About Hormaz Daruwala",
+    description: ABOUT_DESCRIPTION,
+    isPartOf: { "@id": WEBSITE_ID },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    mainEntity: personSchema,
+  };
   const profilePageJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "@id": `${SITE_URL}/about#profile`,
-    url: `${SITE_URL}/about`,
-    name: "About Hormaz Daruwala",
-    isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: personSchema,
+    "@graph": [websiteSchema, profilePage, breadcrumbs("About", url)],
   };
 
   return (
@@ -25,31 +31,36 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd).replace(/</g, "\\u003c") }}
       />
-      <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">About · Hormaz Daruwala</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-soft">Mumbai, India · @coderhormaz</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">About Hormaz Daruwala</h1>
-      <h2 className="mt-8 text-2xl font-bold">Who is Hormaz Daruwala?</h2>
-      <p className="mt-3 leading-relaxed text-white/70">
-        {profileSummary}
+      <p className="mt-5 text-lg leading-relaxed text-white/80">
+        I’m Hormaz, a freelance full-stack developer in Mumbai. I build web apps in Next.js,
+        TypeScript and PostgreSQL. I especially enjoy working on the tools people use behind
+        the scenes, like the screen where a teacher publishes a lesson or a clinic checks
+        tomorrow’s appointments.
       </p>
-      <h2 className="mt-8 text-2xl font-bold">Next.js and PostgreSQL development</h2>
+      <h2 className="mt-8 text-2xl font-bold">From campus events to online courses</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        My full-stack work includes authentication, role-based access, backend APIs and admin
-        dashboards. I migrated AI Skool’s existing site to self-hosted PostgreSQL, then used its
-        data to build a new learning platform. The{" "}
-        <Link className="underline" href={aiSkoolStudy.path}>AI Skool case study</Link>{" "}
-        shows the new course catalogue and explains what changed for learners and staff.
-        Client work also includes consultation booking, eCommerce and
-        corporate content management. See my{" "}
-        <Link className="underline" href="/#work">selected web projects</Link> or{" "}
-        <Link className="underline" href="/pricing">freelance Next.js pricing</Link>.
+        At Vidyalankar Polytechnic, I led the IT department of the student committee
+        and worked on <Link className="underline" href={techShalaStudy.path}>TechShala’s event platform</Link>.
+        Organisers needed to publish workshops, take attendance and check certificates.
+        I built the dashboard and APIs for those jobs.
       </p>
-      <h2 className="mt-8 text-2xl font-bold">What did I build for TechShala?</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        I worked with the TechShala Committee to build Vidyalankar Polytechnic’s student platform,
-        including events, an admin dashboard and attendance tools. Read the{" "}
-        <Link className="underline" href={techShalaStudy.path}>TechShala case study</Link>.
+        AI Skool already had courses and student accounts. I migrated the database to
+        self-hosted PostgreSQL, then built a new site around those records. The{" "}
+        <Link className="underline" href={aiSkoolStudy.path}>migration case study</Link>{" "}
+        shows the new course catalogue and includes a checklist for teams planning a similar move.
+        AI Skool also <a className="underline" href={aiSkoolCredit.url}>documents my role</a>.
       </p>
-      <h2 className="mt-8 text-2xl font-bold">How does ChainAgent use ENS and x402?</h2>
+      <h2 className="mt-8 text-2xl font-bold">An Android app for the Parsi community</h2>
+      <p className="mt-3 leading-relaxed text-white/70">
+        I designed and built <Link className="underline" href={parsiCalendarStudy.path}>Parsi Calendar – Shenshai</Link>{" "}
+        with React Native and Expo. It brings festival dates, personal reminders and
+        the day’s Roj and Mah together. You can find it on{" "}
+        <a className="underline" href={parsiCalendarListing.url}>Google Play</a>.
+      </p>
+      <h2 className="mt-8 text-2xl font-bold">ChainAgent at ETHMumbai 2026</h2>
       <p className="mt-3 leading-relaxed text-white/70">
         Our ETHMumbai 2026 team used ENS to help clients find providers and x402 to request
         per-query USDC payments. The{" "}
@@ -62,15 +73,19 @@ export default function AboutPage() {
           <li key={e.degree}>{e.degree} — {e.school} ({e.period})</li>
         ))}
       </ul>
-      <p className="mt-6 text-white/60">
+      <h2 className="mt-8 text-2xl font-bold">Find my work</h2>
+      <p className="mt-3 leading-relaxed text-white/70">
         {officialProfiles.map(({ label, url }) => (
           <Fragment key={url}>
-            <a className="underline" href={url}>{label}</a> ·{" "}
+            <a rel="me" className="underline" href={url}>{label}</a> ·{" "}
           </Fragment>
         ))}
-        <Link className="underline" href="/contact">Contact Hormaz</Link> ·{" "}
         <Link className="underline" href="/developers">Developer resources</Link>
       </p>
+      <div className="mt-8 flex flex-wrap items-center gap-5">
+        <Link href="/contact" className="rounded-full bg-bone px-5 py-3 font-bold text-ink hover:bg-accent-soft">Contact me</Link>
+        <Link href="/pricing" className="underline underline-offset-4">Freelance pricing and scope</Link>
+      </div>
     </section>
   );
 }

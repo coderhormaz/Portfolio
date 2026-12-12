@@ -2,11 +2,11 @@
 
 import { ArrowDown, ArrowUpRight, Check, Copy, FileText } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { profile, stats } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
+import { aiSkoolStudy, caseStudies } from "@/data/case-studies";
 import HeroVisual from "./HeroVisual";
+import { trackContact } from "./ContactTracking";
 import styles from "./Hero.module.css";
-
-const statLabels = ["Years building", "Hackathons", "Major wins", "Live launches"];
 
 export default function Hero() {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -34,6 +34,7 @@ export default function Hero() {
     if (copyTimer.current) clearTimeout(copyTimer.current);
     setCopyStatus(result);
     if (result === "copied") {
+      trackContact("copy_email");
       copyTimer.current = setTimeout(() => setCopyStatus("idle"), 2000);
     }
   }
@@ -43,28 +44,41 @@ export default function Hero() {
       <div className={styles.inner}>
         <div className={styles.body}>
           <div className={styles.intro}>
-            <div className={styles.identity}>
-              <span>{profile.name}</span>
+            <p className={styles.identity}>
+              <span>Full-stack developer</span>
               <span className={styles.identityRule} aria-hidden="true" />
-              <span>Next.js · PostgreSQL · Web3</span>
-            </div>
+              <span>{profile.location}</span>
+            </p>
 
             <h1 id="hero-title" className={styles.title}>
-              <span>Full-stack developer</span>{" "}
-              <em>in Mumbai.</em>
+              <span>Hormaz</span>{" "}
+              <em>Daruwala.</em>
             </h1>
 
             <p className={styles.description}>
-              I build Next.js and PostgreSQL platforms with authentication and admin
-              tools, plus React Native apps and Web3 projects.
+              I build learning platforms and booking systems with Next.js and PostgreSQL.
+              For <a href={aiSkoolStudy.path}>AI Skool</a>, I migrated the database, redesigned
+              the course catalogue and built the tools staff use to publish lessons.
             </p>
 
             <div className={styles.actions}>
-              <a href="#work" className={styles.primaryAction}>
-                View selected work <ArrowDown size={17} aria-hidden="true" />
+              <a href="#contact" className={styles.primaryAction}>
+                Discuss a project <ArrowUpRight size={17} aria-hidden="true" />
               </a>
-              <button type="button" className={styles.copyAction} onClick={copyEmail} title={profile.email}>
-                {copyStatus === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+              <a href="#work" className={styles.secondaryAction}>
+                See my work <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <div className={styles.links}>
+              <a href="/pricing">Pricing <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a href={profile.resume} download={profile.resumeLabel}>
+                <FileText size={15} aria-hidden="true" /> Résumé
+              </a>
+              <a href={profile.github} target="_blank" rel="me noreferrer">
+                GitHub <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <button type="button" onClick={copyEmail} title={profile.email}>
+                {copyStatus === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
                 <span>{copyStatus === "copied" ? "Copied!" : "Copy email"}</span>
               </button>
             </div>
@@ -75,37 +89,23 @@ export default function Hero() {
             {copyStatus === "failed" && (
               <a className={styles.emailFallback} href={`mailto:${profile.email}`}>{profile.email}</a>
             )}
-
-            <div className={styles.links}>
-              <a href="/about">About Hormaz <ArrowUpRight size={15} aria-hidden="true" /></a>
-              <a href={profile.resume} download={profile.resumeLabel}>
-                <FileText size={15} aria-hidden="true" /> Résumé
-              </a>
-              <a href={profile.github} target="_blank" rel="noreferrer">
-                GitHub <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
           </div>
-
           <HeroVisual />
         </div>
 
         <div className={styles.footer}>
-          <dl className={styles.stats}>
-            {stats.map(({ value, label }, index) => (
-              <div className={styles.stat} key={label}>
-                <dt>{statLabels[index]}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
           <div className={styles.meta}>
-            <span className={styles.availability}>Available for freelance</span>
-            <span>{profile.location}</span>
+            <span className={styles.availability}>Available for freelance work</span>
+            <a href="/about">About me <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
-          <a href="#about" className={styles.aboutLink} aria-label="Scroll to about">
-            <ArrowDown size={19} aria-hidden="true" />
-          </a>
+          <nav className={styles.studies} aria-label="Project case studies">
+            {caseStudies.map(({ path, name, specialty }) => (
+              <a key={path} href={path}>
+                <span>{specialty}</span>
+                <strong>{name} <ArrowUpRight size={16} aria-hidden="true" /></strong>
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </section>

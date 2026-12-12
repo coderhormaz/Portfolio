@@ -65,7 +65,7 @@ export default function Navbar() {
      routes (e.g. /about, /docs) prefix them so clicking goes home first. */
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const go = (hash: string) => (onHome ? hash : `/${hash}`);
+  const go = (hash: string) => (onHome || (pathname === "/contact" && hash === "#contact") ? hash : `/${hash}`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -91,12 +91,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -70, opacity: 0 }}
-        animate={{ y: "0%", opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-[120]"
-      >
+      <header className="fixed inset-x-0 top-0 z-[120]">
         {/* reading progress */}
         <motion.div
           style={{ scaleX: progress }}
@@ -106,7 +101,7 @@ export default function Navbar() {
         <div className="mx-auto flex w-full max-w-[1440px] min-w-0 items-center justify-between gap-2 px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8">
           <a
             href={go("#top")}
-            aria-label="HORMAZ® ©2026 — back to top"
+            aria-label="Hormaz Daruwala home"
             className={`flex min-w-0 items-center gap-2 rounded-full py-2 pl-2.5 pr-4 sm:py-2.5 sm:pl-4 sm:pr-5 transition-all duration-500 ${
               scrolled ? "bg-[#ece8de] text-[#131313] shadow-xl" : "bg-white/[0.04] text-[#ece8de] backdrop-blur-xl border border-white/10"
             }`}
@@ -116,11 +111,10 @@ export default function Navbar() {
               alt="Hormaz Daruwala logo"
               width={28}
               height={28}
-              priority
+              loading="eager"
               className="h-7 w-7 shrink-0 rounded-lg"
             />
-            <span className="truncate font-display text-sm font-bold tracking-tight">HORMAZ®</span>
-            <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.2em] opacity-50">©2026</span>
+            <span className="truncate font-display text-sm font-bold tracking-tight">{profile.name}</span>
           </a>
 
           <nav
@@ -193,7 +187,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (

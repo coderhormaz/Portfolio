@@ -1,6 +1,6 @@
-import { aiSkoolCredit, caseStudies, techShalaBrief } from "@/data/case-studies";
+import { aiSkoolCredit, caseStudies, parsiCalendarListing, techShalaBrief } from "@/data/case-studies";
 import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
-import { profile } from "@/data/portfolio";
+import { education, profile } from "@/data/portfolio";
 import { formatPrice, platformStartingPriceLabel, pricingTiers } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -59,7 +59,7 @@ ${profile.availability}. Based in ${profile.location}.
 
 export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 
-> Official portfolio of Hormaz Daruwala (coderhormaz), a full-stack developer in Mumbai, India. His work covers Next.js and PostgreSQL web platforms, React Native, and Web3.
+> Official portfolio of Hormaz Daruwala (coderhormaz), a freelance full-stack developer in Mumbai, India. He builds Next.js and PostgreSQL web platforms, React Native apps and Web3 prototypes.
 
 ## Portfolio
 - [Homepage and hiring questions](${SITE_URL}/index.md): Services, selected projects, inquiry guidance and official profiles.
@@ -72,6 +72,7 @@ ${caseStudyLinks}
 
 ## Public evidence
 - [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
+- [${parsiCalendarListing.label}](${parsiCalendarListing.url}) lists Hormaz Daruwala as the developer of the Android app.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
 
@@ -121,7 +122,7 @@ ${profileLinks}
 ## Capabilities
 - Full-stack platforms: Next.js, TypeScript, PostgreSQL, authentication, role-based access, admin systems and VPS deployment.
 - Web3: Solidity, Base/BNB/Polygon/Arbitrum/AVAX, USDC/x402 pay-per-query, ENS discovery, Uniswap V3, IPFS, Gemini NL blockchain ops.
-- Mobile: React Native/Expo, Play Store release.
+- Mobile: [${parsiCalendarListing.label}](${parsiCalendarListing.url}), built with React Native and Expo.
 - Design & motion: Figma, Tailwind, Framer Motion, GSAP, Three.js.
 
 ## Evidence
@@ -144,7 +145,7 @@ ${hiringAnswers}
 - Auth: /auth.md (anonymous, identity_assertion/ID-JAG, service_auth). PRM: /.well-known/oauth-protected-resource. AS: /.well-known/oauth-authorization-server.
 - Sandbox: /api/sandbox (read-only, no side effects, 60 req/min demo).
 - Pricing: /pricing (HTML+Offer JSON-LD) and /pricing.md (markdown).
-- Trust: /about, /contact, /privacy (each 500+ chars).
+- Profile, contact and privacy: /about, /contact, /privacy.
 - Source: https://github.com/coderhormaz/Portfolio (AGENTS.md, plugin.json skill manifest).
 `;
 
@@ -190,6 +191,7 @@ export const PRICING_MD = fm(
   PRICING_TITLE,
   PRICING_DESCRIPTION,
   `${SITE_URL}/pricing`,
+  PORTFOLIO_UPDATED,
 ) + `# Pricing — Hormaz Daruwala
 
 Freelance pricing for Hormaz Daruwala in Mumbai. Quotes are in USD. Email ${profile.email} with your scope, budget and target launch date.
@@ -200,7 +202,11 @@ A full-stack Next.js platform starts at ${platformStartingPriceLabel}. The packa
 ## Tiers
 ${pricingTiers.map((tier) => `- ${tier.name} — ${formatPrice(tier)} — ${tier.scope.join(", ")}.`).join("\n")}
 
+## Which scope fits my project?
+A course page with an enquiry form fits a landing page. Student accounts and staff publishing tools call for a full-stack platform. See the [AI Skool rebuild](${SITE_URL}/work/aiskool) or [Parsi Calendar](${SITE_URL}/work/parsi-calendar) for an Android example.
+
 ## Terms
+- Written scope, weekly demos and source handover. [Request a quote](${SITE_URL}/contact).
 - 50% upfront, 50% on launch. Free 30-min discovery call. Sandbox demo before production changes.
 - Limits: 1 active build per retainer; extra scope re-quoted; Web3 audits by external firms excluded.
 - Machine-readable source: this file. HTML + schema.org/Offer: /pricing.
@@ -215,13 +221,35 @@ export function markdownFor(path: string): string | null {
       .join("\n");
     const sources = study.sources.map(({ label, url }) => `- [${label}](${url})`).join("\n");
 
-    const date = study.publishedOn ? ` · ${study.publishedOn}` : "";
     const figure = study.image
       ? `\n\n![${study.image.alt}](${SITE_URL}${study.image.src})\n\n${study.image.caption}`
       : "";
+    const checklist = study.checklist
+      ? `\n\n## ${study.checklist.heading}\n\n${study.checklist.points.map((point) => `- ${point}`).join("\n")}`
+      : "";
+    const date = study.modifiedOn ?? study.publishedOn;
 
-    return fm(study.title, study.description, `${SITE_URL}${study.path}`, study.publishedOn) +
-      `# ${study.headline}\n\nBy [${SITE_NAME}](${SITE_URL}/about)${date}\n\n## ${study.question}\n\n${study.summary}${figure}\n\n${details}\n\n## ${study.breakdown.heading}\n\n${points}\n\n## Sources\n\n${sources}\n\n[Discuss a project](${SITE_URL}/contact)\n`;
+    return fm(study.title, study.description, `${SITE_URL}${study.path}`, date) +
+      `# ${study.headline}
+
+By [${SITE_NAME}](${SITE_URL}/about) · Published ${study.publishedOn}${study.modifiedOn ? ` · Updated ${date}` : ""}
+
+## ${study.question}
+
+${study.summary}${figure}
+
+${details}
+
+## ${study.breakdown.heading}
+
+${points}${checklist}
+
+## Sources
+
+${sources}
+
+[Discuss a project](${SITE_URL}/contact) · [Pricing and scope](${SITE_URL}/pricing)
+`;
   }
   if (path === "/" || path === "/index.md" || path === "/llms.md") return HOME_MARKDOWN;
   if (path === "/auth.md") return AUTH_MD;
@@ -234,13 +262,13 @@ export function markdownFor(path: string): string | null {
   if (path === "/pricing" || path === "/pricing.md") return PRICING_MD;
   if (path === "/about" || path === "/about.md")
     return fm(ABOUT_TITLE, ABOUT_DESCRIPTION, `${SITE_URL}/about`, PORTFOLIO_UPDATED) +
-      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\n${profileSummary}\n\n## Work\n${caseStudyLinks}\n\n## Official profiles\n${profileLinks}\n\n[Contact Hormaz](${SITE_URL}/contact)\n`;
+      `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\n${profileSummary}\n\n## Work\n${caseStudyLinks}\n\n## Education\n${education.map((entry) => `- ${entry.degree} — ${entry.school} (${entry.period})`).join("\n")}\n\n## Official profiles\n${profileLinks}\n\n[Contact Hormaz](${SITE_URL}/contact)\n`;
   if (path === "/contact" || path === "/contact.md")
-    return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`) +
-      `# Contact — Hormaz Daruwala\n\nEmail ${profile.email} or use the [contact form](${SITE_URL}/#contact). Include your scope, budget and target launch date. Hormaz works remotely from ${profile.location}. POST /api/contact validates inquiries without sending them.\n`;
+    return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`, PORTFOLIO_UPDATED) +
+      `# Contact — Hormaz Daruwala\n\nEmail ${profile.email} or use the [contact form](${SITE_URL}/contact). For project work include your scope, budget and target date. For a full-time role send a job description and team details. Hormaz works remotely from ${profile.location}. POST /api/contact validates inquiries without sending them.\n`;
   if (path === "/privacy" || path === "/privacy.md")
-    return fm("Privacy — Hormaz Daruwala", "Privacy policy: data use, retention, deletion.", `${SITE_URL}/privacy`) +
-      `# Privacy — Hormaz Daruwala\n\nContact inquiries used only to respond; never sold. Minimal server logs for security. Analytics: Google Analytics 4 (single gtag.js tag, first-party cookies, aggregated reporting; opt out via Google opt-out add-on or cookie controls). Read-only public API, no accounts. Deletion: email hormazdaruwala86@gmail.com.\n`;
+    return fm("Privacy — Hormaz Daruwala", "Privacy policy: data use, retention, deletion.", `${SITE_URL}/privacy`, PORTFOLIO_UPDATED) +
+      `# Privacy — Hormaz Daruwala\n\nWeb3Forms forwards contact inquiries so Hormaz can respond. Minimal server logs for security. Analytics: Google Analytics 4 (single gtag.js tag, first-party cookies, aggregate page views, contact actions and successful submissions; opt out via Google opt-out add-on or cookie controls). Read-only public API, no accounts. Deletion: email hormazdaruwala86@gmail.com.\n`;
   if (path === "/sandbox" || path === "/sandbox.md")
     return fm("Sandbox — Hormaz Daruwala", "Sandbox/test environment: safe endpoints and try-it guide.", `${SITE_URL}/sandbox`) +
       `# Sandbox — Hormaz Daruwala\n\nSafe test surface: GET /api/sandbox describes the sandbox; POST /api/contact validates without sending email (202 + job_id); GET /api/jobs/{id} polls the job; POST /api/batch runs bulk reads. Rate limit 60 req/min demo. Full guide: ${SITE_URL}/sandbox\n`;

@@ -79,10 +79,8 @@ export default function Work() {
           <SectionHead
             index="03"
             eyebrow="Client and institutional work"
-            ghost="04"
             lines={[
-              <>Proof of</>,
-            <><span className="font-serif-accent font-normal text-[#ff4d00]">work.</span></>,
+              <>Selected <span className="font-serif-accent font-normal text-[#ff4d00]">web projects.</span></>,
             ]}
           />
           <div className="mt-8 space-y-4">
@@ -121,12 +119,10 @@ export default function Work() {
         <SectionHead
           index="03"
           eyebrow="Client and institutional work"
-          ghost="04"
           lines={[
-            <>Proof of</>,
-            <><span className="font-serif-accent font-normal text-[#ff4d00]">work.</span></>,
+            <>Selected <span className="font-serif-accent font-normal text-[#ff4d00]">web projects.</span></>,
           ]}
-          description="Real businesses on my builds: CMS admin panels, auth, bookings, eCommerce and SEO."
+          description="Browse the sites I’ve built for educators, a clinic, manufacturers and a student committee."
         />
         <div className="mt-6 flex items-center gap-3">
           <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#ff4d00]/40 bg-[#ff4d00]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff8a4d] shrink-0">
