@@ -12,7 +12,7 @@ function ScreenshotHeader({ project }: { project: Project }) {
   if (!project.image) return null;
   return (
     <>
-      <div className="relative aspect-[1344/790] max-h-[44%] w-full shrink-0 bg-[#f5f8fa]">
+      <div className="relative aspect-[1344/790] max-h-[44%] min-h-0 w-full bg-[#f5f8fa]">
         <Image
           src={project.image}
           alt={`${project.title} homepage`}
@@ -24,7 +24,7 @@ function ScreenshotHeader({ project }: { project: Project }) {
       <div className="flex shrink-0 items-center justify-between gap-3 px-5 pt-4 sm:px-6">
         <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{project.title}</h3>
         {project.link && (
-          <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4">
+          <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold underline underline-offset-4">
             Visit site <ArrowUpRight className="h-4 w-4" />
           </a>
         )}
@@ -152,6 +152,7 @@ export default function Work() {
             {clientProjects.map((p, i) => (
               <motion.article
                 key={p.title}
+                style={{ minHeight: p.image ? "min(29rem, 84svh)" : undefined }}
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative flex h-[64svh] sm:h-[66svh] lg:h-[70svh] w-[84vw] sm:w-[62vw] lg:w-[44vw] xl:w-[38vw] shrink-0 flex-col overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] bg-[#f2efe7] text-[#131313] shadow-[0_16px_44px_rgba(0,0,0,0.5)] lg:shadow-[0_30px_80px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
@@ -188,7 +189,7 @@ export default function Work() {
                   </div>
                 )}
                 {/* body */}
-                <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 p-5 sm:p-6">
+                <div className={`flex flex-col justify-between gap-3 px-5 pb-5 sm:px-6 sm:pb-6 ${p.image ? "grow shrink-0 pt-3" : "min-h-0 flex-1 pt-5 sm:pt-6"}`}>
                   <div className="min-w-0">
                     <p className="text-[13px] sm:text-sm leading-relaxed text-black/60">{p.description}</p>
                     <div className={`mt-3 flex flex-wrap gap-1.5 ${p.image ? "[@media(max-height:740px)]:hidden" : ""}`}>
