@@ -10,6 +10,7 @@ export type CaseStudy = {
   summary: string;
   publishedOn: string;
   modifiedOn?: string;
+  subjectId?: string;
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   details: readonly { label: string; value: string }[];
   breakdown: { heading: string; ordered?: boolean; points: readonly string[] };
@@ -156,19 +157,37 @@ export const parsiCalendarListing = {
   url: "https://play.google.com/store/apps/details?id=tech.hormaz.calendar",
 };
 
+export const parsiCalendarSite = {
+  label: "Parsi Calendar – Shenshai website",
+  url: "https://parsi-calendar.hormazdaruwala.com/",
+};
+
+export const parsiDateConverter = {
+  label: "Today’s Roj and Mah and the Shenshai date converter",
+  url: `${parsiCalendarSite.url}parsi-date-converter`,
+};
+
 export const parsiCalendarStudy: CaseStudy = {
   path: "/work/parsi-calendar",
+  subjectId: `${parsiCalendarSite.url}#app`,
   name: "Parsi Calendar",
   specialty: "Android app",
   topics: ["Android", "Shenshai", "React Native", "Expo", "Google Play"],
-  headline: "Building Parsi Calendar for Android",
-  title: "Parsi Calendar for Android | Hormaz Daruwala",
+  headline: "How I built Parsi Calendar – Shenshai for Android",
+  title: "Building Parsi Calendar – Shenshai | Hormaz Daruwala",
   description:
     "Hormaz Daruwala built Parsi Calendar – Shenshai with React Native and Expo. See how the Android app handles Parsi dates, family events and reminders.",
-  question: "What can you do with Parsi Calendar?",
+  question: "Why does a Parsi birthday move on the Gregorian calendar?",
   summary:
-    "I built Parsi Calendar for people who keep track of family events in both the Shenshai and Gregorian calendars. You can check today’s Roj and Mah, look up a festival or set a reminder for a Navjote. I designed the Android app, built it with React Native and Expo, and published it on Google Play under my own name.",
+    "A Shenshai year lasts 365 days. When a Gregorian leap day falls between two birthdays, the same Roj and Mah can fall a day earlier on the Gregorian calendar. I designed Parsi Calendar so families can save an occasion in the calendar they follow and share both dates in one message.",
   publishedOn: "2026-12-12",
+  image: {
+    src: "/parsi-calendar-shenshai.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Parsi Calendar – Shenshai with a golden fire vessel, a lunar dial and pomegranate branches",
+    caption: "Cover artwork for Parsi Calendar – Shenshai, the Android app I built with React Native and Expo.",
+  },
   details: [
     { label: "My role", value: "Design, development and Android release" },
     { label: "Built with", value: "React Native, Expo and TypeScript" },
@@ -183,7 +202,7 @@ export const parsiCalendarStudy: CaseStudy = {
       "You can attach a reminder to an event and check when it will go off before saving. A separate widget shows upcoming personal events.",
     ],
   },
-  sources: [parsiCalendarListing],
+  sources: [parsiCalendarSite, parsiDateConverter, parsiCalendarListing],
 };
 
 export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy, parsiCalendarStudy];

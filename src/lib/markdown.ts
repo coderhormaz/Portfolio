@@ -1,4 +1,4 @@
-import { aiSkoolCredit, caseStudies, parsiCalendarListing, techShalaBrief } from "@/data/case-studies";
+import { aiSkoolCredit, caseStudies, parsiCalendarListing, parsiCalendarSite, parsiDateConverter, techShalaBrief } from "@/data/case-studies";
 import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
 import { education, profile } from "@/data/portfolio";
 import { formatPrice, platformStartingPriceLabel, pricingTiers } from "@/data/pricing";
@@ -72,7 +72,7 @@ ${caseStudyLinks}
 
 ## Public evidence
 - [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
-- [${parsiCalendarListing.label}](${parsiCalendarListing.url}) lists Hormaz Daruwala as the developer of the Android app.
+- [${parsiCalendarSite.label}](${parsiCalendarSite.url}) includes a [Shenshai date converter](${parsiDateConverter.url}). [Google Play](${parsiCalendarListing.url}) lists Hormaz Daruwala as the Android developer.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
 
@@ -122,7 +122,7 @@ ${profileLinks}
 ## Capabilities
 - Full-stack platforms: Next.js, TypeScript, PostgreSQL, authentication, role-based access, admin systems and VPS deployment.
 - Web3: Solidity, Base/BNB/Polygon/Arbitrum/AVAX, USDC/x402 pay-per-query, ENS discovery, Uniswap V3, IPFS, Gemini NL blockchain ops.
-- Mobile: [${parsiCalendarListing.label}](${parsiCalendarListing.url}), built with React Native and Expo.
+- Hormaz Daruwala built [Parsi Calendar – Shenshai](${parsiCalendarSite.url}) with React Native and Expo. [Get the Android app](${parsiCalendarListing.url}) or [check today’s Parsi date](${parsiDateConverter.url}).
 - Design & motion: Figma, Tailwind, Framer Motion, GSAP, Three.js.
 
 ## Evidence

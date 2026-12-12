@@ -23,7 +23,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         isPartOf: { "@id": WEBSITE_ID },
         author: { "@id": PERSON_ID },
         publisher: { "@id": PERSON_ID },
-        about: { "@type": "Thing", name: study.name },
+        about: { "@type": "Thing", "@id": study.subjectId, name: study.name },
         keywords: study.topics,
         inLanguage: "en",
         datePublished: study.publishedOn,

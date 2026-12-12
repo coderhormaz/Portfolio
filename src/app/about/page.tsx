@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { education } from "@/data/portfolio";
-import { aiSkoolCredit, aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
+import { aiSkoolCredit, aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, parsiDateConverter, techShalaStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
@@ -56,8 +56,9 @@ export default function AboutPage() {
       <h2 className="mt-8 text-2xl font-bold">An Android app for the Parsi community</h2>
       <p className="mt-3 leading-relaxed text-white/70">
         I designed and built <Link className="underline" href={parsiCalendarStudy.path}>Parsi Calendar – Shenshai</Link>{" "}
-        with React Native and Expo. It brings festival dates, personal reminders and
-        the day’s Roj and Mah together. You can find it on{" "}
+        with React Native and Expo. You can{" "}
+        <a className="underline" href={parsiDateConverter.url}>look up today’s Roj and Mah online</a>{" "}
+        or get the app with festival dates and personal reminders on{" "}
         <a className="underline" href={parsiCalendarListing.url}>Google Play</a>.
       </p>
       <h2 className="mt-8 text-2xl font-bold">ChainAgent at ETHMumbai 2026</h2>
