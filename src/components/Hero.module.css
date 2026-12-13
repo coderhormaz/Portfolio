@@ -335,16 +335,17 @@
 
 @media (min-width: 38rem) {
   .studies {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 62rem) {
   .studies {
-    grid-template-columns: repeat(6, minmax(max-content, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .studies a {
+    padding-block: 0.7rem;
     align-content: center;
     padding-right: 0.3rem;
   }
@@ -353,7 +354,7 @@
     flex-shrink: 0;
   }
 
-  .studies a + a {
+  .studies a:not(:nth-child(4n+1)) {
     border-left: 1px solid var(--rule);
     padding-inline-start: clamp(0.65rem, 1.3vw, 1.5rem);
   }
@@ -389,7 +390,7 @@
     border-bottom: 0;
   }
 
-  .studies a:first-child {
+  .studies a:nth-child(4n+1) {
     border-left: 1px solid var(--rule);
     padding-inline-start: clamp(0.75rem, 2vw, 2rem);
   }

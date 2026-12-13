@@ -18,6 +18,11 @@ export default function ProjectLinks({ project, showRepoName = false }: { projec
           {linkLabel ?? "Demo"} <ArrowUpRight aria-hidden="true" className="size-4 text-accent-soft" />
         </a>
       )}
+      {showRepoName && project.alternateRepo && (
+        <a href={project.alternateRepo} target="_blank" rel="noreferrer" className={linkStyle}>
+          GitHub · {project.alternateRepo.split("/").at(-1)}
+        </a>
+      )}
       {repo && (
         <a href={repo} target="_blank" rel="noreferrer" title={repo.replace("https://github.com/", "")}
           aria-label={`${title} on GitHub, ${repo.split("/").at(-1)}`} className={linkStyle}>

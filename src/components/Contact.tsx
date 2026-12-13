@@ -293,6 +293,8 @@ export default function Contact() {
             <nav aria-label="Portfolio and developer resources" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
               <a href="/about" className="transition hover:text-white">About</a>
               <a href="/case-studies" className="transition hover:text-white">Case studies</a>
+              <a href="/projects" className="transition hover:text-white">Projects</a>
+              <a href="/faq" className="transition hover:text-white">FAQ</a>
               <a href="/contact" className="transition hover:text-white">Contact</a>
               <a href="/docs" className="transition hover:text-white">API docs</a>
               <a href="/developers" className="transition hover:text-white">Developers</a>

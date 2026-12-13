@@ -1,6 +1,6 @@
-import { aiSkoolCredit, caseStudies, caseStudyIndex, parsiCalendarListing, techShalaBrief, uniChainRepo } from "@/data/case-studies";
-import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
-import { education, profile, projectGroups, projectPath, stackFlow } from "@/data/portfolio";
+import { aiSkoolCredit, caseStudies, caseStudyIndex, parsiCalendarListing, languageSevaCredit, techShalaSite, uniChainRepo } from "@/data/case-studies";
+import { faqGroups, faqIndex, officialProfiles, portfolioFaqs, profileSummary, type PortfolioQuestion } from "@/data/profile-content";
+import { education, profile, otherRepositories, projectGroups, projectIndex, projectPath, stackFlow } from "@/data/portfolio";
 import { pricingAnswer, services } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -15,7 +15,9 @@ const profileLinks = officialProfiles.map(({ label, url }) => `- [${label}](${ur
 const stackFlowLink = `- [StackFlow at ETHOnline 2025](${stackFlow.link}) and [source code](${stackFlow.repo}) document the PYUSD prototype. [Hormaz’s case study](${SITE_URL}${stackFlow.caseStudy}) reports first place at the separate Industrial Hackathon 2026.`;
 const indexUrl = SITE_URL + caseStudyIndex.path;
 const caseStudyLinks = [
-  `- [All case studies and projects](${indexUrl}.md) — web, mobile and Web3 work, with roles, technology and public source links.`,
+  `- [All projects](${SITE_URL}${projectIndex.path}.md) — client work and personal builds with technologies, roles and public source links.`,
+  `- [Frequently asked questions](${SITE_URL}${faqIndex.path}.md) — about Hormaz, pricing, hiring and project details.`,
+  `- [All case studies](${indexUrl}.md) — decisions, implementation details and sources.`,
   ...caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.path}.md) — ${study.description}`),
 ].join("\n");
 const projectNotes = projectGroups.map((group) => {
@@ -23,6 +25,7 @@ const projectNotes = projectGroups.map((group) => {
     const links = [
       project.link && `[${project.linkLabel ?? "Website"}](${project.link})`,
       project.repo && `[Source on GitHub](${project.repo})`,
+      project.alternateRepo && `[Additional repository](${project.alternateRepo})`,
     ].filter(Boolean).join(" · ");
     return [
       `### [${project.title}](${SITE_URL}${projectPath(project)}) — ${project.subtitle}`,
@@ -34,9 +37,16 @@ const projectNotes = projectGroups.map((group) => {
   });
   return `## ${group.label}\n\n${notes.join("\n\n")}`;
 }).join("\n\n");
-const hiringAnswers = portfolioFaqs.map(({ question, answer, links }) =>
-  `### ${question}\n\n${answer}\n\n${links.map(({ label, path }) => `[${label}](${SITE_URL}${path})`).join(" · ")}`,
-).join("\n\n");
+const repositoryLinks = otherRepositories.map(({ name, url }) => `- [${name}](${url})`).join("\n");
+
+function questionList(items: PortfolioQuestion[]) {
+  return items.map(({ question, answer, links }) =>
+    `### ${question}\n\n${answer}\n\n${links.map(({ label, path }) => `[${label}](${new URL(path, SITE_URL).href})`).join(" · ")}`,
+  ).join("\n\n");
+}
+
+const hiringAnswers = questionList(portfolioFaqs);
+const faqNotes = faqGroups.map(({ name, questions }) => `## ${name}\n\n${questionList(questions)}`).join("\n\n");
 
 export const HOME_MARKDOWN = fm(
   SITE_TITLE,
@@ -94,7 +104,8 @@ ${stackFlowLink}
 - [UniChain source code](${uniChainRepo}) covers university management, QR attendance and degree certificates in the internal hackathon prototype.
 - [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
 - [${parsiCalendarListing.label}](${parsiCalendarListing.url}) lists Hormaz Daruwala as the developer of the Android app.
-- [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
+- [TechShala website](${techShalaSite.url}) — Vidyalankar Polytechnic’s student events platform.
+- [Language Seva developer credit](${languageSevaCredit.url}) — Hormaz’s work on the language training and services website.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
 
 ## Official profiles
@@ -150,15 +161,18 @@ ${profileLinks}
 ${stackFlowLink}
 - [UniChain source code](${uniChainRepo}) shows how the internal hackathon prototype separates university records in Supabase from degree certificates on IPFS and ERC-721 tokens.
 - Hormaz migrated AI Skool’s existing site, then used its data to build a new Next.js learning platform and redesign the learner and staff interfaces. [AI Skool’s developer credit](${aiSkoolCredit.url}) documents his course administration, authentication and database work.
-- [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s platform requirements for events, team details and attendance. Hormaz’s case study describes the implementation.
+- [TechShala website](${techShalaSite.url}) — Vidyalankar Polytechnic’s student events platform.
+- [Language Seva developer credit](${languageSevaCredit.url}) — Hormaz’s work on the language training and services website.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
 ${caseStudyLinks}
 - See [projects](${SITE_URL}/api/projects) and [experience](${SITE_URL}/api/experience) for the queryable record.
 
 ${projectNotes}
 
-## Hiring questions
-${hiringAnswers}
+## Other repositories
+${repositoryLinks}
+
+${faqNotes}
 
 ## Integration
 - REST: /api/profile, /api/projects (limit/cursor pagination), /api/experience, /api/contact (202 + job_id, Idempotency-Key), /api/batch, /api/jobs/{id}, /api/health, /api/sandbox. JSON errors {code,message,hint,docs}; unknown paths + bad methods return JSON 404/405.
@@ -231,12 +245,20 @@ Examples include [AI Skool](${SITE_URL}/work/aiskool), [Parsi Calendar](${SITE_U
 `;
 
 export function markdownFor(path: string): string | null {
+  if (path === projectIndex.path || path === `${projectIndex.path}.md`) {
+    return fm(projectIndex.title, projectIndex.description, SITE_URL + projectIndex.path, PORTFOLIO_UPDATED) +
+      `# Projects by ${SITE_NAME}\n\n${projectIndex.intro}\n\n${projectNotes}\n\n## Other repositories\n${repositoryLinks}\n\n[All case studies](${indexUrl})\n`;
+  }
+  if (path === faqIndex.path || path === `${faqIndex.path}.md`) {
+    return fm(faqIndex.title, faqIndex.description, SITE_URL + faqIndex.path, PORTFOLIO_UPDATED) +
+      `# Frequently asked questions about ${SITE_NAME}\n\n${faqIndex.intro}\n\n${faqNotes}\n`;
+  }
   if (path === caseStudyIndex.path || path === `${caseStudyIndex.path}.md`) {
     const studies = caseStudies.map((study) =>
       `## [${study.name}](${SITE_URL}${study.path}) — ${study.specialty}\n\n${study.summary}\n\n[Read in Markdown](${SITE_URL}${study.path}.md)`,
     ).join("\n\n");
     return fm(caseStudyIndex.title, caseStudyIndex.description, indexUrl, PORTFOLIO_UPDATED) +
-      `# Case studies by ${SITE_NAME}\n\n${caseStudyIndex.intro}\n\n${studies}\n\n${projectNotes}\n\n[About Hormaz](${SITE_URL}/about) · [Discuss a project](${SITE_URL}/contact)\n`;
+      `# Case studies by ${SITE_NAME}\n\n${caseStudyIndex.intro}\n\n${studies}\n\n[All projects](${SITE_URL}${projectIndex.path}) · [About Hormaz](${SITE_URL}/about) · [Discuss a project](${SITE_URL}/contact)\n`;
   }
   const study = caseStudies.find((item) => path === item.path || path === `${item.path}.md`);
   if (study) {

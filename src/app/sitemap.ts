@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { aiSkoolStudy, caseStudies, caseStudyIndex, stackFlowStudy } from "@/data/case-studies";
+import { homeProjects, personalProjects, projectIndex } from "@/data/portfolio";
+import { caseStudies, caseStudyIndex, stackFlowStudy } from "@/data/case-studies";
 import { PAGE_MARKDOWN, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,13 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (path === caseStudyIndex.path) {
       entry.images = [SITE_URL + stackFlowStudy.image.src];
     }
-    if (path === "/") {
-      entry.images = [
-        `${SITE_URL}${aiSkoolStudy.image.src}`,
-        SITE_URL + stackFlowStudy.image.src,
-        `${SITE_URL}/ai-trading-agent.png`,
-        `${SITE_URL}/vibe-tune-ai.jpeg`,
-      ];
+    if (path === "/" || path === projectIndex.path) {
+      const cards = path === "/" ? homeProjects : personalProjects;
+      entry.images = cards.map((project) => SITE_URL + project.image);
     }
     return entry;
   });

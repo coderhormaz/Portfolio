@@ -1,4 +1,4 @@
-import { profile, clientProjects, personalProjects, experiences } from "@/data/portfolio";
+import { profile, clientProjects, matchesProject, personalProjects, experiences } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 import { jsonError } from "@/lib/agent-auth";
 
@@ -29,7 +29,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ resource
       ...personalProjects.map((p) => ({ ...p, kind: "personal" })),
     ];
     if (type === "client" || type === "personal") all = all.filter((p) => p.kind === type);
-    if (q) all = all.filter((p) => `${p.title} ${p.subtitle} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(q));
+    if (q) all = all.filter((p) => matchesProject(p, q));
     const page = all.slice(offset, offset + limit);
     return Response.json(
       envelope("projects", {

@@ -1,16 +1,37 @@
 import { caseStudies, caseStudyIndex, stackFlowStudy } from "@/data/case-studies";
-import { projects, projectPath, profile, experiences } from "@/data/portfolio";
+import { projects, projectIndex, personalProjects, clientProjects, projectPath, profile, experiences } from "@/data/portfolio";
 import { pricingAnswer } from "@/data/pricing";
-import { profileSummary } from "@/data/profile-content";
+import { allFaqs, faqIndex, profileSummary } from "@/data/profile-content";
 import { SITE_URL } from "@/lib/site";
 
 const collection = { title: caseStudyIndex.title, url: SITE_URL + caseStudyIndex.path };
+const catalogue = { title: projectIndex.title, url: SITE_URL + projectIndex.path };
+const faq = { title: faqIndex.title, url: SITE_URL + faqIndex.path };
 const about = { title: "About Hormaz Daruwala", url: `${SITE_URL}/about` };
 const contact = { title: "Contact Hormaz Daruwala", url: `${SITE_URL}/contact` };
 const pricing = { title: "Pricing and scope", url: `${SITE_URL}/pricing` };
 
 function answerQuery(q: string) {
   const query = q.toLowerCase().trim();
+  const entry = allFaqs.find(({ question }) => question.toLowerCase().replace(/\?$/, "") === query.replace(/\?$/, ""));
+  if (entry) {
+    return {
+      text: entry.answer,
+      sources: [
+        { title: entry.question, url: faq.url + "#" + entry.id },
+        ...entry.links.map(({ label, path }) => ({ title: label, url: new URL(path, SITE_URL).href })),
+      ],
+    };
+  }
+  if (/\b(faqs?|frequently asked questions)\b/.test(query)) {
+    return { text: faqIndex.intro, sources: [faq] };
+  }
+  if (/\b(all projects|all builds|project list|portfolio projects|public (github )?(repos(itories)?|projects)|selected work)\b/.test(query) || query === "projects") {
+    return {
+      text: `${profile.name} lists ${personalProjects.length} builds and ${clientProjects.length} client and campus projects. The catalogue includes roles, technologies and links to public repositories.`,
+      sources: [catalogue, collection, { title: "GitHub", url: profile.github }],
+    };
+  }
   // A question about a token price isn't a request for a freelance quote.
   if (/\bpyth\b/.test(query) || (/\b(stackflow|pyusd)\b/.test(query) && /\b(prices?|pricing|valuation|invested)\b/.test(query))) {
     return {
@@ -33,10 +54,11 @@ function answerQuery(q: string) {
   // Match complete topics before individual stack tags (e.g. React Native vs React).
   const words = ` ${query.replace(/[^a-z0-9]+/g, " ")} `;
   const matches = (term: string) => words.includes(` ${term.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `);
-  const namedProject = projects.find((project) =>
-    matches(project.title) || project.aliases?.some(matches) ||
-    (project.repo && matches(project.repo.slice(project.repo.lastIndexOf("/") + 1))),
-  );
+  const namedProject = projects.find((project) => {
+    if (project.title === "Portfolio") return /^(portfolio|this portfolio)$|\bportfolio (site|website|repo|source code)\b/.test(query);
+    return matches(project.title) || project.aliases?.some(matches) ||
+      [project.repo, project.alternateRepo].some((url) => url && matches(url.slice(url.lastIndexOf("/") + 1)));
+  });
   if (namedProject && /\b(stack|technolog(?:y|ies)|tools|built with|frameworks?|role|contribution)\b/.test(query)) {
     return {
       text: `${namedProject.title} uses ${namedProject.tags.join(", ")}.\n${profile.name} · ${namedProject.role ?? "Project contributor"}`,
@@ -55,7 +77,7 @@ function answerQuery(q: string) {
     const article = { title: study.title, url: SITE_URL + study.path };
     if (study === stackFlowStudy && /\b(won|win|winner|award|first place|industrial hackathon)\b/.test(query)) {
       return {
-        text: "Hormaz Daruwala reports that his team won first place at Industrial Hackathon 2026 with StackFlow. The team also submitted the PYUSD payments prototype to ETHGlobal’s ETHOnline 2025.",
+        text: "Hormaz Daruwala reports that his team won first place at Industrial Hackathon 2026 with StackFlow. The team also submitted the PYUSD payments prototype to ETHOnline 2025. The submission is on ETHGlobal.",
         sources: [article, about],
       };
     }
@@ -67,10 +89,10 @@ function answerQuery(q: string) {
       ],
     };
   }
-  if (!namedProject && /\b(case stud(y|ies)|all projects|project list|selected work)\b/.test(query)) {
+  if (!namedProject && /\b(case stud(y|ies))\b/.test(query)) {
     return {
-      text: `${profile.name} has published case studies on ${caseStudies.map((s) => s.name).join(", ")}. The collection covers ${projects.length} projects with development roles, technologies and public links where available.`,
-      sources: [collection, ...caseStudies.map((s) => ({ title: s.headline, url: SITE_URL + s.path }))],
+      text: `${profile.name} has published case studies on ${caseStudies.map((s) => s.name).join(", ")}.`,
+      sources: [collection, catalogue, ...caseStudies.map((s) => ({ title: s.headline, url: SITE_URL + s.path }))],
     };
   }
   if (!namedProject && /\b(work history|experience|roles|employment)\b/.test(query)) {
@@ -80,7 +102,7 @@ function answerQuery(q: string) {
     };
   }
   const hits = namedProject ? [namedProject] : projects.filter((project) =>
-    project.tags.some(matches) || (matches("ETHGlobal") && project.subtitle.includes("ETHGlobal")),
+    project.tags.some(matches) || (matches("ETHGlobal") && (project.linkLabel === "ETHGlobal" || project.subtitle.includes("ETHGlobal"))),
   ).slice(0, 3);
   if (hits.length) {
     return {

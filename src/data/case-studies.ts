@@ -1,5 +1,5 @@
 export type CaseStudy = {
-  path: "/work/stackflow" | "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar" | "/work/unichain";
+  path: "/work/language-seva" | "/work/stackflow" | "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar" | "/work/unichain";
   name: string;
   specialty: string;
   topics: readonly string[];
@@ -77,9 +77,69 @@ export const aiSkoolStudy = {
   ],
 } satisfies CaseStudy;
 
-export const techShalaBrief = {
-  label: "Vidyalankar Polytechnic’s TechShala Website brief (S-16)",
-  url: "https://hackathon.vpt.edu.in/problem-statements/",
+export const languageSevaCredit = {
+  label: "Language Seva’s website development credit for Hormaz Daruwala",
+  url: "https://languageseva.com/developer",
+};
+
+export const languageSevaStudy = {
+  path: "/work/language-seva",
+  name: "Language Seva",
+  specialty: "Language courses",
+  topics: ["language learning", "course catalogue", "translation services", "interpretation services", "certificate lookup", "Prisma"],
+  headline: "Designing Language Seva for learners and language service clients",
+  title: "Language Seva Website Case Study | Hormaz Daruwala",
+  description:
+    "How Hormaz Daruwala designed and built Language Seva’s course catalogue, translation and interpretation enquiries, and public certificate verification.",
+  question: "What did I build for Language Seva?",
+  summary:
+    "I designed and developed Language Seva’s website for two audiences. Learners can compare language courses, choose a study format and sign in for classes. Organisations can request translation or interpretation. I also built a public certificate check so an employer can verify a course record without a student login.",
+  publishedOn: "2026-12-13",
+  image: {
+    src: "/language-seva.jpg",
+    width: 1344,
+    height: 790,
+    alt: "Language Seva’s homepage with a Mandarin self-study option, course links and separate language services navigation.",
+    caption: "The homepage gives learners a way to explore courses and gives service clients a separate enquiry route.",
+  },
+  details: [
+    { label: "My role", value: "Full-stack development and interface design" },
+    { label: "Technology", value: "Next.js, TypeScript, Prisma and PostgreSQL" },
+    { label: "Learning formats", value: "Self-paced Mandarin, online instruction and in-person classes" },
+    { label: "Services", value: "Written translation and spoken interpretation" },
+  ],
+  breakdown: {
+    heading: "How do you help three visitors looking for the same language?",
+    points: [
+      "Someone learning Mandarin needs to compare ways to study. I put the language choice first. The catalogue then lets a learner compare self-paced Mandarin with trainer-led options and return through the student login.",
+      "Someone translating a document needs a different set of questions answered. I gave written translation its own page so a business can describe the document and the languages involved without browsing classes.",
+      "Someone planning a meeting needs an interpreter. The interpretation page covers conversations, events and site visits. An organiser can start an enquiry in the context of the assignment they have in mind.",
+    ],
+  },
+  reflection: {
+    heading: "How can an employer verify a Language Seva certificate?",
+    body: "The employer enters the certificate number printed beside the QR code on the public verification page. The result lets them compare the learner, course and issue date with the document in front of them. The check uses the issued record, so a certificate that staff have revoked cannot pass as valid.",
+  },
+  checklist: {
+    id: "certificate-records",
+    heading: "What needs to stay consistent after a course ends?",
+    points: [
+      "The certificate keeps the learner’s name and course title as they appeared at issue. Renaming a course later should leave the original document intact.",
+      "A certificate number and a verification link both point back to the same record. A printed copy and a shared link can therefore be checked against the same status.",
+    ],
+  },
+  sources: [
+    languageSevaCredit,
+    { label: "Language Seva course catalogue and learning formats", url: "https://languageseva.com/courses" },
+    { label: "Translation for documents and digital content", url: "https://languageseva.com/services/translation" },
+    { label: "Interpretation for meetings and events", url: "https://languageseva.com/services/interpretation" },
+    { label: "Language Seva’s public certificate checker", url: "https://languageseva.com/verify-certificate" },
+  ],
+} satisfies CaseStudy;
+
+export const techShalaSite = {
+  label: "Visit TechShala at Vidyalankar Polytechnic",
+  url: "http://techshala.vpt.edu.in/",
 };
 
 export const techShalaStudy: CaseStudy = {
@@ -95,7 +155,7 @@ export const techShalaStudy: CaseStudy = {
   summary:
     "I worked with the TechShala Committee at Vidyalankar Polytechnic to build a site for student events. A student needs to find a workshop. The organiser needs to know who attended and whether a certificate is valid. I built the public pages and the dashboard that connects those tasks.",
   publishedOn: "2026-12-11",
-  modifiedOn: "2026-12-12",
+  modifiedOn: "2026-12-13",
   details: [
     { label: "Organisation", value: "TechShala, Vidyalankar Polytechnic" },
     { label: "Project period", value: "2025–2026" },
@@ -111,7 +171,7 @@ export const techShalaStudy: CaseStudy = {
     ],
   },
   sources: [
-    techShalaBrief,
+    techShalaSite,
     { label: "Hormaz’s TechShala role on Devfolio", url: "https://devfolio.co/@Hormaz" },
   ],
 };
@@ -272,10 +332,10 @@ export const stackFlowStudy = {
     "Hormaz Daruwala explains how StackFlow handles PYUSD requests, QR codes and payment receipts. The ETHOnline 2025 project won Industrial Hackathon 2026.",
   question: "What is StackFlow and which hackathon did it win?",
   summary:
-    "StackFlow is a Web3 payments prototype I helped build for ETHGlobal’s ETHOnline 2025. A sender can look up a recipient by handle, scan a QR code or open a payment link to send PayPal USD (PYUSD). Our team later won first place at Industrial Hackathon 2026 with StackFlow.",
+    "StackFlow is a Web3 payments prototype I helped build for the ETHOnline 2025 hackathon. A sender can look up a recipient by handle, scan a QR code or open a payment link to send PayPal USD (PYUSD). Our team later won first place at Industrial Hackathon 2026 with StackFlow.",
   publishedOn: "2026-12-13",
   image: {
-    src: "/stackflow-ethonline.jpg",
+    src: "/covers/stackflow.webp",
     width: 1200,
     height: 630,
     alt: "StackFlow at ETHOnline 2025, illustrated with a stack of green cards bearing an @ symbol.",
@@ -284,7 +344,7 @@ export const stackFlowStudy = {
   details: [
     { label: "My role", value: "Full-stack developer on the StackFlow team" },
     { label: "Built with", value: "React, TypeScript, Supabase and ethers.js" },
-    { label: "ETHGlobal submission", value: "ETHOnline 2025" },
+    { label: "Hackathon", value: "ETHOnline 2025" },
     { label: "Competition result", value: "First place at Industrial Hackathon 2026" },
   ],
   breakdown: {
@@ -310,7 +370,7 @@ export const stackFlowStudy = {
     ],
   },
   sources: [
-    { label: "StackFlow submission at ETHGlobal’s ETHOnline 2025", url: stackFlowSubmission },
+    { label: "View the StackFlow submission on ETHGlobal", url: stackFlowSubmission },
     { label: "StackFlow repository on GitHub", url: stackFlowRepo },
     { label: "Handle formatting and wallet lookup", url: `${stackFlowSource}/services/handle.ts#L30-L126` },
     { label: "QR requests and payment links", url: `${stackFlowSource}/pages/Receive.tsx#L37-L75` },
@@ -324,9 +384,9 @@ export const caseStudyIndex = {
   path: "/case-studies",
   title: "Web, Mobile & Web3 Case Studies | Hormaz Daruwala",
   description: "Explore case studies by Hormaz Daruwala, a Mumbai full-stack developer, covering AI Skool’s database migration, StackFlow’s PYUSD payments and mobile apps.",
-  intro: "I’m Hormaz Daruwala, a full-stack developer in Mumbai. These case studies follow the decisions behind my work, from moving a school’s course records to a new database to checking when a payment has cleared. Each one links to the code, project brief or published product.",
+  intro: "I’m Hormaz Daruwala, a full-stack developer in Mumbai. These case studies follow the decisions behind my work, from moving a school’s course records to a new database to checking when a payment has cleared. Each one links to public code, a team submission or the published product.",
 } as const;
 
 export const caseStudies: CaseStudy[] = [
-  stackFlowStudy, aiSkoolStudy, uniChainStudy, chainAgentStudy, techShalaStudy, parsiCalendarStudy,
+  stackFlowStudy, languageSevaStudy, aiSkoolStudy, uniChainStudy, chainAgentStudy, techShalaStudy, parsiCalendarStudy,
 ];

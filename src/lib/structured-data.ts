@@ -1,5 +1,5 @@
 import { profile, projectAnchor, projectPath, type Project } from "@/data/portfolio";
-import { aiSkoolCredit, caseStudyIndex, type CaseStudy } from "@/data/case-studies";
+import { aiSkoolCredit, caseStudyIndex, languageSevaCredit, type CaseStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { PERSON_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
@@ -14,7 +14,9 @@ export const personSchema = {
   description: SITE_DESCRIPTION,
   jobTitle: "Full-Stack Developer",
   alumniOf: { "@type": "EducationalOrganization", name: "Vidyalankar Polytechnic" },
-  subjectOf: { "@type": "WebPage", name: aiSkoolCredit.label, url: aiSkoolCredit.url },
+  subjectOf: [aiSkoolCredit, languageSevaCredit].map(({ label, url }) => ({
+    "@type": "WebPage", name: label, url,
+  })),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Mumbai",
@@ -34,19 +36,33 @@ export const websiteSchema = {
   inLanguage: "en",
 };
 
+export function projectList(items: Project[]) {
+  return {
+    "@type": "ItemList",
+    name: "Client and personal projects",
+    numberOfItems: items.length,
+    itemListElement: items.map((p, i) => ({
+      "@type": "ListItem", position: i + 1, item: projectSchema(p),
+    })),
+  };
+}
+
 export function projectSchema(project: Project) {
   const { title, description, tags, repo, link, caseStudy } = project;
   return {
     "@type": "CreativeWork",
-    "@id": `${SITE_URL}/#${projectAnchor(project)}`,
+    "@id": `${SITE_URL}/projects#${projectAnchor(project)}`,
     name: title,
     description,
     url: SITE_URL + projectPath(project),
+    image: SITE_URL + project.image,
     contributor: { "@id": PERSON_ID, "@type": "Person", name: SITE_NAME },
     alternateName: project.aliases,
     keywords: tags.join(", "),
     sameAs: link && !project.institutional ? [link] : undefined,
-    hasPart: repo ? { "@type": "SoftwareSourceCode", codeRepository: repo } : undefined,
+    hasPart: repo ? [repo, project.alternateRepo].filter(Boolean).map((codeRepository) => ({
+      "@type": "SoftwareSourceCode", codeRepository,
+    })) : undefined,
     subjectOf: caseStudy ? { "@id": `${SITE_URL}${caseStudy}#article` } : undefined,
   };
 }

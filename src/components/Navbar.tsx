@@ -67,10 +67,11 @@ export default function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const go = (href: string) => {
+    if (!onHome && href === "#case-studies") return "/case-studies";
     if (!href.startsWith("#") || onHome || (pathname === "/contact" && href === "#contact")) return href;
     return `/${href}`;
   };
-  const activeLink = onHome ? activeSection : pathname.startsWith("/work/") ? "/case-studies" : pathname;
+  const activeLink = onHome ? activeSection : pathname.startsWith("/work/") || pathname === "/case-studies" ? "#case-studies" : pathname === "/projects" ? "#builds" : pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);

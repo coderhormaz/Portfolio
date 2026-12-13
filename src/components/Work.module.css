@@ -1,0 +1,70 @@
+.panel {
+  position: relative;
+}
+
+.rail {
+  --gutter: max(1.25rem, calc((100% - 86rem) / 2));
+  display: flex;
+  position: relative;
+  gap: clamp(1rem, 1.8vw, 1.65rem);
+  padding: 1.5rem var(--gutter) 2.25rem;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ff8049 #ffffff12;
+}
+
+.card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(86vw, 33rem);
+  overflow: hidden;
+  scroll-snap-align: center;
+  border-radius: clamp(1.3rem, 2vw, 2rem);
+  background: #f2efe7;
+  color: #131313;
+  box-shadow: 0 16px 35px #0005;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 1344 / 790;
+  background: #e5e2dc;
+  border-bottom: 1px solid #0001;
+}
+
+[data-pinned] > .panel {
+  position: sticky;
+}
+
+[data-pinned] .rail {
+  overflow-x: hidden;
+  scroll-snap-type: none;
+}
+
+@media (min-width: 40rem) {
+  .rail { --gutter: max(1.5rem, calc((100% - 86rem) / 2)); }
+  .card { width: min(62vw, 32rem); }
+}
+
+@media (min-width: 64rem) {
+  .rail { --gutter: max(2rem, calc((100% - 86rem) / 2)); }
+  .card { width: clamp(24rem, min(44vw, 62svh), 35rem); }
+  /* Several cards fit here. The controls use equal steps over the available travel. */
+  .rail { scroll-snap-type: none; }
+}
+
+@media (min-width: 64rem) and (max-height: 51rem) {
+  .rail { padding-block: 0.875rem 1.125rem; }
+  .card { width: clamp(24rem, 58svh, 29rem); }
+  .card h3 { font-size: 1.75rem; }
+  .card ul { margin-block: 0.6rem; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: transform 250ms ease-out; }
+  .card:hover { transform: translateY(-6px); }
+}

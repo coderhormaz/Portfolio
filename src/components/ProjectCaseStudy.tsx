@@ -32,7 +32,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         publisher: { "@id": PERSON_ID },
         about: {
           "@type": "CreativeWork", name: study.name,
-          "@id": project && `${SITE_URL}/#${projectAnchor(project)}`,
+          "@id": project && `${SITE_URL}/projects#${projectAnchor(project)}`,
         },
         keywords: study.topics,
         inLanguage: "en",
@@ -123,7 +123,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         <Link href="/pricing" className="underline underline-offset-4 hover:text-accent-soft">See freelance pricing</Link>
       </div>
       <nav aria-label="More case studies" className="mt-10 grid gap-3 border-t border-white/15 pt-6">
-        <Link href={caseStudyIndex.path} className="mb-1 font-bold text-accent-soft hover:underline">All case studies and projects →</Link>
+        <Link href={caseStudyIndex.path} className="mb-1 font-bold text-accent-soft hover:underline">All case studies →</Link>
         {caseStudies.filter((item) => item.path !== study.path).map((item) => (
           <Link key={item.path} href={item.path} className="text-white/75 hover:text-accent-soft">
             {item.name} · {item.specialty} <span aria-hidden="true">↗</span>

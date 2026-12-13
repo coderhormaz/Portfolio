@@ -105,6 +105,10 @@ export default function Hero() {
                 <strong>{name} <ArrowUpRight size={16} aria-hidden="true" /></strong>
               </a>
             ))}
+            <a href="/case-studies">
+              <span>Full collection</span>
+              <strong>All studies <ArrowUpRight size={16} aria-hidden="true" /></strong>
+            </a>
           </nav>
         </div>
       </div>

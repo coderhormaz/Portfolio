@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { education } from "@/data/portfolio";
-import { aiSkoolCredit, aiSkoolStudy, caseStudyIndex, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, stackFlowStudy, techShalaStudy } from "@/data/case-studies";
+import { aiSkoolCredit, aiSkoolStudy, caseStudyIndex, chainAgentStudy, languageSevaStudy, parsiCalendarListing, parsiCalendarStudy, stackFlowStudy, techShalaStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
@@ -53,6 +53,11 @@ export default function AboutPage() {
         shows the new course catalogue and includes a checklist for teams planning a similar move.
         AI Skool also <a className="underline" href={aiSkoolCredit.url}>documents my role</a>.
       </p>
+      <p className="mt-3 leading-relaxed text-white/70">
+        For <Link className="underline" href={languageSevaStudy.path}>Language Seva</Link>, I designed separate routes
+        for learners comparing courses and businesses requesting translation or interpretation. The public
+        certificate checker lets an employer verify a learner’s course record.
+      </p>
       <h2 className="mt-8 text-2xl font-bold">An Android app for the Parsi community</h2>
       <p className="mt-3 leading-relaxed text-white/70">
         I designed and built <Link className="underline" href={parsiCalendarStudy.path}>Parsi Calendar – Shenshai</Link>{" "}
@@ -62,7 +67,7 @@ export default function AboutPage() {
       </p>
       <h2 className="mt-8 text-2xl font-bold">From StackFlow to ChainAgent</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        At ETHGlobal’s ETHOnline 2025, I worked on{" "}
+        At the ETHOnline 2025 hackathon, I worked on{" "}
         <Link className="underline" href={stackFlowStudy.path}>StackFlow</Link>, a prototype for
         sending PYUSD by handle, payment link or QR code. Our team went on to win first place
         at Industrial Hackathon 2026 with the project.

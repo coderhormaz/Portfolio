@@ -4,13 +4,14 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Work from "@/components/Work";
 import Projects from "@/components/Projects";
+import HomeCaseStudies from "@/components/HomeCaseStudies";
 import Skills from "@/components/Skills";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
-import { marqueeItems, projects } from "@/data/portfolio";
+import { homeProjects, marqueeItems, projectIndex } from "@/data/portfolio";
 import { caseStudyIndex } from "@/data/case-studies";
 import { HOME_DESCRIPTION, pageMetadata, PERSON_ID, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { personSchema, projectSchema, websiteSchema } from "@/lib/structured-data";
+import { personSchema, projectList, websiteSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("/", SITE_TITLE, HOME_DESCRIPTION);
 
@@ -28,15 +29,8 @@ export default function Home() {
         url: `${SITE_URL}/`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
-        relatedLink: SITE_URL + caseStudyIndex.path,
-        mentions: {
-          "@type": "ItemList",
-          name: "Client and personal projects",
-          numberOfItems: projects.length,
-          itemListElement: projects.map((p, i) => ({
-            "@type": "ListItem", position: i + 1, item: projectSchema(p),
-          })),
-        },
+        relatedLink: [caseStudyIndex.path, projectIndex.path, "/faq"].map((path) => SITE_URL + path),
+        mentions: projectList(homeProjects),
       },
     ],
   };
@@ -57,6 +51,7 @@ export default function Home() {
       <Experience />
       <Work />
       <Projects />
+      <HomeCaseStudies />
       <Skills />
       <Faq />
       <Contact />

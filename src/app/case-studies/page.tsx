@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
-import ProjectLinks from "@/components/ProjectLinks";
 import { caseStudies, caseStudyIndex, stackFlowStudy } from "@/data/case-studies";
-import { projectAnchor, projectGroups, projects, type Project } from "@/data/portfolio";
+import { projectIndex, projects } from "@/data/portfolio";
 import { pageMetadata, PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { articleReference, breadcrumbs, personSchema, projectSchema, websiteSchema } from "@/lib/structured-data";
+import { articleReference, breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
 const { path, title, description, intro } = caseStudyIndex;
 const url = SITE_URL + path;
@@ -36,35 +35,10 @@ const schema = {
           "@type": "ListItem", position: i + 1, item: articleReference(study),
         })),
       },
-      mentions: projectGroups.flatMap((group) => group.projects.map(projectSchema)),
+      relatedLink: SITE_URL + projectIndex.path,
     },
   ],
 };
-
-function ProjectNote({ project }: { project: Project }) {
-  return (
-    <article id={projectAnchor(project)} className="scroll-mt-24 border-t border-white/15 py-6 target:border-accent-soft">
-      <p className={eyebrow}>{project.subtitle}</p>
-      <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{project.title}</h3>
-      <p className="mt-1 text-sm text-bone/65">{project.year} · {project.role}</p>
-      <p className="mt-3 max-w-prose leading-relaxed text-bone/85">{project.description}</p>
-      <p className="mt-3 text-sm leading-relaxed text-bone/65">{project.tags.join(" · ")}</p>
-      {!!project.highlights?.length && (
-        <details className="mt-2 text-sm">
-          <summary className="w-fit cursor-pointer py-2 font-semibold hover:text-accent-soft">Implementation notes</summary>
-          <ul className="list-disc space-y-2 pb-3 pl-5 leading-relaxed text-bone/75">
-            {project.highlights.map((note) => <li key={note}>{note}</li>)}
-          </ul>
-        </details>
-      )}
-      {(project.link || project.repo) && (
-        <div className="mt-1 flex flex-wrap gap-x-5 text-sm font-semibold">
-          <ProjectLinks project={project} />
-        </div>
-      )}
-    </article>
-  );
-}
 
 export default function CaseStudiesPage() {
   const { image } = stackFlowStudy;
@@ -87,12 +61,12 @@ export default function CaseStudiesPage() {
         <p className="max-w-prose leading-relaxed text-bone/80">{intro}</p>
       </header>
       <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-6 border-y border-white/15 py-1 text-sm font-medium">
-        {[{ id: "studies", label: "Case studies", projects: caseStudies }, ...projectGroups].map((group) => (
-          <a key={group.id} href={`#${group.id}`} className="inline-flex min-h-11 items-center gap-2 hover:text-[#ff9767]">
-            {group.label} <span className="font-mono text-xs text-bone/60">{group.projects.length}</span>
-            <ArrowDown aria-hidden="true" className="size-3.5 text-accent-soft" />
-          </a>
-        ))}
+        <a href="#studies" className="inline-flex min-h-11 items-center gap-2 hover:text-[#ff9767]">
+          Case studies ({caseStudies.length}) <ArrowDown size={15} className="text-accent-soft" />
+        </a>
+        <Link href={projectIndex.path} className="inline-flex min-h-11 items-center gap-2 hover:text-[#ff9767]">
+          All projects ({projects.length}) <ArrowRight size={15} className="text-accent-soft" />
+        </Link>
       </nav>
 
       <section id="studies" aria-label="Case studies">
@@ -132,19 +106,9 @@ export default function CaseStudiesPage() {
         ))}
       </section>
 
-      {projectGroups.map((group) => (
-        <section key={group.id} id={group.id} className="mt-16" aria-labelledby={`${group.id}-heading`}>
-          <h2 id={`${group.id}-heading`} className="mb-7 text-balance font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            {group.label}<span className="text-accent-soft">.</span>
-          </h2>
-          <div className="grid gap-x-12 sm:grid-cols-2">
-            {group.projects.map((project) => <ProjectNote key={project.title} project={project} />)}
-          </div>
-        </section>
-      ))}
-
       <nav aria-label="Next steps" className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-8">
         <Link href="/contact" className="rounded-full bg-bone px-5 py-3 font-bold text-ink hover:bg-accent-soft">Discuss a project</Link>
+        <Link href="/projects" className="underline underline-offset-4 hover:text-accent-soft">All projects</Link>
         <Link href="/about" className="underline underline-offset-4 hover:text-accent-soft">About Hormaz</Link>
         <a href="#top" className="ml-auto underline underline-offset-4 hover:text-accent-soft">Back to top</a>
       </nav>

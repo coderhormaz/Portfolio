@@ -1,72 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Medal, Pause, Play, X } from "lucide-react";
-import { posterFor, type Project } from "@/data/portfolio";
-import ProjectArt from "./ProjectArt";
+import { ArrowLeft, ArrowRight, Medal, X } from "lucide-react";
+import type { Project } from "@/data/portfolio";
 import ProjectLinks from "./ProjectLinks";
 import ProjectStack from "./ProjectStack";
-import { useMotionPreference } from "./ui";
-
-function Media({ p, i }: { p: Project; i: number }) {
-  const reduce = useMotionPreference();
-  const [playing, setPlaying] = useState(!reduce);
-  const ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (playing) v.play().catch(() => setPlaying(false));
-    else v.pause();
-  }, [playing]);
-
-  if (p.video) {
-    return (
-      <div className="relative">
-        <video
-          ref={ref}
-          key={p.video}
-          src={p.video}
-          poster={posterFor(p)}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label={`${p.title} demo`}
-          className="block aspect-video w-full object-contain"
-        />
-        <button
-          type="button"
-          onClick={() => setPlaying((v) => !v)}
-          aria-label={playing ? "Pause demo video" : "Play demo video"}
-          className="absolute bottom-2 right-2 grid size-11 place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur transition-colors hover:border-accent hover:text-accent"
-        >
-          {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
-      </div>
-    );
-  }
-
-  if (p.image) {
-    return (
-      <Image
-        src={p.image}
-        alt={`${p.title} project preview`}
-        width={1600}
-        height={900}
-        sizes="(min-width: 1024px) 30rem, 100vw"
-        className="block aspect-video w-full object-contain"
-      />
-    );
-  }
-
-  return (
-    <div className="aspect-video w-full">
-      <ProjectArt index={i} tall decor={false} />
-    </div>
-  );
-}
 
 export default function CaseStudy({
   projects,
@@ -170,7 +109,8 @@ export default function CaseStudy({
             </div>
 
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#08080b]">
-              <Media key={p.title} p={p} i={index} />
+              <Image key={p.title} src={p.image} alt={`${p.title} project cover`}
+                width={1200} height={630} sizes="(min-width: 1024px) 30rem, 100vw" className="block h-auto w-full" />
             </div>
           </div>
 

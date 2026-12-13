@@ -31,7 +31,7 @@ export default function Skills() {
     <section id="stack" className="bg-[#0a0a0c] py-16 sm:py-24 lg:py-32">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6 lg:px-8">
         <SectionHead
-          index="05"
+          index="06"
           eyebrow="Technical skills"
           lines={[<Fragment key="tools">The tools <span className="font-serif-accent font-normal text-accent-soft">behind the work.</span></Fragment>]}
         />
