@@ -1,6 +1,6 @@
 import { aiSkoolStudy, chainAgentStudy, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
 import { profile } from "@/data/portfolio";
-import { platformStartingPriceLabel } from "@/data/pricing";
+import { pricingAnswer } from "@/data/pricing";
 
 export const profileSummary =
   "Hormaz Daruwala (coderhormaz) is a freelance full-stack developer in Mumbai, India. He builds learning platforms, booking systems and admin tools with Next.js, TypeScript and PostgreSQL. He rebuilt AI Skool’s learning platform, worked on TechShala at Vidyalankar Polytechnic and published Parsi Calendar for Android. He also contributed to ChainAgent, a team project at ETHMumbai 2026.";
@@ -15,7 +15,7 @@ export const officialProfiles = [
 export const portfolioFaqs = [
   {
     question: "How much does a Next.js project cost?",
-    answer: `My full-stack projects start at ${platformStartingPriceLabel}. That covers a Next.js app, a PostgreSQL database, sign-in, staff permissions, an admin panel, APIs and deployment. I quote separately for a landing page or a change to an existing app.`,
+    answer: pricingAnswer,
     links: [{ label: "Next.js project pricing and scope", path: "/pricing" }],
   },
   {
@@ -38,7 +38,7 @@ export const portfolioFaqs = [
   },
   {
     question: "How do we start a project?",
-    answer: "I work remotely from Mumbai. Send me the task you want to make easier, who does it today and what you’d like to change. A link to your existing site, a rough budget and a target date help me scope the work. I’m also open to full-time roles.",
+    answer: "I work remotely from Mumbai. Tell me who will use the project and what you’d like them to be able to do. A link to your current site or a target date helps if you have one. I’m also open to full-time roles.",
     links: [{ label: "Contact Hormaz", path: "/contact" }],
   },
 ];

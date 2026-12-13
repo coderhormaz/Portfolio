@@ -1,21 +1,10 @@
-const platformStartingPrice = 3500;
-export const platformStartingPriceLabel = `US$${platformStartingPrice.toLocaleString("en-US")}`;
+export const pricingAnswer =
+  "I quote each project after we talk. There’s no fixed rate or minimum budget. Tell me what you want people to do, what you already have and when you need it. I’ll use that to work out the scope and send you a quote.";
 
-export const pricingTiers = [
-  { name: "Landing page", price: 800, monthly: false, scope: ["Next.js and Tailwind", "SEO, social previews and sitemap", "Contact or booking form", "1–2 weeks and 2 revision rounds"] },
-  { name: "Full-stack platform", price: platformStartingPrice, monthly: false, scope: ["Next.js and PostgreSQL", "Authentication, role-based access and admin panel", "APIs and VPS deployment with Nginx and SSL", "Analytics and hardening", "4–8 weeks"] },
-  { name: "Web3 build", price: 4500, monthly: false, scope: ["Solidity on Base, BNB Chain or Polygon", "Wallets, swaps and oracles", "AI agent integration", "Audit-ready code", "4–8 weeks"] },
-  { name: "Mobile app", price: 3000, monthly: false, scope: ["React Native and Expo for iOS and Android", "Play Store release", "Over-the-air updates", "3–6 weeks"] },
-  { name: "Monthly retainer", price: 1500, monthly: true, scope: ["About 40 hours per month", "Priority replies within 24 hours", "Roadmap and maintenance", "Pause anytime"] },
+export const services = [
+  { name: "Websites", scope: "How many different pages do you need? Will your team edit the content or take bookings?" },
+  { name: "Full-stack platforms", scope: "Who needs an account, what can each person do, and is there data to migrate?" },
+  { name: "Mobile apps", scope: "Which devices should the app support? Do you need reminders, widgets or offline access?" },
+  { name: "Web3 prototypes", scope: "What should the wallet or smart contract do? Which network will you use to test it?" },
+  { name: "Updates and support", scope: "What needs fixing right now? Is it a single change or ongoing work?" },
 ];
-
-export function formatPrice(tier: (typeof pricingTiers)[number]) {
-  const amount = `$${tier.price.toLocaleString("en-US")}`;
-  return tier.monthly ? `${amount}/mo` : `from ${amount}`;
-}
-
-export function priceSpecification(tier: (typeof pricingTiers)[number]) {
-  return tier.monthly
-    ? { "@type": "UnitPriceSpecification", price: tier.price, priceCurrency: "USD", unitText: "month" }
-    : { "@type": "PriceSpecification", minPrice: tier.price, priceCurrency: "USD" };
-}

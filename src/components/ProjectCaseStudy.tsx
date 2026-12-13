@@ -86,7 +86,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
       </StepList>
 
       {study.checklist && (
-        <section id="migration-checklist" className="mt-10 border-y border-white/15 py-7">
+        <section id={study.checklist.id} className="mt-10 border-y border-white/15 py-7">
           <h2 className="text-balance text-2xl font-bold">{study.checklist.heading}</h2>
           <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-white/75">
             {study.checklist.points.map((point) => <li key={point}>{point}</li>)}

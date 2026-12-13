@@ -1,4 +1,4 @@
-import { clientProjects, personalProjects } from "@/data/portfolio";
+import { clientProjects, matchesProject, personalProjects } from "@/data/portfolio";
 import { jsonError } from "@/lib/agent-auth";
 
 export async function GET(req: Request) {
@@ -26,11 +26,7 @@ export async function GET(req: Request) {
     all = all.filter((p) => p.kind === type);
   }
   if (q) {
-    all = all.filter((p) =>
-      `${p.title} ${p.subtitle} ${p.description} ${p.tags.join(" ")}`
-        .toLowerCase()
-        .includes(q),
-    );
+    all = all.filter((p) => matchesProject(p, q));
   }
   const filtered = all.length;
   const page = all.slice(offset, offset + limit);

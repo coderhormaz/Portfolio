@@ -1,13 +1,13 @@
 "use client";
 
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { experiences } from "@/data/portfolio";
 import { aiSkoolCredit, techShalaStudy } from "@/data/case-studies";
-import { Reveal, SectionHead } from "./ui";
+import { Reveal, SectionHead, useMotionPreference } from "./ui";
 
 export default function Experience() {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const ref = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);

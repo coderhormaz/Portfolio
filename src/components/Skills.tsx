@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { aiSkoolStudy, chainAgentStudy, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
 import { Reveal, SectionHead } from "./ui";
 
@@ -32,7 +33,7 @@ export default function Skills() {
         <SectionHead
           index="05"
           eyebrow="Technical skills"
-          lines={[<>The tools <span className="font-serif-accent font-normal text-accent-soft">behind the work.</span></>]}
+          lines={[<Fragment key="tools">The tools <span className="font-serif-accent font-normal text-accent-soft">behind the work.</span></Fragment>]}
         />
         <div className="mt-10 divide-y divide-white/15 border-y border-white/15">
           {examples.map(({ study, stack, work }) => (

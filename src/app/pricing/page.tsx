@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { aiSkoolStudy, parsiCalendarStudy } from "@/data/case-studies";
+import { ArrowUpRight } from "lucide-react";
+import { aiSkoolStudy, parsiCalendarStudy, uniChainStudy } from "@/data/case-studies";
 import { breadcrumbs, personSchema } from "@/lib/structured-data";
-import { formatPrice, platformStartingPriceLabel, priceSpecification, pricingTiers } from "@/data/pricing";
+import { pricingAnswer, services } from "@/data/pricing";
 import { pageMetadata, PERSON_ID, PRICING_DESCRIPTION, PRICING_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata = pageMetadata("/pricing", PRICING_TITLE, PRICING_DESCRIPTION);
@@ -11,73 +12,52 @@ export default function PricingPage() {
   const service = {
     "@type": "Service",
     "@id": `${url}#service`,
-    name: "Freelance Next.js, Web3 and mobile development",
+    name: "Freelance web, mobile and Web3 development",
+    description: pricingAnswer,
     provider: { "@id": PERSON_ID },
     areaServed: "Worldwide",
+    serviceType: services.map(({ name }) => name),
     url,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Freelance development services",
-      itemListElement: pricingTiers.map((tier) => ({
-        "@type": "Offer",
-        name: tier.name,
-        url,
-        itemOffered: { "@type": "Service", name: tier.name, description: tier.scope.join(" · ") },
-        priceSpecification: priceSpecification(tier),
-        seller: { "@id": PERSON_ID },
-      })),
-    },
   };
   const schema = {
     "@context": "https://schema.org",
     "@graph": [personSchema, service, breadcrumbs("Pricing", url)],
   };
   return (
-    <section className="mx-auto w-full max-w-4xl px-5 py-28 sm:px-6">
+    <section className="mx-auto w-full max-w-5xl px-5 py-28 sm:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#ff4d00]">Pricing · Hormaz Daruwala</p>
-      <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Freelance development pricing</h1>
-      <h2 className="mt-8 text-2xl font-bold">How much does a full-stack Next.js project cost?</h2>
-      <p className="mt-3 max-w-2xl leading-relaxed text-white/75">
-        I charge from <strong className="text-white">{platformStartingPriceLabel}</strong> for a Next.js platform with
-        PostgreSQL, login, staff permissions, an admin panel and APIs. I work remotely from Mumbai.
-        The final quote depends on what you need to build, which systems it connects to and your timeline.
-      </p>
-      <table className="mt-8 w-full table-fixed text-left text-sm">
-        <caption className="caption-top pb-3 text-left text-sm text-white/65">Published prices in US dollars</caption>
-        <thead className="border-y border-white/15 text-white/80">
-          <tr>
-            <th scope="col" className="w-[28%] py-3 pr-2">Service</th>
-            <th scope="col" className="w-[27%] py-3 pr-2">Price</th>
-            <th scope="col" className="py-3">Included scope</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-white/15">
-          {pricingTiers.map((tier) => (
-            <tr key={tier.name} className="align-top">
-              <th scope="row" className="py-4 pr-2 font-semibold">{tier.name}</th>
-              <td className="break-words py-4 pr-2 font-semibold text-accent-soft">{formatPrice(tier)}</td>
-              <td className="py-4 leading-relaxed text-white/75">{tier.scope.join(" · ")}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h2 className="mt-9 text-2xl font-bold">Which scope fits my project?</h2>
-      <p className="mt-3 max-w-2xl leading-relaxed text-white/75">
-        A course page with an enquiry form fits the landing page package. If students need
-        accounts and teachers need to publish lessons, look at the full-stack package.
-        My <Link className="underline" href={aiSkoolStudy.path}>AI Skool case study</Link> shows how those pieces work together.
-        For a mobile app with reminders and widgets, see <Link className="underline" href={parsiCalendarStudy.path}>Parsi Calendar</Link>.
-      </p>
-      <h2 className="mt-8 text-2xl font-bold">What happens after I get in touch?</h2>
-      <p className="mt-3 max-w-2xl leading-relaxed text-white/75">
-        We can start with a free 30-minute call. I put the scope in writing, show you progress
-        each week and hand over the source code. For project builds, payment is split equally
-        between the start of work and launch.
-      </p>
-      <Link href="/contact" className="mt-7 inline-flex min-h-11 items-center rounded-full bg-bone px-5 font-bold text-ink hover:bg-accent-soft">
-        Request a quote
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-soft">Freelance development · Mumbai</p>
+      <h1 className="font-display mt-5 text-balance text-5xl font-bold leading-[1.04] tracking-[-0.05em] sm:text-7xl">
+        How much will <span className="font-serif-accent text-[#ff8049]">my project</span> cost?
+      </h1>
+      <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-bone/80 sm:text-lg">{pricingAnswer}</p>
+      <Link href="/contact" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-md bg-bone px-5 font-bold text-ink transition-colors hover:bg-accent-soft">
+        Tell me about your project <ArrowUpRight aria-hidden="true" className="size-5" />
       </Link>
+
+      <h2 className="font-display mt-16 text-3xl font-bold tracking-tight">What goes into a quote?</h2>
+      <p className="mt-3 max-w-[62ch] leading-relaxed text-bone/75">
+        A page that lists courses and takes enquiries is a different job from a school portal where teachers publish lessons and students sign in. A few details help me estimate the work.
+      </p>
+      <dl className="mt-6 divide-y divide-white/15 border-y border-white/15">
+        {services.map(({ name, scope }) => (
+          <div key={name} className="grid gap-2 py-5 sm:grid-cols-[32%_1fr] sm:gap-5">
+            <dt className="font-display text-lg font-bold">{name}</dt>
+            <dd className="max-w-[56ch] leading-relaxed text-bone/75">{scope}</dd>
+          </div>
+        ))}
+      </dl>
+      <h2 className="font-display mt-12 text-3xl font-bold tracking-tight">Still working out the details?</h2>
+      <p className="mt-3 max-w-[62ch] leading-relaxed text-bone/75">
+        A short message is enough. If you have an example in mind, send a link and tell me which part you like. You can also point to something from my work.
+      </p>
+      <nav aria-label="Project examples" className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+        {[aiSkoolStudy, parsiCalendarStudy, uniChainStudy].map((study) => (
+          <Link key={study.path} href={study.path} className="inline-flex min-h-11 items-center gap-1 text-sm text-bone underline underline-offset-4 hover:text-accent-soft">
+            {study.name} <ArrowUpRight className="size-4 text-accent-soft" aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
     </section>
   );
 }

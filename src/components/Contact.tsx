@@ -133,7 +133,7 @@ export function ContactForm() {
           id="cf-msg"
           rows={5}
           maxLength={1000}
-          placeholder="What would you like to build? A rough budget and timeline help. For a role, share the job description."
+          placeholder="What would you like to build, and who will use it? For a role, share the job description."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className={`${inputCls} min-h-[140px] resize-y`}
@@ -197,7 +197,7 @@ export default function Contact() {
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-white/70">
             Tell me what you want people to do on your site and what gets in the way today.
-            You can also <a className="underline underline-offset-4" href="/pricing">check pricing and timelines</a> before getting in touch.
+            You can also <a className="underline underline-offset-4" href="/pricing">see how I quote projects</a> before getting in touch.
           </p>
 
           <Reveal delay={0.15}>

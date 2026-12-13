@@ -40,7 +40,7 @@ export default function ContactPage() {
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
         <a className="underline underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>
         <a className="underline underline-offset-4" href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
-        <Link href="/pricing" className="text-accent-soft underline underline-offset-4">Check project pricing</Link>
+        <Link href="/pricing" className="text-accent-soft underline underline-offset-4">How I quote projects</Link>
       </div>
       <div className="mt-8 rounded-3xl border border-white/15 bg-white/[0.03]">
         <ContactForm />

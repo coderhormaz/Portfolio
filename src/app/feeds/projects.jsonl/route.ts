@@ -8,7 +8,9 @@ export async function GET() {
       "@type": "Project",
       name: p.title,
       description: p.description,
-      url: p.caseStudy ? SITE_URL + p.caseStudy : p.link || SITE_URL,
+      url: p.caseStudy ? SITE_URL + p.caseStudy : p.link || p.repo || `${SITE_URL}/#builds`,
+      alternateName: p.aliases,
+      sameAs: p.link || p.repo ? [p.link, p.repo].filter(Boolean) : undefined,
       keywords: p.tags.join(", "),
     }),
   );

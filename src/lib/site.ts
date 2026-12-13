@@ -11,13 +11,13 @@ export const SITE_TITLE = "Hormaz Daruwala | Freelance Full-Stack Developer in M
 export const SITE_DESCRIPTION =
   "Hormaz Daruwala is a freelance full-stack developer in Mumbai. His work includes AI Skool’s learning platform, Parsi Calendar for Android and the ChainAgent team prototype.";
 export const HOME_DESCRIPTION =
-  "Hire Hormaz Daruwala, a freelance Next.js and PostgreSQL developer in Mumbai. Explore AI Skool’s platform rebuild, see project pricing and discuss your brief.";
+  "Hire Hormaz Daruwala, a freelance Next.js and PostgreSQL developer in Mumbai. Explore AI Skool’s platform rebuild and discuss your project for a custom quote.";
 export const ABOUT_TITLE = "About Hormaz Daruwala | Mumbai Full-Stack Developer";
 export const ABOUT_DESCRIPTION =
   "Meet Hormaz Daruwala (coderhormaz), the Mumbai developer behind Parsi Calendar. Read his AI Skool and TechShala case studies and find his official profiles.";
 export const PRICING_TITLE = "Freelance Next.js Development Pricing | Hormaz Daruwala";
 export const PRICING_DESCRIPTION =
-  "See starting prices and scope for freelance Next.js platforms, landing pages, Web3 builds and mobile apps. Contact Hormaz Daruwala for a project quote.";
+  "Hormaz Daruwala quotes each web, mobile or Web3 project after a conversation about your goals, existing systems and timeline. No minimum budget or fixed rates.";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -33,6 +33,7 @@ export const PAGE_MARKDOWN = {
   "/work/aiskool": "/work/aiskool.md",
   "/work/techshala": "/work/techshala.md",
   "/work/chainagent": "/work/chainagent.md",
+  "/work/unichain": "/work/unichain.md",
   "/work/parsi-calendar": "/work/parsi-calendar.md",
 } as const;
 
@@ -48,7 +49,10 @@ export function pageMetadata(
   title: string,
   description: string,
   type: "website" | "article" = "website",
-  image = { src: "/og-image.jpg", width: 1200, height: 630, alt: SITE_NAME },
+  image = {
+    src: "/hormaz-daruwala-studio.jpg", width: 1200, height: 630,
+    alt: "Hormaz Daruwala, full-stack developer in Mumbai, beside a night-time studio illustration",
+  },
 ): Metadata {
   const alternates = pageAlternates(path);
   const { src, width, height, alt } = image;

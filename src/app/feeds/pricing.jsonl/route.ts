@@ -1,13 +1,14 @@
-import { SITE_URL } from "@/lib/site";
-import { priceSpecification, pricingTiers } from "@/data/pricing";
+import { PERSON_ID, SITE_URL } from "@/lib/site";
+import { pricingAnswer, services } from "@/data/pricing";
 
 export async function GET() {
-  const lines = pricingTiers.map((tier) =>
+  const lines = services.map(({ name, scope }) =>
     JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Offer",
-      name: tier.name,
-      priceSpecification: priceSpecification(tier),
+      "@type": "Service",
+      name,
+      description: `${pricingAnswer} ${scope}`,
+      provider: { "@id": PERSON_ID },
       url: `${SITE_URL}/pricing`,
     }),
   );

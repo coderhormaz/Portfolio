@@ -2,22 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import ProjectLinks from "./ProjectLinks";
+import ProjectStack from "./ProjectStack";
 import { motion, AnimatePresence } from "framer-motion";
-import { Trophy, ArrowUpRight, Medal } from "lucide-react";
+import { Trophy, ArrowRight, Medal } from "lucide-react";
 import { personalProjects, hackathons, posterFor, type Project } from "@/data/portfolio";
-import { Reveal, SectionHead } from "./ui";
+import { Reveal, SectionHead, useMotionPreference } from "./ui";
 import ProjectArt from "./ProjectArt";
 import CaseStudy from "./CaseStudy";
 
 const filters = ["All", "Web3 / AI", "Apps", "Tools"];
 
-const WEB3 = ["solidity", "ethereum", "eth", "arbitrum", "bnb", "opbnb", "base", "polygon", "pyusd", "oracle", "chain", "web3", "nft", "token", "agent", "pyth", "ens", "x402", "usdc", "uniswap", "gemini", "ethers", "defi", "evm", "wallet", "metamask", "avalanche", "ipfs"];
+const web3Tags = new Set(["Solidity", "opBNB", "Polygon", "PYUSD", "ENS", "x402", "Avalanche", "IPFS", "ethers.js"]);
 
 function cat(tags: string[]): string {
-  const t = ` ${tags.join(" ").toLowerCase()} `;
-  if (WEB3.some((k) => t.includes(k))) return "Web3 / AI";
-  if (["native", "expo", "mobile", "spotify", "opencv", "voice", "wellness", "calendar", "music", "play store"].some((k) => t.includes(k))) return "Apps";
+  // Match full technologies. Supabase, for example, isn't the Base network.
+  if (tags.some((tag) => web3Tags.has(tag))) return "Web3 / AI";
+  if (tags.includes("React Native") || tags.includes("Spotify API")) return "Apps";
   return "Tools";
 }
 
@@ -50,7 +51,7 @@ function Media({
         playsInline
         preload="none"
         aria-label={`${title} demo`}
-        className="absolute inset-0 h-full w-full bg-[#0c0c0f] object-contain"
+        className="absolute inset-0 h-full! w-full bg-[#0c0c0f] object-contain"
       />
     );
   }
@@ -58,9 +59,9 @@ function Media({
     return (
       <Image
         src={image}
-        alt={`${title} screenshot`}
+        alt={`${title} project preview`}
         fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        sizes="(min-width: 1344px) 330px, (min-width: 1060px) 32vw, (min-width: 680px) 48vw, 94vw"
         className="bg-[#0c0c0f] object-contain"
       />
     );
@@ -77,6 +78,7 @@ function BuildCard({
   index: number;
   onOpen: () => void;
 }) {
+  const reduce = useMotionPreference();
   const [hovered, setHovered] = useState(false);
   const [mounted, setMounted] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
@@ -108,34 +110,33 @@ function BuildCard({
   useEffect(() => {
     const v = videoRef.current;
     if (!v || !p.video) return;
-    if (hovered) v.play().catch(() => {});
+    if (hovered && !reduce) v.play().catch(() => {});
     else {
       v.pause();
       v.currentTime = 0;
     }
-  }, [hovered, p.video]);
+  }, [hovered, p.video, reduce, mounted]);
 
   return (
     <motion.article
-      layout
+      layout={!reduce}
       ref={cardRef}
-      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      initial={false}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`ringline group relative flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem] border border-white/10 bg-white/[0.03] transition hover:bg-white/[0.05] ${p.award === "bounty" ? "border-[#ff4d00]/40" : ""}`}
+      className={`ringline group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#18181d] transition-colors hover:bg-[#1d1d22] ${p.award === "bounty" ? "border-[#ff4d00]/40" : ""}`}
       data-hover
     >
-      {/* media: 21:9 matte matches screenshot ratio, contain-fit never crops */}
-      <div className="relative aspect-[21/9] overflow-hidden border-b border-white/10 bg-[#0c0c0f]">
+      <div className="relative aspect-[1.9] overflow-hidden border-b border-white/10 bg-[#0c0c0f]">
         {poster && !mounted ? (
           <Image
             src={poster}
             alt={`${p.title} demo poster`}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(min-width: 1344px) 330px, (min-width: 1060px) 32vw, (min-width: 680px) 48vw, 94vw"
             loading="lazy"
             className="bg-[#0c0c0f] object-contain"
           />
@@ -148,55 +149,35 @@ function BuildCard({
             videoRef={videoRef}
           />
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         {p.award === "bounty" && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff4d00] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black shadow-lg">
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff4d00] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black shadow-lg">
             <Medal className="h-3 w-3" /> ENS pool prize
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <span
-            className={`min-w-0 font-mono text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] ${
-              p.award === "bounty" ? "text-[#ff8a4d]" : p.featured ? "text-[#ff4d00]" : "text-[#6c5bff]"
-            }`}
-          >
-            {p.subtitle}
-          </span>
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-white/25 transition group-hover:rotate-45 group-hover:text-[#ff4d00]" />
-        </div>
-        <h3 className="font-display mt-3 text-xl font-bold leading-snug tracking-tight text-balance sm:text-[1.35rem]">
-          {p.title}
-        </h3>
-        <p className="mt-2.5 flex-1 text-[13.5px] leading-relaxed text-white/55 sm:text-sm">
-          {p.description}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-5">
-          {p.tags.slice(0, 4).map((t) => (
-            <span key={t} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/60">
-              {t}
-            </span>
-          ))}
-        </div>
-        {p.caseStudy && (
-          <Link href={p.caseStudy} className="relative z-20 mt-4 inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-accent-soft underline underline-offset-4 hover:text-white">
-            Read the {p.title.split(" · ")[0]} case study <ArrowUpRight aria-hidden="true" className="size-4" />
-          </Link>
-        )}
-      </div>
+      <div className="flex flex-1 flex-col px-5 pt-5">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-[#ff9767]">{p.subtitle}</p>
+        <h3 className="font-display mt-2 text-[1.4rem] font-bold leading-tight tracking-tight">{p.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-bone/75">{p.description}</p>
+        <ProjectStack tags={p.tags} />
 
-      {/* stretched trigger: the whole card opens the case study */}
-      <button
-        type="button"
-        onClick={(event) => {
-          event.currentTarget.focus({ preventScroll: true });
-          onOpen();
-        }}
-        aria-label={`Open case study: ${p.title}`}
-        className="absolute inset-0 z-10 cursor-pointer rounded-[inherit]"
-      />
+        <div className="flex flex-wrap items-center gap-x-4 border-t border-white/15 py-2 text-[13px] font-semibold">
+          <button
+            type="button"
+            aria-label={`Open project details for ${p.title}`}
+            aria-haspopup="dialog"
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
+              onOpen();
+            }}
+            className="inline-flex min-h-11 items-center gap-1 hover:text-accent-soft after:absolute after:inset-0 after:z-10"
+          >
+            Details <ArrowRight aria-hidden="true" className="size-4 text-accent-soft" />
+          </button>
+          <ProjectLinks project={p} />
+        </div>
+      </div>
     </motion.article>
   );
 }
@@ -262,21 +243,21 @@ export default function Projects() {
             ))}
           </div>
           <span className="shrink-0 font-mono text-xs uppercase tracking-widest text-white/60">
-            {filtered.length} builds · click to open
+            {filtered.length} builds
           </span>
         </div>
 
         <motion.div
           layout
-          className="mt-6 grid min-w-0 gap-3 sm:mt-8 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-6 grid min-w-0 auto-rows-fr gap-5 sm:mt-8 min-[680px]:grid-cols-2 min-[1060px]:grid-cols-3 min-[1344px]:grid-cols-4"
         >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((p) => (
+          <AnimatePresence initial={false} mode="popLayout">
+            {filtered.map((p, i) => (
               <BuildCard
                 key={p.title}
                 p={p}
                 index={personalProjects.indexOf(p)}
-                onOpen={() => setSelected(personalProjects.indexOf(p))}
+                onOpen={() => setSelected(i)}
               />
             ))}
           </AnimatePresence>
@@ -285,7 +266,7 @@ export default function Projects() {
 
       {selected !== null && (
         <CaseStudy
-          projects={personalProjects}
+          projects={filtered}
           index={selected}
           onClose={() => setSelected(null)}
           onNavigate={setSelected}

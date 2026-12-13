@@ -1,5 +1,5 @@
 export type CaseStudy = {
-  path: "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar";
+  path: "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar" | "/work/unichain";
   name: string;
   specialty: string;
   topics: readonly string[];
@@ -13,7 +13,7 @@ export type CaseStudy = {
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   details: readonly { label: string; value: string }[];
   breakdown: { heading: string; ordered?: boolean; points: readonly string[] };
-  checklist?: { heading: string; points: readonly string[] };
+  checklist?: { id: string; heading: string; points: readonly string[] };
   sources: readonly { label: string; url: string }[];
 };
 
@@ -58,6 +58,7 @@ export const aiSkoolStudy = {
     ],
   },
   checklist: {
+    id: "migration-checklist",
     heading: "What should you check before switching a learning platform to a new database?",
     points: [
       "Pick a course that already has learners. Compare its lesson order, previews and published status on the old site and the replacement.",
@@ -114,7 +115,7 @@ export const techShalaStudy: CaseStudy = {
   ],
 };
 
-export const chainAgentStudy: CaseStudy = {
+export const chainAgentStudy = {
   path: "/work/chainagent",
   name: "ChainAgent",
   specialty: "ENS & x402",
@@ -127,7 +128,14 @@ export const chainAgentStudy: CaseStudy = {
   summary:
     "At ETHMumbai 2026, I worked with Code Blockerz on ChainAgent. Our prototype used Ethereum Name Service (ENS) records to find an AI provider and its price. We used x402 to request payment for a single query and verified USDC payments on the Base Sepolia testnet. Our team received an ENS pool prize.",
   publishedOn: "2026-12-11",
-  modifiedOn: "2026-12-12",
+  modifiedOn: "2026-12-13",
+  image: {
+    src: "/chainagent-marketplace.jpg",
+    width: 1200,
+    height: 630,
+    alt: "ChainAgent uses ENS, x402 and USDC for pay-per-query requests at ETHMumbai 2026.",
+    caption: "ENS helps a buyer find the provider. The provider requests payment through x402 and checks the USDC transaction on Base Sepolia.",
+  },
   details: [
     { label: "Event", value: "ETHMumbai 2026" },
     { label: "Team", value: "Code Blockerz" },
@@ -149,7 +157,7 @@ export const chainAgentStudy: CaseStudy = {
     { label: "Devfolio team and prize record", url: "https://devfolio.co/projects/creditfloweth-4b13" },
     { label: "ChainAgent source and architecture", url: "https://github.com/coderhormaz/chainagent-marketplace" },
   ],
-};
+} satisfies CaseStudy;
 
 export const parsiCalendarListing = {
   label: "Parsi Calendar – Shenshai on Google Play",
@@ -186,4 +194,66 @@ export const parsiCalendarStudy: CaseStudy = {
   sources: [parsiCalendarListing],
 };
 
-export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy, parsiCalendarStudy];
+export const uniChainRepo = "https://github.com/coderhormaz/unichain";
+// Pin the implementation discussed below, even if the hackathon repo evolves.
+const uniChainSource = `${uniChainRepo}/blob/93612794f909a5c9454e4119b0f0c8c32f68e61e`;
+
+export const uniChainStudy = {
+  path: "/work/unichain",
+  name: "UniChain",
+  specialty: "Digital degrees",
+  topics: ["university management", "academic records", "degree certificates", "QR attendance", "ERC-721", "IPFS"],
+  headline: "UniChain and the path from a class list to an on-chain degree",
+  title: "UniChain University Management on Blockchain | Hormaz Daruwala",
+  description:
+    "Hormaz Daruwala explains how UniChain uses Next.js and Supabase for university records, then links degree PDFs on IPFS to ERC-721 tokens in a hackathon prototype.",
+  question: "Which university records belong on a blockchain?",
+  summary:
+    "For an internal hackathon, I worked on UniChain, a university management prototype. Staff could change timetables, record attendance and enter marks in Supabase. We used blockchain for a separate task. When staff issued a degree, the app could link a PDF stored on IPFS to an ERC-721 token.",
+  publishedOn: "2026-12-13",
+  image: {
+    src: "/unichain-certificate-flow.jpg",
+    width: 1200,
+    height: 630,
+    alt: "UniChain degree workflow from a student list to a PDF, an IPFS upload and an ERC-721 token.",
+    caption: "The PDF is the document a graduate can read. The token records a reference to that file.",
+  },
+  details: [
+    { label: "Project", value: "Internal hackathon prototype, 2025" },
+    { label: "My role", value: "Full-stack development and smart contracts" },
+    { label: "Academic records", value: "Next.js, TypeScript and Supabase" },
+    { label: "Degree issuance", value: "jsPDF, Lighthouse, IPFS, ethers.js and Solidity" },
+  ],
+  breakdown: {
+    heading: "How does UniChain issue a degree?",
+    ordered: true,
+    points: [
+      "An administrator imports a spreadsheet of student names. The degree screen lets staff correct an entry in Supabase before they issue the document.",
+      "The dashboard sends one request per student. A Next.js route builds a PDF from the student’s name, programme, specialisation, graduation year and GPA.",
+      "The server uploads the PDF through Lighthouse and gets an IPFS content identifier. It then uploads a metadata file with a link to the PDF.",
+      "The route calls the certificate collection with ethers.js. The Solidity contract mints an ERC-721 token and records the file identifier and URL. The dashboard tracks successes and failures separately, so staff can see when a batch only partly succeeded.",
+    ],
+  },
+  checklist: {
+    id: "academic-records",
+    heading: "What stays in the university database?",
+    points: [
+      "Timetables change. If the generator cannot place every subject, it can return a partial schedule with conflicts for staff to review.",
+      "Students can scan a QR code or enter a session ID if their camera fails. The attendance screen checks for an existing entry before it records a check-in.",
+      "Staff enter marks by subject in Supabase. The hackathon code has a placeholder for issuing results in bulk, so the degree workflow is the example of blockchain issuance here.",
+      "Before using this with real student records, I’d keep names and grades out of public metadata, restrict issuance to authorised staff and give the institution a way to revoke or replace an incorrect credential.",
+    ],
+  },
+  sources: [
+    { label: "UniChain on GitHub", url: uniChainRepo },
+    { label: "Timetable generator and conflict checks", url: `${uniChainSource}/src/lib/timetable-generator.ts` },
+    { label: "QR and manual attendance check-in", url: `${uniChainSource}/src/app/scan/page.tsx` },
+    { label: "Subject marks and semester results", url: `${uniChainSource}/src/app/admin/results/page.tsx` },
+    { label: "Result batch endpoint", url: `${uniChainSource}/src/app/api/blockchain/batch-mint-results/route.ts` },
+    { label: "Degree dashboard and student import", url: `${uniChainSource}/src/app/admin/degree/page.tsx` },
+    { label: "PDF creation, IPFS upload and minting", url: `${uniChainSource}/src/app/api/mint-degree-to-collection/route.ts` },
+    { label: "Solidity certificate collection", url: `${uniChainSource}/contracts/EventCertificateCollection.sol` },
+  ],
+} satisfies CaseStudy;
+
+export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy, parsiCalendarStudy, uniChainStudy];

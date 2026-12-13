@@ -1,4 +1,4 @@
-import { profile, clientProjects, personalProjects } from "@/data/portfolio";
+import { profile, clientProjects, matchesProject, personalProjects } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 import { LLMS_TXT } from "@/lib/markdown";
 
@@ -97,7 +97,7 @@ export function callMcpTool(name: string, args: Record<string, unknown>) {
       ...personalProjects.map((p) => ({ ...p, kind: "personal" })),
     ];
     if (type === "client" || type === "personal") all = all.filter((p) => p.kind === type);
-    if (q) all = all.filter((p) => `${p.title} ${p.subtitle} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(q));
+    if (q) all = all.filter((p) => matchesProject(p, q));
     return { count: all.length, projects: all.slice(0, limit) };
   }
   if (name === "get_contact") {

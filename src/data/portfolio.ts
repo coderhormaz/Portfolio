@@ -1,5 +1,5 @@
 import { SITE_HOST } from "@/lib/site";
-import { aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaStudy, type CaseStudy } from "@/data/case-studies";
+import { aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaBrief, techShalaStudy, uniChainRepo, uniChainStudy, type CaseStudy } from "@/data/case-studies";
 
 export const profile = {
   name: "Hormaz Daruwala",
@@ -112,6 +112,8 @@ export type Project = {
   subtitle: string;
   description: string;
   tags: string[];
+  /** Earlier portfolio names and common search terms for the same project. */
+  aliases?: string[];
   /** Project website or submission */
   link?: string;
   caseStudy?: CaseStudy["path"];
@@ -146,13 +148,18 @@ export function posterFor(p: { video?: string; poster?: string }): string | unde
   return p.video.replace(/\.mp4$/i, ".jpg").replace(/^\//, "/posters/");
 }
 
-export const clientProjects: Project[] = [
+export function matchesProject(project: Project, query: string) {
+  return [project.title, project.subtitle, project.description, project.repo, ...project.tags, ...(project.aliases ?? [])]
+    .join(" ").toLowerCase().includes(query.toLowerCase());
+}
+
+export const clientProjects: (Project & { image: string; link: string })[] = [
   {
     title: aiSkoolStudy.name,
-    subtitle: "AI & Robotics EdTech Platform",
+    subtitle: "Robotics & coding courses",
     description:
-      "Migrated aiskool.com from Supabase to self-hosted PostgreSQL, then used its data to build a new Next.js learning platform with a redesigned course catalogue and staff publishing tools.",
-    tags: ["Next.js", "PostgreSQL", "UI/UX design", "EdTech", "VPS", "Auth", "Nginx"],
+      "I migrated AI Skool’s data from Supabase, then built a new learning platform with course previews and publishing tools for teachers.",
+    tags: ["Next.js", "PostgreSQL", "Nginx"],
     link: "https://aiskool.com/",
     linkLabel: "aiskool.com",
     caseStudy: aiSkoolStudy.path,
@@ -165,152 +172,138 @@ export const clientProjects: Project[] = [
       "Redesigned course discovery around individual courses and grade-level programmes.",
       "Built course publishing tools, backend APIs, sign-in and role-based access.",
     ],
-    metrics: [
-      { v: "RBAC", l: "role-based access" },
-      { v: "VPS", l: "self-hosted" },
-    ],
   },
   {
-    title: "Aurenext",
-    subtitle: "Dermatology & Skincare Platform",
+    title: "Auranext",
+    subtitle: "Skin clinic & online shop",
     description:
-      "Patients can book a consultation and order skincare products. I built the dashboard the clinic uses to check orders, stock and revenue.",
-    tags: ["Next.js", "PostgreSQL", "eCommerce", "Booking"],
+      "Patients can book a consultation with Dr. Tarannum Khan or order skincare products. The clinic can track orders, stock and revenue.",
+    tags: ["Next.js", "Supabase", "Razorpay"],
+    link: "https://www.tarannumkhan.in/",
+    linkLabel: "tarannumkhan.in",
     featured: true,
+    image: "/auranext.jpg",
     video: "/tarannumkhan.mp4",
     year: "2026",
-    role: "Full-stack · design",
-    highlights: [
-      "Booking flow tied to real doctor availability, with confirmation and reminders.",
-      "eCommerce with cart, orders and low-stock alerts wired to live inventory.",
-      "Revenue analytics dashboard so the business can act on its own numbers.",
-      "Admin controls and a doctor profile page to round out the platform.",
-    ],
-    metrics: [
-      { v: "Booking", l: "consultation flow" },
-      { v: "Cart", l: "eCommerce + stock" },
-      { v: "Analytics", l: "revenue dashboard" },
-    ],
+    role: "Full-stack development and design",
   },
   {
-    title: "Marudhar Metals",
-    subtitle: "Corporate site + CMS admin",
+    title: "Marudhar Metal & Alloys",
+    subtitle: "Industrial materials",
     description:
-      "I built the company website and a content editor so the Marudhar Metals team can update its own pages. I also set up metadata and crawl controls.",
-    tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
+      "I built a product catalogue for alloy buyers and a content editor so the Marudhar team can update the company’s website themselves.",
+    tags: ["Next.js", "Supabase", "PostgreSQL"],
     link: "https://www.marudharmetals.com/",
     linkLabel: "marudharmetals.com",
+    image: "/marudhar-metals.jpg",
     year: "2025",
-    role: "Full-stack · SEO",
-    highlights: [
-      "CMS-style admin so the client updates content without developer involvement.",
-      "Technical SEO pass covering metadata, structure and crawl behaviour.",
-    ],
-    metrics: [
-      { v: "CMS", l: "client editable" },
-      { v: "SEO", l: "technical pass" },
-      { v: "Next.js", l: "stack" },
-    ],
+    role: "Full-stack development and SEO",
   },
   {
     title: "Markobenz Industries",
-    subtitle: "EPS manufacturer · corporate site",
+    subtitle: "Manufacturing",
     description:
-      "I built a catalogue for a Pune manufacturer of expandable polystyrene. Buyers can compare resin grades, read the company’s policies and request a quote.",
-    tags: ["Next.js", "Corporate", "SEO", "Manufacturing"],
+      "Buyers can compare grades of expandable polystyrene, check the manufacturer’s quality policies and request a quote from the sales team.",
+    tags: ["Next.js", "Supabase", "Radix UI"],
     link: "https://www.markobenz.com/",
     linkLabel: "markobenz.com",
+    image: "/markobenz.jpg",
     year: "2026",
-    role: "Full-stack · design",
-    highlights: [
-      "Product catalogue covering specialised EPS grades with dedicated product pages.",
-      "Company profile: quality policy, EHS policy, objectives and director's message.",
-      "Contact and enquiry paths wired for quote requests across India.",
-    ],
-    metrics: [
-      { v: "6", l: "specialised grades" },
-      { v: "ISO", l: "certified manufacturer" },
-      { v: "24h", l: "dispatch cadence" },
-    ],
+    role: "Full-stack development and design",
   },
   {
     title: "Discover Technologies",
-    subtitle: "Digital studio website",
+    subtitle: "Software studio",
     description:
-      "I built separate paths for businesses looking for a software studio and students applying for internships. Each project links to the finished site.",
-    tags: ["Next.js", "Studio", "CMS", "Internships"],
-    link: "https://discovertechnologies.co.in",
+      "I designed separate paths for companies choosing a software studio and students looking for internships. Each project links to the finished site.",
+    tags: ["Next.js", "Drizzle", "PostgreSQL"],
+    link: "https://discovertechnologies.co.in/",
     linkLabel: "discovertechnologies.co.in",
+    image: "/discover-technologies.jpg",
     year: "2026",
-    role: "Full-stack · design",
-    highlights: [
-      "Services architecture: website development, LMS platforms and custom software.",
-      "Selected-work showcase linking each build to its live production website.",
-      "Internship application flow with detail pages for prospective developers.",
-    ],
-    metrics: [
-      { v: "3", l: "service lines" },
-      { v: "4+", l: "live client builds" },
-      { v: "Intern", l: "program + applications" },
-    ],
+    role: "Full-stack development and design",
   },
   {
     title: "Language Seva",
-    subtitle: "Language training & services platform",
+    subtitle: "Language training",
     description:
-      "Students can compare self-paced and teacher-led courses, sign in and verify their certificates. Businesses can enquire about translation and interpreting.",
-    tags: ["Next.js", "EdTech", "Courses", "Student Login"],
-    link: "https://languageseva.com",
+      "Learners can compare classes, sign in and verify their certificates. Businesses can request translation and interpreting services.",
+    tags: ["Next.js", "Prisma", "PostgreSQL"],
+    link: "https://languageseva.com/",
     linkLabel: "languageseva.com",
+    image: "/language-seva.jpg",
     year: "2026",
-    role: "Full-stack · design",
-    highlights: [
-      "Course pages per language with self-paced and trainer-led learning paths.",
-      "Student login plus certificate verification for earned credentials.",
-      "Service catalogue: translation, interpretation, transcription, subtitling and localization.",
-      "Corporate offerings and enquiry flows for businesses and individual learners.",
-    ],
-    metrics: [
-      { v: "50+", l: "languages covered" },
-      { v: "12+", l: "course languages" },
-      { v: "B2B", l: "corporate services" },
-    ],
+    role: "Full-stack development and design",
   },
   {
-    title: "TechShala Platform",
-    subtitle: "College developer ecosystem",
+    title: techShalaStudy.name,
+    subtitle: "Campus events",
     description:
-      "Public event pages and an admin platform for event organisers, with role-based access, attendance tracking and certificate verification.",
-    tags: ["Next.js", "PostgreSQL", "Admin Panel", "SEO"],
+      "I built event pages and an admin dashboard for Vidyalankar Polytechnic’s student committee to manage workshops, attendance and certificates.",
+    tags: ["Next.js", "Supabase", "TypeScript"],
+    link: techShalaBrief.url,
+    linkLabel: "Project brief",
+    image: "/techshala-community.png",
     caseStudy: techShalaStudy.path,
     institutional: true,
     year: "2025–2026",
-    role: "IT Department Head · architect",
-    highlights: [
-      "Architected a 10-module admin platform covering the full college developer lifecycle.",
-      "Modules: events, users, leaderboard, freelance, VAC tracks, showcase and team management.",
-      "Shipped role-based access control so each cohort only sees what it should.",
-    ],
-    metrics: [
-      { v: "10", l: "admin modules" },
-      { v: "RBAC", l: "role-based access" },
-    ],
+    role: "IT Department Head and platform developer",
   },
 ];
 
+export const stackFlow = {
+  title: "StackFlow",
+  aliases: ["Global Borderless Payments", "ETHOnline 2025"],
+  subtitle: "ETHGlobal · ETHOnline 2025",
+  description:
+    "A Web3 prototype for sending PYUSD by handle or payment link and exploring token portfolios with prices from Pyth.",
+  tags: ["React", "TypeScript", "Supabase", "ethers.js", "PYUSD", "Pyth"],
+  link: "https://ethglobal.com/showcase/stackflow-08fes",
+  linkLabel: "ETHGlobal",
+  repo: "https://github.com/coderhormaz/stackflow",
+  image: "/stackflow-ethonline.jpg",
+  year: "2025",
+  role: "Full-stack development",
+  highlights: [
+    "A handle lookup turns a short payment name into the recipient’s wallet address.",
+    "A payment request can be shared as a link or QR code.",
+    "The portfolio view combines token allocations with price data from Pyth to show the value of a basket.",
+  ],
+} satisfies Project;
+
 export const personalProjects: Project[] = [
   {
-    title: "ChainAgent · Decentralised AI Agent Marketplace",
-    subtitle: "ETHMumbai 2026 · ENS pool prize",
+    title: uniChainStudy.name,
+    aliases: ["University Management on Blockchain"],
+    subtitle: "Internal hackathon · 2025",
     description:
-      "A team hackathon project using ENS for provider discovery and x402 for pay-per-query USDC payments on Base Sepolia.",
+      "A university management prototype for scheduling classes, taking QR attendance and issuing degree certificates on a blockchain.",
+    tags: ["Next.js", "Supabase", "Solidity", "IPFS", "TypeScript", "ethers.js"],
+    year: "2025",
+    role: "Full-stack development and smart contracts",
+    image: uniChainStudy.image.src,
+    caseStudy: uniChainStudy.path,
+    repo: uniChainRepo,
+    highlights: [
+      "The timetable generator flags conflicts that need staff review.",
+      "Students can check in with a QR code or enter their session ID manually.",
+      "The degree workflow generates a PDF, uploads it to IPFS and records its reference in an ERC-721 collection.",
+    ],
+  },
+  stackFlow,
+  {
+    title: "ChainAgent Marketplace",
+    subtitle: "ETHMumbai 2026",
+    description:
+      "Our team used ENS to help buyers find AI providers and x402 to pay for one query at a time in USDC on Base Sepolia.",
     tags: ["Base Sepolia", "USDC", "x402", "ENS", "TypeScript", "Express"],
+    image: chainAgentStudy.image.src,
     award: "bounty",
     featured: true,
     year: "2026",
     role: "Code Blockerz team member",
     link: "https://devfolio.co/projects/creditfloweth-4b13",
-    linkLabel: "Team and prize",
+    linkLabel: "Devfolio",
     caseStudy: chainAgentStudy.path,
     repo: "https://github.com/coderhormaz/chainagent-marketplace",
     highlights: [
@@ -325,24 +318,21 @@ export const personalProjects: Project[] = [
     ],
   },
   {
-    title: "Avalanche AI Blockchain Assistant",
-    subtitle: "Natural language on AVAX",
+    title: "Avalanche AI Assistant",
+    subtitle: "Blockchain commands",
     description:
-      "Chat with AI to send AVAX, create tokens and mint NFTs using natural language, with IPFS-backed metadata and gas-aware execution.",
-    tags: ["TypeScript", "React", "Avalanche", "AI", "IPFS", "Web3"],
+      "A chat interface for sending AVAX, creating tokens and minting NFTs with metadata stored on IPFS.",
+    tags: ["TypeScript", "React", "Avalanche", "IPFS", "Gemini"],
     video: "/avaxai.mp4",
     year: "2025",
-    role: "Full-stack · AI orchestration",
+    role: "Full-stack development and AI integration",
     repo: "https://github.com/coderhormaz/avalanche-ai-assistant",
+    link: "https://avax-ai.vercel.app/",
+    linkLabel: "Demo",
     highlights: [
-      "Turned plain-English intent into audited contract calls through an AI planning layer.",
-      "Token metadata pinned to IPFS so minted assets survive any single host going down.",
-      "Every write path pre-checks balance and gas before broadcasting to fail fast and cheaply.",
-    ],
-    metrics: [
-      { v: "AVAX", l: "native chain" },
-      { v: "IPFS", l: "metadata storage" },
-      { v: "NL", l: "command interface" },
+      "The chat interface translates a request into an Avalanche transaction.",
+      "The assistant supports Avalanche mainnet and the Fuji testnet.",
+      "The NFT workflow uses Lighthouse to upload metadata to IPFS.",
     ],
   },
   {
@@ -368,228 +358,126 @@ export const personalProjects: Project[] = [
     ],
   },
   {
-    title: "AI DeFi Trading Assistant",
-    subtitle: "Gemini-powered · Polygon",
+    title: "AI Trading Agent",
+    aliases: ["AI DeFi Trading Assistant"],
+    subtitle: "ETHGlobal New Delhi 2025",
     description:
-      "Natural-language trading agent on Polygon, with Gemini command parsing, auto wallet generation, live prices and Uniswap V3 swaps via ethers.js.",
-    tags: ["TypeScript", "React", "Polygon", "Gemini AI", "Uniswap V3"],
+      "A chat prototype that uses Gemini to turn a swap request into a Uniswap V3 trade on Polygon for the user to review.",
+    tags: ["React", "TypeScript", "Gemini", "Polygon", "Uniswap V3"],
     image: "/ai-trading-agent.png",
+    repo: "https://github.com/coderhormaz/ai-trading-agent",
     year: "2025",
-    role: "Full-stack · AI parsing · swaps",
+    role: "Full-stack development and swap integration",
     highlights: [
-      "Gemini parses free-text intent into validated swap parameters before anything touches a wallet.",
-      "Gasless onboarding: a wallet is provisioned automatically so users never touch a seed phrase.",
-      "Quotes and slippage are shown before signing, with live prices streamed into the UI.",
-    ],
-    metrics: [
-      { v: "Polygon", l: "settlement chain" },
-      { v: "Uniswap V3", l: "AMM routing" },
-      { v: "Gemini", l: "intent parser" },
+      "The interface asks the user to confirm a proposed swap before execution.",
+      "Transaction links open on Polygonscan.",
+      "This hackathon prototype is for demonstration only. Keep real wallets and funds out of the demo.",
     ],
   },
   {
-    title: "VibeTune · AI Mood Music Player",
-    subtitle: "Emotion-aware playback",
+    title: "Vibe Tune AI",
+    subtitle: "Music recommendations",
     description:
-      "Facial emotion detection (OpenCV + FER), voice commands, Spotify 30s previews across 686 tracks, mood timeline + dynamic theming.",
-    tags: ["OpenCV", "Python", "Web Speech API", "Spotify API"],
+      "A music player that suggests tracks based on facial expressions. Voice controls handle search and playback, and a timeline shows changes in mood.",
+    tags: ["React", "TypeScript", "Vite", "Spotify API"],
     image: "/vibe-tune-ai.jpeg",
     repo: "https://github.com/coderhormaz/vibe-tune-ai",
+    link: "https://vibe-tune-ai.vercel.app/",
+    linkLabel: "Demo",
     year: "2025",
-    role: "Full-stack · ML integration",
+    role: "Full-stack development and ML integration",
     highlights: [
-      "Facial emotion detection runs client-side through OpenCV FER, so mood data never leaves the device.",
-      "Voice commands drive search and playback through the Web Speech API.",
-      "Theme and queue react live to the detected mood across a 686-track Spotify catalogue.",
-    ],
-    metrics: [
-      { v: "686", l: "tracks previewed" },
-      { v: "OpenCV", l: "emotion model" },
-      { v: "On-device", l: "mood inference" },
+      "Facial analysis informs the music recommendations.",
+      "Voice commands control search and playback.",
+      "The timeline groups mood readings so listeners can see how they changed during a session.",
     ],
   },
   {
     title: "opBNB AI Assistant",
-    subtitle: "Ultra-low fees · 4,000+ TPS",
+    aliases: ["AI Smart Contract Deployer"],
+    subtitle: "BNB hackathon",
     description:
-      "Premium AI assistant on opBNB, with secure auth, auto wallet generation and intelligent chain queries in a glassmorphic UI.",
-    tags: ["TypeScript", "React", "opBNB", "ethers.js", "Zustand"],
+      "A BNB hackathon project for asking questions about opBNB and deploying smart contracts through a chat interface.",
+    tags: ["TypeScript", "React", "opBNB", "ethers.js", "Supabase", "Zustand"],
     video: "/bnbai.mp4",
     year: "2025",
-    role: "Full-stack · design",
+    role: "Full-stack development and design",
     repo: "https://github.com/coderhormaz/opbnb-ai-assistant",
+    link: "https://bnb-hackathon-bombay.vercel.app/",
+    linkLabel: "Demo",
     highlights: [
-      "Query opBNB chain state through natural language instead of raw JSON-RPC calls.",
-      "Secure auth with automatic wallet provisioning keeps the first-run flow to one tap.",
-      "Glassmorphic interface tuned for read-heavy chain dashboards.",
-    ],
-    metrics: [
-      { v: "4,000+", l: "chain TPS" },
-      { v: "opBNB", l: "chain" },
-      { v: "<$0.001", l: "typical tx cost" },
+      "Supabase handles email and password sign-in.",
+      "The app can create a wallet for a new user.",
+      "The AI Smart Contract Deployer flow lets users describe a token or NFT in a chat message.",
     ],
   },
   {
-    title: "TokenPlusNFT Launcher",
-    subtitle: "Base · ERC-20 / ERC-721",
+    title: "Sepolia Token & NFT Creator",
+    aliases: ["TokenPlusNFT Launcher"],
+    subtitle: "Drawing board & minting",
     description:
-      "Launch tokens and NFT collections on Base, with a drawing board, custom tokenomics and MetaMask integration.",
-    tags: ["Solidity", "Base", "Web3.js", "MetaMask"],
+      "A drawing board for creating NFT artwork, with a wallet connection and a separate flow for launching ERC-20 tokens.",
+    tags: ["React", "Solidity", "ethers.js", "MetaMask"],
     video: "/basenft.mp4",
     year: "2025",
-    role: "Smart contracts · frontend",
+    role: "Smart contracts and frontend",
+    repo: "https://github.com/coderhormaz/sepolia-token-nft-creator",
     link: "https://kingsdontquit.netlify.app/",
-    linkLabel: "Live demo",
+    linkLabel: "Base demo",
     highlights: [
-      "One deploy flow covers both ERC-20 tokens and ERC-721 collections with editable tokenomics.",
-      "Drawing board generates collection art in-browser before minting.",
-      "MetaMask integration handles connect, network switching and deployment confirmation.",
-    ],
-    metrics: [
-      { v: "ERC-20", l: "fungible tokens" },
-      { v: "ERC-721", l: "NFT collections" },
-      { v: "Base", l: "deployment chain" },
+      "The drawing board supports colour selection, brush sizes and undo.",
+      "The public repository documents Ethereum Sepolia. The hosted demo and video show the Base version.",
+      "The token creation form is separate from the artwork and NFT workflow.",
     ],
   },
   {
     title: "Lightship Clone",
-    subtitle: "GSAP · ScrollTrigger · parallax",
+    subtitle: "Animation study",
     description:
-      "Pixel-perfect clone of the Niantic Lightship site, rebuilt with GSAP ScrollTrigger, layered parallax and vanilla JS interactions.",
-    tags: ["JavaScript", "GSAP", "ScrollTrigger", "Canvas"],
+      "A frontend practice project that uses a sequence of 92 van images to animate the Lightship landing page as you scroll.",
+    tags: ["HTML", "CSS", "JavaScript"],
     video: "/Lightship.mp4",
     year: "2025",
-    role: "Animation engineering",
+    role: "Frontend and animation",
     link: "https://hormaz-lightship.netlify.app/",
-    linkLabel: "Live demo",
+    linkLabel: "Demo",
     repo: "https://github.com/coderhormaz/lightship-clone",
     highlights: [
-      "Recreated the layered parallax scroll choreography with GSAP ScrollTrigger timelines.",
-      "Rebuilt the interactive WebGL-style hero in vanilla JS with no framework overhead.",
-      "Held frame budget smooth on mid-range mobile hardware via transform-only animation.",
-    ],
-    metrics: [
-      { v: "GSAP", l: "ScrollTrigger" },
-      { v: "Vanilla JS", l: "no framework" },
-      { v: "60fps", l: "target on mobile" },
-    ],
-  },
-  {
-    title: "Global Borderless Payments",
-    subtitle: "ETHOnline 2025",
-    description:
-      "UPI-like global payments on PYUSD + Arbitrum for instant, low-fee cross-border transactions.",
-    tags: ["TypeScript", "PYUSD", "Arbitrum", "Blockchain"],
-    year: "2025",
-    role: "Full-stack · payments",
-    highlights: [
-      "Modelled a UPI-familiar send flow on PYUSD so cross-border transfers feel domestic.",
-      "Arbitrum keeps settlement cheap enough for remittance-sized transfers.",
-      "Stablecoin rails remove the FX spread that normally eats remittance margins.",
-    ],
-    metrics: [
-      { v: "PYUSD", l: "settlement asset" },
-      { v: "Arbitrum", l: "rollup" },
-      { v: "Global", l: "reach" },
-    ],
-  },
-  {
-    title: "AI Trading Agent",
-    subtitle: "ETHGlobal New Delhi 2025",
-    description:
-      "AI-powered blockchain trading assistant for Ethereum, with natural-language operations, multi-chain asset management and real-time analytics.",
-    tags: ["AI Agent", "Ethereum", "NLP", "TypeScript"],
-    year: "2025",
-    role: "Full-stack · AI agent",
-    highlights: [
-      "Natural-language operations mapped to concrete, validated on-chain actions.",
-      "Multi-chain asset view so positions are readable in one place.",
-      "Real-time analytics surfaced inline with each suggested trade.",
-    ],
-    metrics: [
-      { v: "Ethereum", l: "chain" },
-      { v: "NLP", l: "command layer" },
-      { v: "Real-time", l: "analytics" },
-    ],
-  },
-  {
-    title: "AI Smart Contract Deployer",
-    subtitle: "BNB Hackathon",
-    description:
-      "Deploy contracts, launch tokens and mint NFTs from a single AI command, with ultra-low fees on BNB Chain.",
-    tags: ["AI Agent", "BNB Chain", "Solidity", "TypeScript"],
-    year: "2025",
-    role: "Full-stack · Solidity",
-    highlights: [
-      "A single natural-language command deploys, launches a token or mints a collection.",
-      "BNB Chain fees kept deployment cheap enough to be practical for experimentation.",
-      "Generated contracts are compiled and verified before any deployment is broadcast.",
-    ],
-    metrics: [
-      { v: "BNB Chain", l: "chain" },
-      { v: "Solidity", l: "contract language" },
-      { v: "1 cmd", l: "to deploy" },
+      "A frame sequence drives the van animation.",
+      "The page pairs the animation with video sections in a static HTML build.",
     ],
   },
   {
     title: "Selemen Clone",
     subtitle: "Animation · responsive rebuild",
     description:
-      "Meticulously rebuilt clone of the Selemen marketing site with smooth scroll animations, modern layout and a fully responsive design.",
-    tags: ["CSS3", "JavaScript", "Animation", "Responsive"],
+      "A single-page design study exploring how images, large type and scroll transitions work together on the Selemen website.",
+    tags: ["HTML", "CSS", "JavaScript"],
     video: "/selemen.mp4",
     year: "2025",
     role: "Frontend · animation",
     link: "https://hormaz-selemen.netlify.app/",
-    linkLabel: "Live demo",
+    linkLabel: "Demo",
     repo: "https://github.com/coderhormaz/selemen-clone",
     highlights: [
-      "Reproduced the site's transition language with hand-tuned easing rather than defaults.",
-      "Layout holds from 320px through ultrawide with no breakpoints breaking intent.",
-      "Animation degrades cleanly where the browser reports reduced motion.",
-    ],
-    metrics: [
-      { v: "320px+", l: "responsive floor" },
-      { v: "Easing", l: "hand-tuned" },
-      { v: "A11y", l: "reduced-motion safe" },
+      "The practice build uses HTML, CSS and JavaScript.",
+      "The single-page layout pairs scroll animations with responsive typography.",
     ],
   },
   {
-    title: "Mind · Mental Wellness Companion",
-    subtitle: "AI therapist app",
+    title: "Mental Wellness Companion App",
+    subtitle: "Mobile app · Private repository",
     description:
-      "Mood detection, voice chat, brain/focus games and guided mental-health support features.",
-    tags: ["AI", "TypeScript", "Voice Chat", "React"],
+      "A mobile app for daily mood check-ins and AI text chat. People can look back at their mood history and pick up a previous conversation.",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase", "OpenRouter"],
+    image: "/mental-wellness-companion.jpg",
     year: "2025",
-    role: "Full-stack · product design",
+    role: "Mobile development and product design",
     highlights: [
-      "Mood check-ins feed a lightweight prompt that adapts the session to the user.",
-      "Voice chat keeps the interface usable when typing is the wrong mode.",
-      "Focus and brain games give the app something to do between conversations.",
-    ],
-    metrics: [
-      { v: "Voice", l: "chat interface" },
-      { v: "Mood", l: "detection" },
-      { v: "React", l: "frontend" },
-    ],
-  },
-  {
-    title: "University Management on Blockchain",
-    subtitle: "UniChain Internal Hackathon",
-    description:
-      "Timetables, teacher assignment, results and tamper-proof on-chain degree certificates.",
-    tags: ["TypeScript", "Blockchain", "Smart Contracts"],
-    year: "2025",
-    role: "Full-stack · smart contracts",
-    highlights: [
-      "Degree certificates issued on-chain so a credential cannot be quietly altered.",
-      "Timetables and teacher assignment share one consistent academic record.",
-      "Results published to chain with verifiable provenance for each entry.",
-    ],
-    metrics: [
-      { v: "On-chain", l: "certificates" },
-      { v: "Tamper-proof", l: "records" },
-      { v: "UniChain", l: "hackathon" },
+      "Supabase handles sign-in and stores chat messages and daily mood entries in PostgreSQL.",
+      "The text chat uses Llama 3.3 70B through OpenRouter. A separate keyword check displays helpline information when it finds a match.",
+      "Zustand manages interface state and React Query handles data from the server.",
+      "The app supports personal check-ins. It does not replace professional mental health care.",
     ],
   },
 ];

@@ -1,9 +1,21 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, Children, type ReactNode, type MouseEvent } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef, useSyncExternalStore, Children, type ReactNode, type MouseEvent } from "react";
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
+
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(onChange: () => void) {
+  const media = window.matchMedia(reducedMotion);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+// Use the same initial markup on the server and during hydration.
+export function useMotionPreference() {
+  return useSyncExternalStore(subscribeMotion, () => window.matchMedia(reducedMotion).matches, () => false);
+}
 
 export function Reveal({
   children,
@@ -16,14 +28,14 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: reduce ? 0 : y, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, delay, ease: [...EASE] }}
+      transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : delay, ease: [...EASE] }}
     >
       {children}
     </motion.div>
@@ -32,7 +44,7 @@ export function Reveal({
 /** Masked line reveal for big headlines (explicit inView wiring — robust under smooth scrollers) */
 export function Lines({ lines, className = "", delay = 0 }: { lines: ReactNode[]; className?: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const inView = useInView(ref, { once: true, margin: "-40px" });
   /* toArray assigns stable keys, so static fragment arrays passed as
      `lines` never trip React's key warning at any call site. */
@@ -45,7 +57,7 @@ export function Lines({ lines, className = "", delay = 0 }: { lines: ReactNode[]
             className="block will-change-transform"
             initial={{ y: reduce ? 0 : "115%" }}
             animate={{ y: inView || reduce ? "0%" : "115%" }}
-            transition={{ duration: 1.05, delay: delay + i * 0.1, ease: [...EASE] }}
+            transition={{ duration: reduce ? 0 : 1.05, delay: reduce ? 0 : delay + i * 0.1, ease: [...EASE] }}
           >
             {l}
           </motion.span>

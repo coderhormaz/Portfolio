@@ -2,12 +2,16 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Medal, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Medal, Pause, Play, X } from "lucide-react";
 import { posterFor, type Project } from "@/data/portfolio";
 import ProjectArt from "./ProjectArt";
+import ProjectLinks from "./ProjectLinks";
+import ProjectStack from "./ProjectStack";
+import { useMotionPreference } from "./ui";
 
 function Media({ p, i }: { p: Project; i: number }) {
-  const [playing, setPlaying] = useState(true);
+  const reduce = useMotionPreference();
+  const [playing, setPlaying] = useState(!reduce);
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -48,7 +52,7 @@ function Media({ p, i }: { p: Project; i: number }) {
     return (
       <Image
         src={p.image}
-        alt={`${p.title} screenshot`}
+        alt={`${p.title} project preview`}
         width={1600}
         height={900}
         sizes="(min-width: 1024px) 30rem, 100vw"
@@ -131,7 +135,7 @@ export default function CaseStudy({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close case study"
+          aria-label="Close project details"
           className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 text-bone transition-colors hover:border-accent hover:text-accent-soft focus-visible:outline-offset-0"
         >
           <X aria-hidden="true" className="size-5" />
@@ -158,20 +162,9 @@ export default function CaseStudy({
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-bone/75 sm:text-base">
                 {p.description}
               </p>
-              {(p.link || p.repo) && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.link && (
-                    <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-bone px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-accent-soft">
-                      {p.linkLabel ?? "Live demo"}
-                      <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a href={p.repo} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-bold text-bone transition-colors hover:border-accent hover:text-accent-soft">
-                      <Code2 aria-hidden="true" className="size-4 shrink-0" />
-                      Source code
-                    </a>
-                  )}
+              {(p.caseStudy || p.link || p.repo) && (
+                <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-semibold">
+                  <ProjectLinks project={p} showRepoName />
                 </div>
               )}
             </div>
@@ -201,15 +194,11 @@ export default function CaseStudy({
             </section>
           )}
 
-          <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-1.5 sm:mt-6">
-            {p.tags.map((tag) => (
-              <li key={tag} className="rounded-md bg-white/[0.07] px-2.5 py-1 text-xs text-bone/75">{tag}</li>
-            ))}
-          </ul>
+          <ProjectStack tags={p.tags} />
         </div>
       </div>
 
-      <nav aria-label="Browse case studies" className="grid grid-cols-2 divide-x divide-white/10 border-t border-white/10 bg-[#15151b] pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Browse projects" className="grid grid-cols-2 divide-x divide-white/10 border-t border-white/10 bg-[#15151b] pb-[env(safe-area-inset-bottom)]">
         <button
           type="button"
           onClick={() => onNavigate(previousIndex)}

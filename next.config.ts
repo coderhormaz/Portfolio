@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/aiskool.png", destination: "/aiskool-learning-platform.webp", permanent: true },
+      { source: "/og-image.jpg", destination: "/hormaz-daruwala-studio.jpg", permanent: true },
     ];
   },
   async headers() {

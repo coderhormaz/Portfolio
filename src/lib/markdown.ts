@@ -1,17 +1,18 @@
 import { aiSkoolCredit, caseStudies, parsiCalendarListing, techShalaBrief } from "@/data/case-studies";
 import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
-import { education, profile } from "@/data/portfolio";
-import { formatPrice, platformStartingPriceLabel, pricingTiers } from "@/data/pricing";
+import { education, profile, stackFlow } from "@/data/portfolio";
+import { pricingAnswer, services } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const LAST_UPDATED = "2026-12-11";
-export const PORTFOLIO_UPDATED = "2026-12-12";
+export const PORTFOLIO_UPDATED = "2026-12-13";
 
 export function fm(title: string, description: string, canonical: string, lastUpdated = LAST_UPDATED): string {
   return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\ncanonical: ${JSON.stringify(canonical)}\nlast-updated: "${lastUpdated}"\n---\n`;
 }
 
 const profileLinks = officialProfiles.map(({ label, url }) => `- [${label}](${url})`).join("\n");
+const stackFlowLink = `- [${stackFlow.title} at ETHGlobal](${stackFlow.link}) · ETHOnline 2025. ${stackFlow.description} [Source on GitHub](${stackFlow.repo}).`;
 const caseStudyLinks = caseStudies.map((study) =>
   `- [${study.name} case study](${SITE_URL}${study.path}.md): ${study.description}`,
 ).join("\n");
@@ -30,6 +31,7 @@ ${profileSummary}
 
 ## Selected work
 ${caseStudyLinks}
+${stackFlowLink}
 - [More web projects](${SITE_URL}/#work) and [Web3 and hackathon builds](${SITE_URL}/#builds).
 
 ## Hiring questions
@@ -67,10 +69,11 @@ export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 - [Selected web work](${SITE_URL}/#work): Client and institutional websites, including AI Skool and TechShala.
 - [Hackathon and personal projects](${SITE_URL}/#builds): Web3, AI agent and mobile projects.
 ${caseStudyLinks}
-- [Freelance pricing](${SITE_URL}/pricing.md): Starting prices and scope for Next.js, Web3 and mobile projects.
+- [Freelance pricing](${SITE_URL}/pricing.md): Hormaz quotes after discussing the project. There are no fixed rates or minimum budgets.
 - [Contact](${SITE_URL}/contact.md): Email and inquiry details.
 
 ## Public evidence
+${stackFlowLink}
 - [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
 - [${parsiCalendarListing.label}](${parsiCalendarListing.url}) lists Hormaz Daruwala as the developer of the Android app.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
@@ -84,7 +87,7 @@ ${profileLinks}
 - [API docs](${SITE_URL}/docs): authentication, endpoints, example requests.
 - [OpenAPI spec](${SITE_URL}/openapi.json): typed schema with operationId + descriptions.
 - [Agent auth](${SITE_URL}/auth.md): WorkOS auth.md walkthrough (anonymous, identity_assertion, service_auth).
-- [Pricing Markdown](${SITE_URL}/pricing.md): machine-readable tiers.
+- [Pricing Markdown](${SITE_URL}/pricing.md): how to request a project quote.
 - [Privacy](${SITE_URL}/privacy): contact and analytics data.
 
 ## API
@@ -126,10 +129,11 @@ ${profileLinks}
 - Design & motion: Figma, Tailwind, Framer Motion, GSAP, Three.js.
 
 ## Evidence
+${stackFlowLink}
 - Hormaz migrated AI Skool’s existing site, then used its data to build a new Next.js learning platform and redesign the learner and staff interfaces. [AI Skool’s developer credit](${aiSkoolCredit.url}) documents his course administration, authentication and database work.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s platform requirements for events, team details and attendance. Hormaz’s case study describes the implementation.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
-- [Other projects](${SITE_URL}/#builds): AVAX AI assistant, AI DeFi trading assistant, TokenPlusNFT launcher, VibeTune and opBNB assistant.
+- [Other projects](${SITE_URL}/#builds): Avalanche AI Assistant, AI Trading Agent, Sepolia Token & NFT Creator, Vibe Tune AI and opBNB AI Assistant.
 ${caseStudyLinks}
 - See [projects](${SITE_URL}/api/projects) and [experience](${SITE_URL}/api/experience) for the queryable record.
 
@@ -144,7 +148,7 @@ ${hiringAnswers}
 - NLWeb: POST /ask {q} → {_meta, results}; SSE with prefer.streaming.
 - Auth: /auth.md (anonymous, identity_assertion/ID-JAG, service_auth). PRM: /.well-known/oauth-protected-resource. AS: /.well-known/oauth-authorization-server.
 - Sandbox: /api/sandbox (read-only, no side effects, 60 req/min demo).
-- Pricing: /pricing (HTML+Offer JSON-LD) and /pricing.md (markdown).
+- Pricing: /pricing (HTML + Service JSON-LD) and /pricing.md (Markdown).
 - Profile, contact and privacy: /about, /contact, /privacy.
 - Source: https://github.com/coderhormaz/Portfolio (AGENTS.md, plugin.json skill manifest).
 `;
@@ -194,22 +198,16 @@ export const PRICING_MD = fm(
   PORTFOLIO_UPDATED,
 ) + `# Pricing — Hormaz Daruwala
 
-Freelance pricing for Hormaz Daruwala in Mumbai. Quotes are in USD. Email ${profile.email} with your scope, budget and target launch date.
+## How much will my project cost?
+${pricingAnswer}
 
-## How much does a full-stack Next.js project cost?
-A full-stack Next.js platform starts at ${platformStartingPriceLabel}. The package includes PostgreSQL, authentication, role-based access, an admin panel and API development. The final quote depends on the scope, integrations and timeline.
+## What goes into a quote?
+${services.map(({ name, scope }) => `- **${name}** — ${scope}`).join("\n")}
 
-## Tiers
-${pricingTiers.map((tier) => `- ${tier.name} — ${formatPrice(tier)} — ${tier.scope.join(", ")}.`).join("\n")}
+## How do I get started?
+[Tell me about your project](${SITE_URL}/contact) or email ${profile.email}. A short message is enough. If you have an example in mind, send a link and tell me which part you like.
 
-## Which scope fits my project?
-A course page with an enquiry form fits a landing page. Student accounts and staff publishing tools call for a full-stack platform. See the [AI Skool rebuild](${SITE_URL}/work/aiskool) or [Parsi Calendar](${SITE_URL}/work/parsi-calendar) for an Android example.
-
-## Terms
-- Written scope, weekly demos and source handover. [Request a quote](${SITE_URL}/contact).
-- 50% upfront, 50% on launch. Free 30-min discovery call. Sandbox demo before production changes.
-- Limits: 1 active build per retainer; extra scope re-quoted; Web3 audits by external firms excluded.
-- Machine-readable source: this file. HTML + schema.org/Offer: /pricing.
+Examples include [AI Skool](${SITE_URL}/work/aiskool), [Parsi Calendar](${SITE_URL}/work/parsi-calendar) and [UniChain](${SITE_URL}/work/unichain).
 `;
 
 export function markdownFor(path: string): string | null {
@@ -265,7 +263,7 @@ ${sources}
       `# About — Hormaz Daruwala\n\n## Who is Hormaz Daruwala?\n\n${profileSummary}\n\n## Work\n${caseStudyLinks}\n\n## Education\n${education.map((entry) => `- ${entry.degree} — ${entry.school} (${entry.period})`).join("\n")}\n\n## Official profiles\n${profileLinks}\n\n[Contact Hormaz](${SITE_URL}/contact)\n`;
   if (path === "/contact" || path === "/contact.md")
     return fm("Contact — Hormaz Daruwala", "Hiring contact channels and inquiry validation.", `${SITE_URL}/contact`, PORTFOLIO_UPDATED) +
-      `# Contact — Hormaz Daruwala\n\nEmail ${profile.email} or use the [contact form](${SITE_URL}/contact). For project work include your scope, budget and target date. For a full-time role send a job description and team details. Hormaz works remotely from ${profile.location}. POST /api/contact validates inquiries without sending them.\n`;
+      `# Contact — Hormaz Daruwala\n\nEmail ${profile.email} or use the [contact form](${SITE_URL}/contact). Tell me what you want to build, who will use it and any target date you have in mind. For a full-time role send a job description and team details. Hormaz works remotely from ${profile.location}. POST /api/contact validates inquiries without sending them.\n`;
   if (path === "/privacy" || path === "/privacy.md")
     return fm("Privacy — Hormaz Daruwala", "Privacy policy: data use, retention, deletion.", `${SITE_URL}/privacy`, PORTFOLIO_UPDATED) +
       `# Privacy — Hormaz Daruwala\n\nWeb3Forms forwards contact inquiries so Hormaz can respond. Minimal server logs for security. Analytics: Google Analytics 4 (single gtag.js tag, first-party cookies, aggregate page views, contact actions and successful submissions; opt out via Google opt-out add-on or cookie controls). Read-only public API, no accounts. Deletion: email hormazdaruwala86@gmail.com.\n`;

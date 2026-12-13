@@ -1,4 +1,4 @@
-import { profile, clientProjects, personalProjects, experiences } from "@/data/portfolio";
+import { profile, clientProjects, matchesProject, personalProjects, experiences } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 import {
   getIdempotentResult,
@@ -35,9 +35,7 @@ function resourceBody(pathname: string, search: URLSearchParams): unknown {
     ];
     if (type === "client" || type === "personal") all = all.filter((p) => p.kind === type);
     if (q) {
-      all = all.filter((p) =>
-        `${p.title} ${p.subtitle} ${p.description} ${p.tags.join(" ")}`.toLowerCase().includes(q),
-      );
+      all = all.filter((p) => matchesProject(p, q));
     }
     return { count: all.length, projects: all.slice(0, 20) };
   }

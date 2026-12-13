@@ -1,6 +1,6 @@
 import { caseStudies } from "@/data/case-studies";
 import { clientProjects, personalProjects, profile, experiences } from "@/data/portfolio";
-import { formatPrice, pricingTiers } from "@/data/pricing";
+import { pricingAnswer } from "@/data/pricing";
 import { profileSummary } from "@/data/profile-content";
 import { SITE_URL } from "@/lib/site";
 
@@ -12,9 +12,8 @@ const pricing = { title: "Pricing and scope", url: `${SITE_URL}/pricing` };
 function answerQuery(q: string) {
   const query = q.toLowerCase().trim();
   if (/\b(costs?|prices?|pricing|rates?|quote|budget|how much)\b/.test(query)) {
-    const prices = pricingTiers.map((tier) => `${tier.name} ${formatPrice(tier)}`);
     return {
-      text: `Hormaz Daruwala’s freelance prices in USD. ${prices.join(" · ")}. The final quote depends on scope, integrations and timeline.`,
+      text: pricingAnswer,
       sources: [pricing, contact],
     };
   }
@@ -27,10 +26,14 @@ function answerQuery(q: string) {
   // Match complete topics before individual stack tags (e.g. React Native vs React).
   const words = ` ${query.replace(/[^a-z0-9]+/g, " ")} `;
   const matches = (term: string) => words.includes(` ${term.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `);
-  const namedProject = projects.find((project) => matches(project.title));
+  const namedProject = projects.find((project) =>
+    matches(project.title) || project.aliases?.some(matches) ||
+    (project.repo && matches(project.repo.slice(project.repo.lastIndexOf("/") + 1))),
+  );
   const study = namedProject
     ? caseStudies.find(({ path }) => path === namedProject.caseStudy)
     : caseStudies.find(({ name }) => matches(name) || matches(name.replaceAll(" ", "")))
+      ?? caseStudies.find(({ topics }) => topics.some((term) => term.includes(" ") && matches(term)))
       ?? caseStudies.find(({ topics }) => topics.some(matches));
   if (study) {
     return {
@@ -51,10 +54,13 @@ function answerQuery(q: string) {
   if (hits.length) {
     return {
       text: hits.map((p) => `${p.title} — ${p.description}`).join("\n"),
-      sources: hits.map((p) => ({
-        title: p.title,
-        url: p.caseStudy ? SITE_URL + p.caseStudy : p.link || p.repo || `${SITE_URL}/#${clientProjects.includes(p) ? "work" : "builds"}`,
-      })),
+      sources: hits.flatMap((p) => {
+        const url = p.caseStudy ? SITE_URL + p.caseStudy : p.link || p.repo || `${SITE_URL}/#builds`;
+        return [
+          { title: p.title, url },
+          ...(p.repo && p.repo !== url ? [{ title: `${p.title} on GitHub`, url: p.repo }] : []),
+        ];
+      }),
     };
   }
   return { text: profileSummary, sources: [about, { title: "Selected work", url: `${SITE_URL}/#work` }] };
