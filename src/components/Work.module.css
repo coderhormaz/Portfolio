@@ -1,70 +1,71 @@
-.panel {
+.runway {
+  --card-height: 64svh;
   position: relative;
+  height: 220vh;
 }
 
-.rail {
-  --gutter: max(1.25rem, calc((100% - 86rem) / 2));
-  display: flex;
-  position: relative;
-  gap: clamp(1rem, 1.8vw, 1.65rem);
-  padding: 1.5rem var(--gutter) 2.25rem;
-  scroll-padding-inline: var(--gutter);
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-inline: contain;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #ff8049 #ffffff12;
-}
-
-.card {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  width: min(86vw, 33rem);
-  overflow: hidden;
-  scroll-snap-align: center;
-  border-radius: clamp(1.3rem, 2vw, 2rem);
-  background: #f2efe7;
-  color: #131313;
-  box-shadow: 0 16px 35px #0005;
-}
-
-.media {
-  position: relative;
-  aspect-ratio: 1344 / 790;
-  background: #e5e2dc;
-  border-bottom: 1px solid #0001;
-}
-
-[data-pinned] > .panel {
+.viewport {
   position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
 }
 
-[data-pinned] .rail {
-  overflow-x: hidden;
-  scroll-snap-type: none;
+.track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  will-change: transform;
+}
+
+/* Keep the original proportions while letting longer copy grow the whole row. */
+.card {
+  width: 84vw;
+  min-height: var(--card-height);
+}
+
+.cover {
+  min-height: max(11rem, calc(var(--card-height) * 0.47));
+  display: grid;
+}
+
+.cta {
+  min-height: calc(var(--card-height) - 2svh);
+  align-self: flex-start;
 }
 
 @media (min-width: 40rem) {
-  .rail { --gutter: max(1.5rem, calc((100% - 86rem) / 2)); }
-  .card { width: min(62vw, 32rem); }
+  .runway { --card-height: 66svh; height: 260vh; }
+  .card { width: 62vw; }
 }
 
 @media (min-width: 64rem) {
-  .rail { --gutter: max(2rem, calc((100% - 86rem) / 2)); }
-  .card { width: clamp(24rem, min(44vw, 62svh), 35rem); }
-  /* Several cards fit here. The controls use equal steps over the available travel. */
-  .rail { scroll-snap-type: none; }
+  .runway { --card-height: 70svh; height: 300vh; }
+  .card { width: 44vw; }
 }
 
-@media (min-width: 64rem) and (max-height: 51rem) {
-  .rail { padding-block: 0.875rem 1.125rem; }
-  .card { width: clamp(24rem, 58svh, 29rem); }
-  .card h3 { font-size: 1.75rem; }
-  .card ul { margin-block: 0.6rem; }
+@media (min-width: 80rem) {
+  .card { width: 38vw; }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card { transition: transform 250ms ease-out; }
-  .card:hover { transform: translateY(-6px); }
+/* All links stay reachable without a viewport-height pin or a moving track. */
+@media (prefers-reduced-motion: reduce), (max-height: 34rem), (scripting: none) {
+  .progress { display: none; }
+  .runway { height: auto; padding-block: 2rem 4rem; }
+  .viewport { position: static; height: auto; }
+  .track {
+    display: grid;
+    width: min(100%, 90rem);
+    margin: 0 auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    will-change: auto;
+  }
+  .track, .art { transform: none !important; }
+  .card, .cta { width: 100%; min-height: 0; }
+  .cover { min-height: 12rem; }
+  .cta { align-self: stretch; gap: 2.5rem; }
 }

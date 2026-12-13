@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { homeProjects, personalProjects, projectIndex } from "@/data/portfolio";
-import { caseStudies, caseStudyIndex, stackFlowStudy } from "@/data/case-studies";
+import { homeBuilds, projects, projectIndex } from "@/data/portfolio";
+import { caseStudies } from "@/data/case-studies";
 import { PAGE_MARKDOWN, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,12 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry.lastModified = study.modifiedOn ?? study.publishedOn;
       if (study.image) entry.images = [`${SITE_URL}${study.image.src}`];
     }
-    if (path === caseStudyIndex.path) {
-      entry.images = [SITE_URL + stackFlowStudy.image.src];
-    }
     if (path === "/" || path === projectIndex.path) {
-      const cards = path === "/" ? homeProjects : personalProjects;
-      entry.images = cards.map((project) => SITE_URL + project.image);
+      const cards = path === "/" ? homeBuilds : projects;
+      entry.images = cards.flatMap(({ image }) => image ? [SITE_URL + image] : []);
     }
     return entry;
   });

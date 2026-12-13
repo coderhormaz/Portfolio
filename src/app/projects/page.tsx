@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import ProjectArt from "@/components/ProjectArt";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Projects from "@/components/Projects";
 import { clientProjects, otherRepositories, personalProjects, projectAnchor, projectIndex } from "@/data/portfolio";
@@ -51,12 +53,24 @@ export default function ProjectsPage() {
       <Projects archive />
       <section id="client-projects" className="mx-auto max-w-[1440px] px-5 pb-20 sm:px-6 lg:px-8">
         <h2 className="mb-7 font-display text-3xl font-bold tracking-tight sm:text-4xl">Client and campus work</h2>
-        {clientProjects.map((p) => (
+        {clientProjects.map((p, i) => (
           <article id={projectAnchor(p)} key={p.title}
-            className="grid scroll-mt-24 items-center gap-x-8 gap-y-3 border-t border-bone/15 py-6 target:border-accent-soft lg:grid-cols-[1fr_1.8fr_1fr]">
-            <div>
-              <h3 className="font-display text-xl font-bold">{p.title}</h3>
-              <p className="mt-1 text-sm text-bone/70">{p.tags.join(" · ")}</p>
+            className="grid scroll-mt-24 items-center gap-x-6 gap-y-3 border-t border-bone/15 py-6 target:border-accent-soft lg:grid-cols-[1.6fr_1.6fr_auto]">
+            <div className="flex items-center gap-4">
+              <div aria-hidden="true" className="relative aspect-[1.7] w-24 shrink-0 overflow-hidden rounded-lg sm:w-36">
+                {p.image ? (
+                  <Image src={p.image} alt="" fill sizes="(min-width: 640px) 144px, 96px" className="object-cover" />
+                ) : (
+                  <>
+                    <ProjectArt index={i} decor={false} />
+                    <span className="absolute inset-0 grid place-items-center bg-black/20 font-display text-sm font-bold text-white sm:text-lg">{p.title}</span>
+                  </>
+                )}
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-bold">{p.title}</h3>
+                <p className="mt-1 text-sm text-bone/70">{p.tags.join(" · ")}</p>
+              </div>
             </div>
             <p className="leading-relaxed text-bone/80">{p.description}</p>
             <div className="flex flex-wrap gap-x-5 text-sm font-semibold lg:justify-end">

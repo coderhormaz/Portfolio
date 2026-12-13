@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Medal, X } from "lucide-react";
-import type { Project } from "@/data/portfolio";
+import type { Build } from "@/data/portfolio";
 import ProjectLinks from "./ProjectLinks";
 import ProjectStack from "./ProjectStack";
 
@@ -13,7 +13,7 @@ export default function CaseStudy({
   onClose,
   onNavigate,
 }: {
-  projects: Project[];
+  projects: Build[];
   index: number;
   onClose: () => void;
   onNavigate: (next: number) => void;

@@ -127,7 +127,7 @@ export type Project = {
   alternateRepo?: string;
   linkLabel?: string;
   featured?: boolean;
-  image: string;
+  image?: string;
   award?: "bounty" | "first" | null;
   /** year shipped */
   year?: string;
@@ -138,7 +138,7 @@ export type Project = {
   metrics?: { v: string; l: string }[];
 };
 
-export type Build = Project & { category: "AI" | "Web3" | "Apps" | "Web" | "Tools" };
+export type Build = Project & { image: string; category: "AI" | "Web3" | "Apps" | "Web" | "Tools" };
 
 export function projectAnchor(project: Project) {
   return "project-" + project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
@@ -198,7 +198,6 @@ export const clientProjects: (Project & { link: string })[] = [
     tags: ["Next.js", "Supabase", "TypeScript"],
     link: techShalaSite.url,
     linkLabel: "Visit site",
-    image: "/techshala-community.png",
     caseStudy: techShalaStudy.path,
     institutional: true,
     year: "2025–2026",

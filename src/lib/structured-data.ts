@@ -55,7 +55,7 @@ export function projectSchema(project: Project) {
     name: title,
     description,
     url: SITE_URL + projectPath(project),
-    image: SITE_URL + project.image,
+    image: project.image ? SITE_URL + project.image : undefined,
     contributor: { "@id": PERSON_ID, "@type": "Person", name: SITE_NAME },
     alternateName: project.aliases,
     keywords: tags.join(", "),
