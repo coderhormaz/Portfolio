@@ -1,5 +1,9 @@
 import { SITE_HOST } from "@/lib/site";
-import { aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaBrief, techShalaStudy, uniChainRepo, uniChainStudy, type CaseStudy } from "@/data/case-studies";
+import {
+  aiSkoolStudy, caseStudies, caseStudyIndex, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy,
+  stackFlowRepo, stackFlowStudy, stackFlowSubmission, techShalaBrief, techShalaStudy,
+  uniChainRepo, uniChainStudy, type CaseStudy,
+} from "@/data/case-studies";
 
 export const profile = {
   name: "Hormaz Daruwala",
@@ -148,8 +152,20 @@ export function posterFor(p: { video?: string; poster?: string }): string | unde
   return p.video.replace(/\.mp4$/i, ".jpg").replace(/^\//, "/posters/");
 }
 
+export function projectAnchor(project: Project) {
+  return "project-" + project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+}
+
+export function projectPath(project: Project) {
+  return project.caseStudy ?? `${caseStudyIndex.path}#${projectAnchor(project)}`;
+}
+
 export function matchesProject(project: Project, query: string) {
-  return [project.title, project.subtitle, project.description, project.repo, ...project.tags, ...(project.aliases ?? [])]
+  const study = caseStudies.find((item) => item.path === project.caseStudy);
+  return [
+    project.title, project.subtitle, project.description, project.repo, project.role, ...project.tags,
+    ...(project.aliases ?? []), ...(study ? ["case study", study.headline, ...study.topics] : []),
+  ]
     .join(" ").toLowerCase().includes(query.toLowerCase());
 }
 
@@ -252,22 +268,24 @@ export const clientProjects: (Project & { image: string; link: string })[] = [
 ];
 
 export const stackFlow = {
-  title: "StackFlow",
-  aliases: ["Global Borderless Payments", "ETHOnline 2025"],
+  title: stackFlowStudy.name,
+  aliases: ["Global Borderless Payments"],
   subtitle: "ETHGlobal · ETHOnline 2025",
   description:
-    "A Web3 prototype for sending PYUSD by handle or payment link and exploring token portfolios with prices from Pyth.",
+    "Our prototype for PYUSD payments by handle, QR code or payment link won first place at Industrial Hackathon 2026.",
   tags: ["React", "TypeScript", "Supabase", "ethers.js", "PYUSD", "Pyth"],
-  link: "https://ethglobal.com/showcase/stackflow-08fes",
+  link: stackFlowSubmission,
   linkLabel: "ETHGlobal",
-  repo: "https://github.com/coderhormaz/stackflow",
-  image: "/stackflow-ethonline.jpg",
+  repo: stackFlowRepo,
+  caseStudy: stackFlowStudy.path,
+  award: "first",
+  image: stackFlowStudy.image.src,
   year: "2025",
   role: "Full-stack development",
   highlights: [
     "A handle lookup turns a short payment name into the recipient’s wallet address.",
     "A payment request can be shared as a link or QR code.",
-    "The portfolio view combines token allocations with price data from Pyth to show the value of a basket.",
+    "The portfolio demo fetches token prices from Pyth, with sample data as a fallback. The total still shows the original investment.",
   ],
 } satisfies Project;
 
@@ -482,6 +500,12 @@ export const personalProjects: Project[] = [
   },
 ];
 
+export const projects = [...clientProjects, ...personalProjects];
+export const projectGroups = [
+  { id: "client-projects", label: "More client work", projects: clientProjects.filter((p) => !p.caseStudy) },
+  { id: "other-builds", label: "More apps and experiments", projects: personalProjects.filter((p) => !p.caseStudy) },
+];
+
 export type Hackathon = {
   name: string;
   result: string;
@@ -490,10 +514,10 @@ export type Hackathon = {
 
 export const hackathons: Hackathon[] = [
   { name: "ETHMumbai 2026", result: "ENS pool prize · Team Code Blockerz", kind: "bounty" },
-  { name: "Industrial Hackathon 2026", result: "1st Place", kind: "first" },
+  { name: "Industrial Hackathon 2026", result: "1st Place · StackFlow", kind: "first" },
   { name: "Smart India Hackathon", result: "Main Event Shortlist · 2×", kind: "selected" },
   { name: "ETHGlobal New Delhi 2025", result: "Participant", kind: "participant" },
-  { name: "ETHOnline 2025", result: "Participant", kind: "participant" },
+  { name: "ETHOnline 2025", result: "Participant · StackFlow", kind: "participant" },
   { name: "BNB Hackathon", result: "Participant", kind: "participant" },
   { name: "UniChain Internal", result: "Participant", kind: "participant" },
 ];
@@ -551,6 +575,7 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
   { label: "Builds", href: "#builds" },
+  { label: "Case studies", href: "/case-studies" },
   { label: "Stack", href: "#stack" },
   { label: "Contact", href: "#contact" },
 ];

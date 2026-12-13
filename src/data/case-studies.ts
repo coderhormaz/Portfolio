@@ -1,5 +1,5 @@
 export type CaseStudy = {
-  path: "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar" | "/work/unichain";
+  path: "/work/stackflow" | "/work/aiskool" | "/work/techshala" | "/work/chainagent" | "/work/parsi-calendar" | "/work/unichain";
   name: string;
   specialty: string;
   topics: readonly string[];
@@ -13,6 +13,7 @@ export type CaseStudy = {
   image?: { src: string; width: number; height: number; alt: string; caption: string };
   details: readonly { label: string; value: string }[];
   breakdown: { heading: string; ordered?: boolean; points: readonly string[] };
+  reflection?: { heading: string; body: string };
   checklist?: { id: string; heading: string; points: readonly string[] };
   sources: readonly { label: string; url: string }[];
 };
@@ -256,4 +257,76 @@ export const uniChainStudy = {
   ],
 } satisfies CaseStudy;
 
-export const caseStudies: CaseStudy[] = [aiSkoolStudy, techShalaStudy, chainAgentStudy, parsiCalendarStudy, uniChainStudy];
+export const stackFlowRepo = "https://github.com/coderhormaz/stackflow";
+export const stackFlowSubmission = "https://ethglobal.com/showcase/stackflow-08fes";
+const stackFlowSource = `${stackFlowRepo}/blob/ccfa4e75442e3d3e7e182d4356855b593f57d17b/src`;
+
+export const stackFlowStudy = {
+  path: "/work/stackflow",
+  name: "StackFlow",
+  specialty: "PYUSD payments",
+  topics: ["PYUSD", "PayPal USD", "ETHOnline 2025", "ETHOnline", "Industrial Hackathon", "payment links", "payment handles", "Pyth Network", "ethers.js"],
+  headline: "How StackFlow turns a handle into a PYUSD payment",
+  title: "StackFlow PYUSD Payments at ETHOnline 2025 | Hormaz Daruwala",
+  description:
+    "Hormaz Daruwala explains how StackFlow handles PYUSD requests, QR codes and payment receipts. The ETHOnline 2025 project won Industrial Hackathon 2026.",
+  question: "What is StackFlow and which hackathon did it win?",
+  summary:
+    "StackFlow is a Web3 payments prototype I helped build for ETHGlobal’s ETHOnline 2025. A sender can look up a recipient by handle, scan a QR code or open a payment link to send PayPal USD (PYUSD). Our team later won first place at Industrial Hackathon 2026 with StackFlow.",
+  publishedOn: "2026-12-13",
+  image: {
+    src: "/stackflow-ethonline.jpg",
+    width: 1200,
+    height: 630,
+    alt: "StackFlow at ETHOnline 2025, illustrated with a stack of green cards bearing an @ symbol.",
+    caption: "A short handle identifies the recipient. StackFlow looks up the wallet address behind it.",
+  },
+  details: [
+    { label: "My role", value: "Full-stack developer on the StackFlow team" },
+    { label: "Built with", value: "React, TypeScript, Supabase and ethers.js" },
+    { label: "ETHGlobal submission", value: "ETHOnline 2025" },
+    { label: "Competition result", value: "First place at Industrial Hackathon 2026" },
+  ],
+  breakdown: {
+    heading: "How does StackFlow turn a payment request into a receipt?",
+    ordered: true,
+    points: [
+      "Imagine two friends splitting a bill. One can show a QR code with just their handle and let the other choose the amount. If they enter their share first, the code carries both the handle and the amount. The scanner recognises either format.",
+      "The send screen checks the handle before the sender continues. For example, StackFlow formats “Sam” as “sam@pyusd”, finds the matching user in Supabase and looks up that user’s public wallet address. If the lookup fails, the sender sees an error while they can still correct the name.",
+      "If the friends are apart, the recipient can share a payment link. When the payer opens it, StackFlow loads the request and checks whether it is active and within its usage limit. The payer can then review the amount and approve the transfer in their wallet.",
+      "The checkout shows that the transfer is waiting for confirmation. Once ethers.js returns a receipt, StackFlow saves its transaction hash against the request in Supabase and refreshes the page data to show the paid state.",
+    ],
+  },
+  reflection: {
+    heading: "What if the transfer succeeds but the page still says it failed?",
+    body: "The wallet and the app keep separate records. A transfer can succeed on the blockchain just before the database update fails. The prototype routes both failures through the same error handler. I’d give that situation its own screen, keep the transaction hash visible and let the app retry saving the receipt without asking the payer to send money twice.",
+  },
+  checklist: {
+    id: "portfolio-prices",
+    heading: "What does the portfolio demo calculate?",
+    points: [
+      "StackFlow groups tokens into portfolios and requests prices from Pyth Network’s Hermes service. If a request fails, the demo can fall back to sample prices.",
+      "The prototype’s valuation function still returns the original amount invested. A live valuation would need the quantity of each token multiplied by its current price, plus a way to flag missing or stale quotes.",
+    ],
+  },
+  sources: [
+    { label: "StackFlow submission at ETHGlobal’s ETHOnline 2025", url: stackFlowSubmission },
+    { label: "StackFlow repository on GitHub", url: stackFlowRepo },
+    { label: "Handle formatting and wallet lookup", url: `${stackFlowSource}/services/handle.ts#L30-L126` },
+    { label: "QR requests and payment links", url: `${stackFlowSource}/pages/Receive.tsx#L37-L75` },
+    { label: "Scanning a request on the send screen", url: `${stackFlowSource}/pages/Send.tsx#L119-L155` },
+    { label: "Wallet confirmation and receipt storage", url: `${stackFlowSource}/pages/PaymentLink.tsx#L183-L244` },
+    { label: "Pyth price lookup, fallback data and valuation", url: `${stackFlowSource}/lib/blockchain/pyth.ts#L69-L177` },
+  ],
+} satisfies CaseStudy;
+
+export const caseStudyIndex = {
+  path: "/case-studies",
+  title: "Web, Mobile & Web3 Case Studies | Hormaz Daruwala",
+  description: "Explore case studies by Hormaz Daruwala, a Mumbai full-stack developer, covering AI Skool’s database migration, StackFlow’s PYUSD payments and mobile apps.",
+  intro: "I’m Hormaz Daruwala, a full-stack developer in Mumbai. These case studies follow the decisions behind my work, from moving a school’s course records to a new database to checking when a payment has cleared. Each one links to the code, project brief or published product.",
+} as const;
+
+export const caseStudies: CaseStudy[] = [
+  stackFlowStudy, aiSkoolStudy, uniChainStudy, chainAgentStudy, techShalaStudy, parsiCalendarStudy,
+];

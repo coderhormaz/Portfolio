@@ -1,34 +1,41 @@
 import Image from "next/image";
 import Link from "next/link";
-import { caseStudies, type CaseStudy } from "@/data/case-studies";
+import { caseStudies, caseStudyIndex, type CaseStudy } from "@/data/case-studies";
+import { projects, projectAnchor } from "@/data/portfolio";
 import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
+import { articleReference, breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
 export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
   const url = `${SITE_URL}${study.path}`;
+  const project = projects.find((p) => p.caseStudy === study.path);
   const StepList = study.breakdown.ordered ? "ol" : "ul";
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       personSchema,
       websiteSchema,
-      breadcrumbs(study.name, url),
+      breadcrumbs(study.name, url, true),
       {
-        "@type": "Article",
-        "@id": `${url}#article`,
-        headline: study.headline,
-        description: study.description,
+        "@type": "WebPage",
+        "@id": `${url}#page`,
         url,
-        mainEntityOfPage: url,
+        name: study.title,
         isPartOf: { "@id": WEBSITE_ID },
-        author: { "@id": PERSON_ID },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#article` },
+      },
+      {
+        ...articleReference(study),
+        description: study.description,
+        mainEntityOfPage: { "@id": `${url}#page` },
+        isPartOf: { "@id": `${SITE_URL}${caseStudyIndex.path}#collection` },
         publisher: { "@id": PERSON_ID },
-        about: { "@type": "Thing", name: study.name },
+        about: {
+          "@type": "CreativeWork", name: study.name,
+          "@id": project && `${SITE_URL}/#${projectAnchor(project)}`,
+        },
         keywords: study.topics,
         inLanguage: "en",
-        datePublished: study.publishedOn,
-        dateModified: study.modifiedOn ?? study.publishedOn,
-        image: study.image && `${SITE_URL}${study.image.src}`,
         citation: study.sources.map(({ url: citation }) => citation),
       },
     ],
@@ -42,6 +49,8 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
       />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-white/65">
         <Link href="/" className="underline underline-offset-4 hover:text-white">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={caseStudyIndex.path} className="underline underline-offset-4 hover:text-white">Case studies</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{study.name}</span>
       </nav>
@@ -85,6 +94,13 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         {study.breakdown.points.map((point) => <li key={point}>{point}</li>)}
       </StepList>
 
+      {study.reflection && (
+        <>
+          <h2 className="mt-10 text-balance text-2xl font-bold">{study.reflection.heading}</h2>
+          <p className="mt-3 leading-relaxed text-white/75">{study.reflection.body}</p>
+        </>
+      )}
+
       {study.checklist && (
         <section id={study.checklist.id} className="mt-10 border-y border-white/15 py-7">
           <h2 className="text-balance text-2xl font-bold">{study.checklist.heading}</h2>
@@ -107,6 +123,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         <Link href="/pricing" className="underline underline-offset-4 hover:text-accent-soft">See freelance pricing</Link>
       </div>
       <nav aria-label="More case studies" className="mt-10 grid gap-3 border-t border-white/15 pt-6">
+        <Link href={caseStudyIndex.path} className="mb-1 font-bold text-accent-soft hover:underline">All case studies and projects →</Link>
         {caseStudies.filter((item) => item.path !== study.path).map((item) => (
           <Link key={item.path} href={item.path} className="text-white/75 hover:text-accent-soft">
             {item.name} · {item.specialty} <span aria-hidden="true">↗</span>

@@ -278,7 +278,7 @@
 }
 
 .studies strong {
-  font: 600 clamp(1rem, 1.6vw, 1.375rem)/1.25 var(--font-display);
+  font: 600 clamp(1rem, 1.35vw, 1.25rem)/1.25 var(--font-display);
   letter-spacing: -0.04em;
 }
 
@@ -333,16 +333,15 @@
   }
 }
 
-@media (max-width: 49.999rem) {
-  .studies a:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    border-top: 1px solid var(--rule);
+@media (min-width: 38rem) {
+  .studies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 62rem) {
   .studies {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(max-content, 1fr));
   }
 
   .studies a {
@@ -377,7 +376,7 @@
   }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .footer {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 1.5rem;

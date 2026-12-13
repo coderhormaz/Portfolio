@@ -1,6 +1,6 @@
-import { aiSkoolCredit, caseStudies, parsiCalendarListing, techShalaBrief } from "@/data/case-studies";
+import { aiSkoolCredit, caseStudies, caseStudyIndex, parsiCalendarListing, techShalaBrief, uniChainRepo } from "@/data/case-studies";
 import { officialProfiles, portfolioFaqs, profileSummary } from "@/data/profile-content";
-import { education, profile, stackFlow } from "@/data/portfolio";
+import { education, profile, projectGroups, projectPath, stackFlow } from "@/data/portfolio";
 import { pricingAnswer, services } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
@@ -12,10 +12,28 @@ export function fm(title: string, description: string, canonical: string, lastUp
 }
 
 const profileLinks = officialProfiles.map(({ label, url }) => `- [${label}](${url})`).join("\n");
-const stackFlowLink = `- [${stackFlow.title} at ETHGlobal](${stackFlow.link}) · ETHOnline 2025. ${stackFlow.description} [Source on GitHub](${stackFlow.repo}).`;
-const caseStudyLinks = caseStudies.map((study) =>
-  `- [${study.name} case study](${SITE_URL}${study.path}.md): ${study.description}`,
-).join("\n");
+const stackFlowLink = `- [StackFlow at ETHOnline 2025](${stackFlow.link}) and [source code](${stackFlow.repo}) document the PYUSD prototype. [Hormaz’s case study](${SITE_URL}${stackFlow.caseStudy}) reports first place at the separate Industrial Hackathon 2026.`;
+const indexUrl = SITE_URL + caseStudyIndex.path;
+const caseStudyLinks = [
+  `- [All case studies and projects](${indexUrl}.md) — web, mobile and Web3 work, with roles, technology and public source links.`,
+  ...caseStudies.map((study) => `- [${study.name} case study](${SITE_URL}${study.path}.md) — ${study.description}`),
+].join("\n");
+const projectNotes = projectGroups.map((group) => {
+  const notes = group.projects.map((project) => {
+    const links = [
+      project.link && `[${project.linkLabel ?? "Website"}](${project.link})`,
+      project.repo && `[Source on GitHub](${project.repo})`,
+    ].filter(Boolean).join(" · ");
+    return [
+      `### [${project.title}](${SITE_URL}${projectPath(project)}) — ${project.subtitle}`,
+      `${project.year} · ${project.role} · ${project.tags.join(", ")}`,
+      project.description,
+      project.highlights?.map((note) => `- ${note}`).join("\n"),
+      links,
+    ].filter(Boolean).join("\n\n");
+  });
+  return `## ${group.label}\n\n${notes.join("\n\n")}`;
+}).join("\n\n");
 const hiringAnswers = portfolioFaqs.map(({ question, answer, links }) =>
   `### ${question}\n\n${answer}\n\n${links.map(({ label, path }) => `[${label}](${SITE_URL}${path})`).join(" · ")}`,
 ).join("\n\n");
@@ -31,7 +49,6 @@ ${profileSummary}
 
 ## Selected work
 ${caseStudyLinks}
-${stackFlowLink}
 - [More web projects](${SITE_URL}/#work) and [Web3 and hackathon builds](${SITE_URL}/#builds).
 
 ## Hiring questions
@@ -74,6 +91,7 @@ ${caseStudyLinks}
 
 ## Public evidence
 ${stackFlowLink}
+- [UniChain source code](${uniChainRepo}) covers university management, QR attendance and degree certificates in the internal hackathon prototype.
 - [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
 - [${parsiCalendarListing.label}](${parsiCalendarListing.url}) lists Hormaz Daruwala as the developer of the Android app.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s requirements for the student events platform (S-16).
@@ -130,12 +148,14 @@ ${profileLinks}
 
 ## Evidence
 ${stackFlowLink}
+- [UniChain source code](${uniChainRepo}) shows how the internal hackathon prototype separates university records in Supabase from degree certificates on IPFS and ERC-721 tokens.
 - Hormaz migrated AI Skool’s existing site, then used its data to build a new Next.js learning platform and redesign the learner and staff interfaces. [AI Skool’s developer credit](${aiSkoolCredit.url}) documents his course administration, authentication and database work.
 - [TechShala Website brief](${techShalaBrief.url}): Vidyalankar Polytechnic’s platform requirements for events, team details and attendance. Hormaz’s case study describes the implementation.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project that earned an Ethereum Name Service pool prize. The [source repository](https://github.com/coderhormaz/chainagent-marketplace) documents ENS discovery and x402 USDC payments on Base Sepolia.
-- [Other projects](${SITE_URL}/#builds): Avalanche AI Assistant, AI Trading Agent, Sepolia Token & NFT Creator, Vibe Tune AI and opBNB AI Assistant.
 ${caseStudyLinks}
 - See [projects](${SITE_URL}/api/projects) and [experience](${SITE_URL}/api/experience) for the queryable record.
+
+${projectNotes}
 
 ## Hiring questions
 ${hiringAnswers}
@@ -211,6 +231,13 @@ Examples include [AI Skool](${SITE_URL}/work/aiskool), [Parsi Calendar](${SITE_U
 `;
 
 export function markdownFor(path: string): string | null {
+  if (path === caseStudyIndex.path || path === `${caseStudyIndex.path}.md`) {
+    const studies = caseStudies.map((study) =>
+      `## [${study.name}](${SITE_URL}${study.path}) — ${study.specialty}\n\n${study.summary}\n\n[Read in Markdown](${SITE_URL}${study.path}.md)`,
+    ).join("\n\n");
+    return fm(caseStudyIndex.title, caseStudyIndex.description, indexUrl, PORTFOLIO_UPDATED) +
+      `# Case studies by ${SITE_NAME}\n\n${caseStudyIndex.intro}\n\n${studies}\n\n${projectNotes}\n\n[About Hormaz](${SITE_URL}/about) · [Discuss a project](${SITE_URL}/contact)\n`;
+  }
   const study = caseStudies.find((item) => path === item.path || path === `${item.path}.md`);
   if (study) {
     const details = study.details.map(({ label, value }) => `- **${label}** — ${value}`).join("\n");
@@ -221,6 +248,9 @@ export function markdownFor(path: string): string | null {
 
     const figure = study.image
       ? `\n\n![${study.image.alt}](${SITE_URL}${study.image.src})\n\n${study.image.caption}`
+      : "";
+    const reflection = study.reflection
+      ? `\n\n## ${study.reflection.heading}\n\n${study.reflection.body}`
       : "";
     const checklist = study.checklist
       ? `\n\n## ${study.checklist.heading}\n\n${study.checklist.points.map((point) => `- ${point}`).join("\n")}`
@@ -240,13 +270,13 @@ ${details}
 
 ## ${study.breakdown.heading}
 
-${points}${checklist}
+${points}${reflection}${checklist}
 
 ## Sources
 
 ${sources}
 
-[Discuss a project](${SITE_URL}/contact) · [Pricing and scope](${SITE_URL}/pricing)
+[All case studies](${indexUrl}) · [Discuss a project](${SITE_URL}/contact) · [Pricing and scope](${SITE_URL}/pricing)
 `;
   }
   if (path === "/" || path === "/index.md" || path === "/llms.md") return HOME_MARKDOWN;

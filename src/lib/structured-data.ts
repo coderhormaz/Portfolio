@@ -1,5 +1,5 @@
-import { profile } from "@/data/portfolio";
-import { aiSkoolCredit } from "@/data/case-studies";
+import { profile, projectAnchor, projectPath, type Project } from "@/data/portfolio";
+import { aiSkoolCredit, caseStudyIndex, type CaseStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { PERSON_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
@@ -34,13 +34,44 @@ export const websiteSchema = {
   inLanguage: "en",
 };
 
-export function breadcrumbs(name: string, url: string) {
+export function projectSchema(project: Project) {
+  const { title, description, tags, repo, link, caseStudy } = project;
+  return {
+    "@type": "CreativeWork",
+    "@id": `${SITE_URL}/#${projectAnchor(project)}`,
+    name: title,
+    description,
+    url: SITE_URL + projectPath(project),
+    contributor: { "@id": PERSON_ID, "@type": "Person", name: SITE_NAME },
+    alternateName: project.aliases,
+    keywords: tags.join(", "),
+    sameAs: link && !project.institutional ? [link] : undefined,
+    hasPart: repo ? { "@type": "SoftwareSourceCode", codeRepository: repo } : undefined,
+    subjectOf: caseStudy ? { "@id": `${SITE_URL}${caseStudy}#article` } : undefined,
+  };
+}
+
+export function articleReference(study: CaseStudy) {
+  const url = SITE_URL + study.path;
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    url,
+    headline: study.headline,
+    author: { "@id": PERSON_ID },
+    datePublished: study.publishedOn,
+    dateModified: study.modifiedOn ?? study.publishedOn,
+    image: study.image && SITE_URL + study.image.src,
+  };
+}
+
+export function breadcrumbs(name: string, url: string, inCollection = false) {
+  const items = [{ name: "Home", item: `${SITE_URL}/` }];
+  if (inCollection) items.push({ name: "Case studies", item: SITE_URL + caseStudyIndex.path });
+  items.push({ name, item: url });
   return {
     "@type": "BreadcrumbList",
     "@id": `${url}#breadcrumb`,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name, item: url },
-    ],
+    itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
   };
 }

@@ -13,6 +13,7 @@ function useActiveSection() {
   const [active, setActive] = useState("");
   useEffect(() => {
     const sections = navLinks
+      .filter((l) => l.href.startsWith("#"))
       .map((l) => document.querySelector(l.href))
       .filter((el): el is Element => !!el);
     if (!sections.length || typeof IntersectionObserver === "undefined") return;
@@ -65,7 +66,11 @@ export default function Navbar() {
      routes (e.g. /about, /docs) prefix them so clicking goes home first. */
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const go = (hash: string) => (onHome || (pathname === "/contact" && hash === "#contact") ? hash : `/${hash}`);
+  const go = (href: string) => {
+    if (!href.startsWith("#") || onHome || (pathname === "/contact" && href === "#contact")) return href;
+    return `/${href}`;
+  };
+  const activeLink = onHome ? activeSection : pathname.startsWith("/work/") ? "/case-studies" : pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -126,13 +131,13 @@ export default function Navbar() {
             }`}
           >
             {navLinks.map((l, ni) => {
-              const on = activeSection === l.href;
+              const on = activeLink === l.href;
               return (
                 <a
                   key={l.href}
                   href={go(l.href)}
                   aria-current={on ? "true" : undefined}
-                  className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                  className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] xl:px-3.5 font-medium transition-colors duration-300 ${
                     on ? "text-white" : "hover:text-white"
                   }`}
                 >
@@ -143,7 +148,7 @@ export default function Navbar() {
                       className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-inset ring-white/15"
                     />
                   )}
-                  <span className="relative font-mono text-[10px] text-[#ff4d00]">
+                  <span aria-hidden="true" className="relative hidden font-mono text-[10px] text-[#ff4d00] min-[1080px]:inline">
                     0{ni + 1}
                   </span>
                   <span className="roll relative">
@@ -170,7 +175,7 @@ export default function Navbar() {
               href={go("#contact")}
               tabIndex={open ? -1 : undefined}
               aria-hidden={open}
-              className={`group hidden min-[400px]:inline-flex items-center gap-1.5 rounded-full bg-[#ff4d00] px-4 sm:px-5 py-2.5 sm:py-3 text-[13px] font-bold text-black transition-all duration-300 hover:bg-[#ece8de] hover:text-black ${
+              className={`group hidden min-[400px]:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#ff4d00] px-4 sm:px-5 py-2.5 sm:py-3 text-[13px] font-bold text-black transition-all duration-300 hover:bg-[#ece8de] hover:text-black ${
                 open ? "pointer-events-none -translate-y-1 opacity-0" : "opacity-100"
               }`}
             >
@@ -202,7 +207,8 @@ export default function Navbar() {
             {/* spacer for the fixed header */}
             <div className="h-[92px] shrink-0 sm:h-[96px]" />
             <nav
-              className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-5 sm:px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+              data-lenis-prevent
+              className="flex min-h-0 flex-1 flex-col justify-center-safe overflow-y-auto px-5 sm:px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
               onClick={(e) => e.stopPropagation()}
             >
               {navLinks.map((l, i) => (
@@ -214,11 +220,11 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.04 * i, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className={`flex items-center justify-between gap-3 border-b border-white/10 py-2.5 sm:py-3 font-display text-[1.65rem] sm:text-3xl font-bold tracking-tight ${
-                    activeSection === l.href ? "text-[#ff4d00]" : ""
+                    activeLink === l.href ? "text-[#ff4d00]" : ""
                   }`}
                 >
                   <span className="flex min-w-0 items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#ff4d00]">0{i + 1}</span>{" "}
+                    <span aria-hidden="true" className="font-mono text-xs text-[#ff4d00]">0{i + 1}</span>{" "}
                     <span className="truncate">{l.label}</span>
                   </span>
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-[#ff4d00]" />

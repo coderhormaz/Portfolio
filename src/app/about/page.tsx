@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { education } from "@/data/portfolio";
-import { aiSkoolCredit, aiSkoolStudy, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, techShalaStudy } from "@/data/case-studies";
+import { aiSkoolCredit, aiSkoolStudy, caseStudyIndex, chainAgentStudy, parsiCalendarListing, parsiCalendarStudy, stackFlowStudy, techShalaStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
@@ -60,7 +60,13 @@ export default function AboutPage() {
         the day’s Roj and Mah together. You can find it on{" "}
         <a className="underline" href={parsiCalendarListing.url}>Google Play</a>.
       </p>
-      <h2 className="mt-8 text-2xl font-bold">ChainAgent at ETHMumbai 2026</h2>
+      <h2 className="mt-8 text-2xl font-bold">From StackFlow to ChainAgent</h2>
+      <p className="mt-3 leading-relaxed text-white/70">
+        At ETHGlobal’s ETHOnline 2025, I worked on{" "}
+        <Link className="underline" href={stackFlowStudy.path}>StackFlow</Link>, a prototype for
+        sending PYUSD by handle, payment link or QR code. Our team went on to win first place
+        at Industrial Hackathon 2026 with the project.
+      </p>
       <p className="mt-3 leading-relaxed text-white/70">
         Our ETHMumbai 2026 team used ENS to help clients find providers and x402 to request
         per-query USDC payments. The{" "}
@@ -75,6 +81,7 @@ export default function AboutPage() {
       </ul>
       <h2 className="mt-8 text-2xl font-bold">Find my work</h2>
       <p className="mt-3 leading-relaxed text-white/70">
+        <Link className="underline" href={caseStudyIndex.path}>All case studies and projects</Link> ·{" "}
         {officialProfiles.map(({ label, url }) => (
           <Fragment key={url}>
             <a rel="me" className="underline" href={url}>{label}</a> ·{" "}

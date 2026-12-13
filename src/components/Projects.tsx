@@ -6,7 +6,7 @@ import ProjectLinks from "./ProjectLinks";
 import ProjectStack from "./ProjectStack";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trophy, ArrowRight, Medal } from "lucide-react";
-import { personalProjects, hackathons, posterFor, type Project } from "@/data/portfolio";
+import { personalProjects, hackathons, posterFor, projectAnchor, type Project } from "@/data/portfolio";
 import { Reveal, SectionHead, useMotionPreference } from "./ui";
 import ProjectArt from "./ProjectArt";
 import CaseStudy from "./CaseStudy";
@@ -119,6 +119,7 @@ function BuildCard({
 
   return (
     <motion.article
+      id={projectAnchor(p)}
       layout={!reduce}
       ref={cardRef}
       initial={false}
@@ -127,7 +128,7 @@ function BuildCard({
       transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`ringline group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#18181d] transition-colors hover:bg-[#1d1d22] ${p.award === "bounty" ? "border-[#ff4d00]/40" : ""}`}
+      className={`ringline group relative flex min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#18181d] transition-colors hover:bg-[#1d1d22] ${p.award ? "border-[#ff4d00]/40" : ""}`}
       data-hover
     >
       <div className="relative aspect-[1.9] overflow-hidden border-b border-white/10 bg-[#0c0c0f]">
@@ -156,13 +157,17 @@ function BuildCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pt-5">
+      <div className="@container flex flex-1 flex-col px-5 pt-5">
         <p className="font-mono text-[11px] uppercase tracking-wider text-[#ff9767]">{p.subtitle}</p>
         <h3 className="font-display mt-2 text-[1.4rem] font-bold leading-tight tracking-tight">{p.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-bone/75">{p.description}</p>
         <ProjectStack tags={p.tags} />
 
-        <div className="flex flex-wrap items-center gap-x-4 border-t border-white/15 py-2 text-[13px] font-semibold">
+        <div className={`flex flex-wrap items-center border-t border-white/15 py-2 text-[13px] font-semibold ${
+          p.caseStudy && p.link && p.repo
+            ? "justify-between gap-x-2 @max-[21rem]:[&_svg]:hidden @max-[16rem]:text-xs"
+            : "gap-x-4 @max-[16rem]:gap-x-2 @max-[16rem]:[&_svg]:hidden"
+        }`}>
           <button
             type="button"
             aria-label={`Open project details for ${p.title}`}

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { aiSkoolStudy, caseStudies } from "@/data/case-studies";
+import { aiSkoolStudy, caseStudies, caseStudyIndex, stackFlowStudy } from "@/data/case-studies";
 import { PAGE_MARKDOWN, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,9 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry.lastModified = study.modifiedOn ?? study.publishedOn;
       if (study.image) entry.images = [`${SITE_URL}${study.image.src}`];
     }
+    if (path === caseStudyIndex.path) {
+      entry.images = [SITE_URL + stackFlowStudy.image.src];
+    }
     if (path === "/") {
       entry.images = [
         `${SITE_URL}${aiSkoolStudy.image.src}`,
+        SITE_URL + stackFlowStudy.image.src,
         `${SITE_URL}/ai-trading-agent.png`,
         `${SITE_URL}/vibe-tune-ai.jpeg`,
       ];

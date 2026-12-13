@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { clientProjects } from "@/data/portfolio";
+import { clientProjects, projectAnchor } from "@/data/portfolio";
 import { SectionHead } from "./ui";
 import ProjectStack from "./ProjectStack";
 
@@ -15,10 +15,13 @@ export default function Work() {
           eyebrow="Client and institutional work"
           lines={[<Fragment key="work">Selected <span className="font-serif-accent text-[#ff8049]">web projects.</span></Fragment>]}
         />
+        <Link href="/case-studies" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent-soft">
+          Browse all case studies <ArrowRight aria-hidden="true" className="size-5 text-accent-soft" />
+        </Link>
 
         <div className="mt-9 grid auto-rows-fr gap-5 min-[680px]:grid-cols-2 min-[1060px]:grid-cols-3 min-[1344px]:grid-cols-4">
           {clientProjects.map((p) => (
-            <article key={p.title} className="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#18181d]">
+            <article key={p.title} id={projectAnchor(p)} className="scroll-mt-24 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#18181d]">
               <div className="relative aspect-[1344/790] border-b border-white/10 bg-[#0a100d]">
                 <Image
                   src={p.image}

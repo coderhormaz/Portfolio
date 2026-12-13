@@ -7,10 +7,10 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
-import { marqueeItems } from "@/data/portfolio";
-import { caseStudies } from "@/data/case-studies";
+import { marqueeItems, projects } from "@/data/portfolio";
+import { caseStudyIndex } from "@/data/case-studies";
 import { HOME_DESCRIPTION, pageMetadata, PERSON_ID, SITE_TITLE, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { personSchema, websiteSchema } from "@/lib/structured-data";
+import { personSchema, projectSchema, websiteSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("/", SITE_TITLE, HOME_DESCRIPTION);
 
@@ -28,13 +28,15 @@ export default function Home() {
         url: `${SITE_URL}/`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
-        hasPart: caseStudies.map((study) => ({
-          "@type": "Article",
-          "@id": `${SITE_URL}${study.path}#article`,
-          url: `${SITE_URL}${study.path}`,
-          headline: study.headline,
-          author: { "@id": PERSON_ID },
-        })),
+        relatedLink: SITE_URL + caseStudyIndex.path,
+        mentions: {
+          "@type": "ItemList",
+          name: "Client and personal projects",
+          numberOfItems: projects.length,
+          itemListElement: projects.map((p, i) => ({
+            "@type": "ListItem", position: i + 1, item: projectSchema(p),
+          })),
+        },
       },
     ],
   };

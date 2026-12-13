@@ -30,6 +30,8 @@ export const PAGE_MARKDOWN = {
   "/docs": "/docs.md",
   "/developers": "/developers.md",
   "/sandbox": "/sandbox.md",
+  "/case-studies": "/case-studies.md",
+  "/work/stackflow": "/work/stackflow.md",
   "/work/aiskool": "/work/aiskool.md",
   "/work/techshala": "/work/techshala.md",
   "/work/chainagent": "/work/chainagent.md",
