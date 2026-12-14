@@ -1,5 +1,5 @@
 import { profile, projectAnchor, projectPath, type Project } from "@/data/portfolio";
-import { aiSkoolCredit, caseStudyIndex, languageSevaCredit, type CaseStudy } from "@/data/case-studies";
+import { aiSkoolCredit, calendarSite, caseStudyIndex, languageSevaCredit, parsiCalendarListing, parsiCalendarStudy, type CaseStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { PERSON_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
@@ -49,6 +49,22 @@ export function projectList(items: Project[]) {
 
 export function projectSchema(project: Project) {
   const { title, description, tags, repo, link, caseStudy } = project;
+  if (caseStudy === parsiCalendarStudy.path) {
+    return {
+      "@type": "MobileApplication",
+      "@id": `${calendarSite.url}#app`,
+      name: calendarSite.label,
+      url: calendarSite.url,
+      identifier: "tech.hormaz.calendar",
+      operatingSystem: "Android",
+      applicationCategory: "LifestyleApplication",
+      downloadUrl: parsiCalendarListing.url,
+      sameAs: [parsiCalendarListing.url],
+      author: { "@id": PERSON_ID },
+      subjectOf: { "@id": `${SITE_URL}${caseStudy}#article` },
+      description,
+    };
+  }
   return {
     "@type": "CreativeWork",
     "@id": `${SITE_URL}/projects#${projectAnchor(project)}`,

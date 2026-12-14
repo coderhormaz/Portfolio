@@ -1,11 +1,11 @@
-import { aiSkoolCredit, caseStudies, caseStudyIndex, parsiCalendarListing, languageSevaCredit, techShalaSite, uniChainRepo } from "@/data/case-studies";
+import { aiSkoolCredit, calendarConverter, calendarSite, caseStudies, caseStudyIndex, parsiCalendarListing, languageSevaCredit, techShalaSite, uniChainRepo } from "@/data/case-studies";
 import { faqGroups, faqIndex, officialProfiles, portfolioFaqs, profileSummary, type PortfolioQuestion } from "@/data/profile-content";
 import { education, profile, otherRepositories, projectGroups, projectIndex, projectPath, stackFlow } from "@/data/portfolio";
 import { pricingAnswer, services } from "@/data/pricing";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const LAST_UPDATED = "2026-12-11";
-export const PORTFOLIO_UPDATED = "2026-12-13";
+export const PORTFOLIO_UPDATED = "2026-12-14";
 
 export function fm(title: string, description: string, canonical: string, lastUpdated = LAST_UPDATED): string {
   return `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\ncanonical: ${JSON.stringify(canonical)}\nlast-updated: "${lastUpdated}"\n---\n`;
@@ -103,7 +103,7 @@ ${caseStudyLinks}
 ${stackFlowLink}
 - [UniChain source code](${uniChainRepo}) covers university management, QR attendance and degree certificates in the internal hackathon prototype.
 - [${aiSkoolCredit.label}](${aiSkoolCredit.url}) covers course administration, authentication and the migration to self-hosted PostgreSQL.
-- [${parsiCalendarListing.label}](${parsiCalendarListing.url}) lists Hormaz Daruwala as the developer of the Android app.
+- [${calendarSite.label}](${calendarSite.url}) is Hormaz Daruwala’s Android and web app. [Google Play](${parsiCalendarListing.url}) identifies the developer. Use the [date converter](${calendarConverter.url}) for Roj and Mah lookups or [open the web app](https://calendar.hormazdaruwala.com/) on iPhone or desktop.
 - [TechShala website](${techShalaSite.url}) — Vidyalankar Polytechnic’s student events platform.
 - [Language Seva developer credit](${languageSevaCredit.url}) — Hormaz’s work on the language training and services website.
 - [ChainAgent](https://devfolio.co/projects/creditfloweth-4b13): ETHMumbai 2026 team project and Ethereum Name Service pool prize.
@@ -154,7 +154,7 @@ ${profileLinks}
 ## Capabilities
 - Full-stack platforms: Next.js, TypeScript, PostgreSQL, authentication, role-based access, admin systems and VPS deployment.
 - Web3: Solidity, Base/BNB/Polygon/Arbitrum/AVAX, USDC/x402 pay-per-query, ENS discovery, Uniswap V3, IPFS, Gemini NL blockchain ops.
-- Mobile: [${parsiCalendarListing.label}](${parsiCalendarListing.url}), built with React Native and Expo.
+- [${calendarSite.label}](${calendarSite.url}) is the Android and web app Hormaz Daruwala built with React Native and Expo. [Google Play listing](${parsiCalendarListing.url}) · [Web app](https://calendar.hormazdaruwala.com/) · [Shenshai date converter](${calendarConverter.url}).
 - Design & motion: Figma, Tailwind, Framer Motion, GSAP, Three.js.
 
 ## Evidence

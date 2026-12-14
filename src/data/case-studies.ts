@@ -221,38 +221,65 @@ export const chainAgentStudy = {
 } satisfies CaseStudy;
 
 export const parsiCalendarListing = {
-  label: "Parsi Calendar – Shenshai on Google Play",
+  label: "Parsi Calendar - Shenshai on Google Play",
   url: "https://play.google.com/store/apps/details?id=tech.hormaz.calendar",
+};
+
+export const calendarSite = {
+  label: "Parsi Calendar - Shenshai",
+  url: "https://parsi-calendar.hormazdaruwala.com/",
+};
+export const calendarConverter = {
+  label: "Today’s Roj and Mah and the Parsi date converter",
+  url: `${calendarSite.url}parsi-date-converter`,
 };
 
 export const parsiCalendarStudy: CaseStudy = {
   path: "/work/parsi-calendar",
   name: "Parsi Calendar",
-  specialty: "Android app",
-  topics: ["Android", "Shenshai", "React Native", "Expo", "Google Play"],
-  headline: "Building Parsi Calendar for Android",
-  title: "Parsi Calendar for Android | Hormaz Daruwala",
+  specialty: "Android and web app",
+  topics: ["Android", "Shenshai calendar", "React Native", "Expo", "Google Play"],
+  headline: "How I built Parsi Calendar - Shenshai for Android and the web",
+  title: "Building Parsi Calendar - Shenshai | Hormaz Daruwala",
   description:
-    "Hormaz Daruwala built Parsi Calendar – Shenshai with React Native and Expo. See how the Android app handles Parsi dates, family events and reminders.",
-  question: "What can you do with Parsi Calendar?",
+    "Hormaz Daruwala built Parsi Calendar - Shenshai with React Native and Expo. Check the date rules and try the calendar on Android, iPhone or desktop.",
+  question: "Why can a Parsi birthday move by a day?",
   summary:
-    "I built Parsi Calendar for people who keep track of family events in both the Shenshai and Gregorian calendars. You can check today’s Roj and Mah, look up a festival or set a reminder for a Navjote. I designed the Android app, built it with React Native and Expo, and published it on Google Play under my own name.",
+    "A Shenshai year lasts 365 days. If a Gregorian leap day falls between birthdays, the same Roj and Mah can arrive a day earlier on the Gregorian calendar. I built Parsi Calendar so families can save a birthday in the calendar they follow and share both dates in one message.",
   publishedOn: "2026-12-12",
+  modifiedOn: "2026-12-14",
+  image: {
+    src: "/parsi-calendar-shenshai.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Parsi Calendar - Shenshai with a golden fire vessel, a lunar dial and pomegranate branches",
+    caption: "Cover artwork for Parsi Calendar - Shenshai, my Android app built with React Native and Expo.",
+  },
   details: [
     { label: "My role", value: "Design, development and Android release" },
     { label: "Built with", value: "React Native, Expo and TypeScript" },
     { label: "Calendar", value: "Parsi Shenshai and Gregorian dates" },
-    { label: "Distribution", value: "Google Play" },
+    { label: "Distribution", value: "Google Play and an installable web app" },
   ],
   breakdown: {
     heading: "How the calendar fits into a day",
     points: [
       "For a quick check, the Today screen shows the Parsi day (Roj) and month (Mah). The home-screen widget puts those details beside the time period (Geh) so you can read them without opening the app.",
       "For planning ahead, the month and week views put festivals alongside personal events. The agenda collects upcoming dates into a list, which is easier to skim when you’re looking for the next family occasion.",
-      "You can attach a reminder to an event and check when it will go off before saving. A separate widget shows upcoming personal events.",
+      "On Android, you can check the next reminder before saving an event. A separate widget shows upcoming personal events.",
+      "For people using iPhone or desktop, I published a web app. Once its public files are saved, you can open the calendar, prayers and Salgrehs offline. Sign-in and family sync use an internet connection.",
     ],
   },
-  sources: [parsiCalendarListing],
+  reflection: {
+    heading: "How do the app and website agree on a date?",
+    body: "I check the web converter against the app’s Shenshai calculation for every date from 1900 to 2100. One boundary matters especially for families. On 14 August 2027 the converter shows Vahishtoishti Gatha, the last day of 1396 YZ. The next day starts Fravardin Mah of 1397 YZ.",
+  },
+  sources: [
+    calendarSite, calendarConverter, parsiCalendarListing,
+    { label: "Open Parsi Calendar on iPhone or desktop", url: "https://calendar.hormazdaruwala.com/" },
+    { label: "Parsi Calendar 2027 with daily Roj and Mah", url: `${calendarSite.url}parsi-calendar-2027` },
+    { label: "Rohinton Kadva’s Shenshai dates for August 2027 (PDF, page 27)", url: "https://zoroastrians.net/wp-content/uploads/2025/03/2001-CE-2100-CE-Consolidated-Part-2.pdf#page=27" },
+  ],
 };
 
 export const uniChainRepo = "https://github.com/coderhormaz/unichain";

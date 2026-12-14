@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { caseStudies, caseStudyIndex, type CaseStudy } from "@/data/case-studies";
-import { projects, projectAnchor } from "@/data/portfolio";
+import { projects } from "@/data/portfolio";
 import { PERSON_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
-import { articleReference, breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
+import { articleReference, breadcrumbs, personSchema, projectSchema, websiteSchema } from "@/lib/structured-data";
 
 export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
   const url = `${SITE_URL}${study.path}`;
@@ -30,10 +30,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
         mainEntityOfPage: { "@id": `${url}#page` },
         isPartOf: { "@id": `${SITE_URL}${caseStudyIndex.path}#collection` },
         publisher: { "@id": PERSON_ID },
-        about: {
-          "@type": "CreativeWork", name: study.name,
-          "@id": project && `${SITE_URL}/projects#${projectAnchor(project)}`,
-        },
+        about: project ? projectSchema(project) : { "@type": "CreativeWork", name: study.name },
         keywords: study.topics,
         inLanguage: "en",
         citation: study.sources.map(({ url: citation }) => citation),

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, pageMetadata, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { education } from "@/data/portfolio";
-import { aiSkoolCredit, aiSkoolStudy, caseStudyIndex, chainAgentStudy, languageSevaStudy, parsiCalendarListing, parsiCalendarStudy, stackFlowStudy, techShalaStudy } from "@/data/case-studies";
+import { aiSkoolCredit, aiSkoolStudy, calendarConverter, calendarSite, caseStudyIndex, chainAgentStudy, languageSevaStudy, parsiCalendarListing, parsiCalendarStudy, stackFlowStudy, techShalaStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { breadcrumbs, personSchema, websiteSchema } from "@/lib/structured-data";
 
@@ -60,9 +60,9 @@ export default function AboutPage() {
       </p>
       <h2 className="mt-8 text-2xl font-bold">An Android app for the Parsi community</h2>
       <p className="mt-3 leading-relaxed text-white/70">
-        I designed and built <Link className="underline" href={parsiCalendarStudy.path}>Parsi Calendar – Shenshai</Link>{" "}
-        with React Native and Expo. It brings festival dates, personal reminders and
-        the day’s Roj and Mah together. You can find it on{" "}
+        I built <a className="underline" href={calendarSite.url}>Parsi Calendar - Shenshai</a> with React Native and Expo.
+        Read <Link className="underline" href={parsiCalendarStudy.path}>how the app handles birthdays</Link>,{" "}
+        <a className="underline" href={calendarConverter.url}>look up today’s Roj and Mah</a> or get the app on{" "}
         <a className="underline" href={parsiCalendarListing.url}>Google Play</a>.
       </p>
       <h2 className="mt-8 text-2xl font-bold">From StackFlow to ChainAgent</h2>
