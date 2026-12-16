@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import { posts } from "@/data/blog";
+import { SITE_URL } from "./origin";
 
-export const PRODUCTION_SITE_URL = "https://hormazdaruwala.com";
-
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || PRODUCTION_SITE_URL;
-
-export const SITE_HOST = new URL(SITE_URL).host;
+export { PRODUCTION_SITE_URL, SITE_URL, SITE_HOST } from "./origin";
 export const SITE_NAME = "Hormaz Daruwala";
 export const SITE_TITLE = "Hormaz Daruwala | Freelance Full-Stack Developer in Mumbai";
 export const SITE_DESCRIPTION =
@@ -21,7 +18,11 @@ export const PRICING_DESCRIPTION =
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export const PAGE_MARKDOWN = {
+const articleMarkdown: Record<`/blog/${string}`, string> = Object.fromEntries(
+  posts.map(({ path }) => [path, `${path}.md`]),
+);
+
+export const PAGE_MARKDOWN = Object.assign({
   "/": "/index.md",
   "/about": "/about.md",
   "/contact": "/contact.md",
@@ -31,6 +32,7 @@ export const PAGE_MARKDOWN = {
   "/developers": "/developers.md",
   "/sandbox": "/sandbox.md",
   "/case-studies": "/case-studies.md",
+  "/blog": "/blog.md",
   "/projects": "/projects.md",
   "/faq": "/faq.md",
   "/work/language-seva": "/work/language-seva.md",
@@ -40,7 +42,7 @@ export const PAGE_MARKDOWN = {
   "/work/chainagent": "/work/chainagent.md",
   "/work/unichain": "/work/unichain.md",
   "/work/parsi-calendar": "/work/parsi-calendar.md",
-} as const;
+} as const, articleMarkdown);
 
 export function pageAlternates(path: keyof typeof PAGE_MARKDOWN) {
   return {

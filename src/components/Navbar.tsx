@@ -71,7 +71,11 @@ export default function Navbar() {
     if (!href.startsWith("#") || onHome || (pathname === "/contact" && href === "#contact")) return href;
     return `/${href}`;
   };
-  const activeLink = onHome ? activeSection : pathname.startsWith("/work/") || pathname === "/case-studies" ? "#case-studies" : pathname === "/projects" ? "#builds" : pathname;
+  const activeLink = onHome ? activeSection
+    : pathname.startsWith("/work/") || pathname === "/case-studies" ? "#case-studies"
+    : pathname === "/projects" ? "#builds"
+    : pathname.startsWith("/blog/") ? "/blog"
+    : pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -138,7 +142,7 @@ export default function Navbar() {
                   key={l.href}
                   href={go(l.href)}
                   aria-current={on ? "true" : undefined}
-                  className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] xl:px-3.5 font-medium transition-colors duration-300 ${
+                  className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[13px] min-[1360px]:px-3 font-medium transition-colors duration-300 ${
                     on ? "text-white" : "hover:text-white"
                   }`}
                 >
@@ -149,7 +153,7 @@ export default function Navbar() {
                       className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-inset ring-white/15"
                     />
                   )}
-                  <span aria-hidden="true" className="relative hidden font-mono text-[10px] text-[#ff4d00] min-[1080px]:inline">
+                  <span aria-hidden="true" className="relative hidden font-mono text-[10px] text-[#ff4d00] min-[1160px]:inline">
                     0{ni + 1}
                   </span>
                   <span className="roll relative">
@@ -165,7 +169,7 @@ export default function Navbar() {
 
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <span
-              className={`hidden xl:flex items-center gap-2 rounded-full px-4 py-3 font-mono text-[11px] tracking-widest backdrop-blur-xl border transition-all ${
+              className={`hidden min-[1360px]:flex items-center gap-2 rounded-full px-4 py-3 font-mono text-[11px] tracking-widest backdrop-blur-xl border transition-all ${
                 scrolled ? "bg-[#131313]/85 border-white/10 text-white/60" : "bg-white/[0.04] border-white/10 text-white/60"
               }`}
             >

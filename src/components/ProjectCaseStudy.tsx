@@ -14,7 +14,7 @@ export default function ProjectCaseStudy({ study }: { study: CaseStudy }) {
     "@graph": [
       personSchema,
       websiteSchema,
-      breadcrumbs(study.name, url, true),
+      breadcrumbs(study.name, url, { name: "Case studies", path: caseStudyIndex.path }),
       {
         "@type": "WebPage",
         "@id": `${url}#page`,

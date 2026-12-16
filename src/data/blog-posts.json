@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "ai-automation-human-review",
+    "published": "2026-12-16T21:30:37+05:30",
+    "headline": "AI automation: when should a human step in?",
+    "description": "Two AI projects show how I decide when to answer a question, ask for missing details or wait for a person to approve an action.",
+    "category": "AI automation",
+    "coverAlt": "A spoken question reaches a checkpoint, then branches into a supported answer or a request for human review.",
+    "question": "What time is the Saturday class? And can I switch to it without paying again?",
+    "intro": [
+      "Imagine someone sends that voice note to a training centre. I’d be happy for an assistant to read out the time from a current timetable. I wouldn’t want it to promise a free transfer on the strength of that same document.",
+      "Both questions arrived in one breath. They need different evidence, and only one might need a person. That’s where I start when deciding how much of a customer enquiry to automate."
+    ],
+    "sections": [
+      {
+        "heading": "Can I point to the answer?",
+        "paragraphs": [
+          "In Multilingual Voice RAG, I built a voice assistant that transcribes a question, searches documents and checks whether the passages it found support an answer. RAG stands for retrieval-augmented generation. The part I care about most is what happens when the search turns up a close match.",
+          "Take the timetable example. Suppose the only result says “Saturday, 10 am” and the heading above it says “April intake”. The caller is asking about June. A search can find the right course and the right day and still give you the wrong answer.",
+          "I’d test that by putting both timetables in the search index, then taking the June one out. The answer should change. With June missing, the assistant should say it can’t confirm the time. If the caller never mentioned an intake, one short question would help: “Which month are you joining?”"
+        ],
+        "links": [
+          {
+            "label": "Multilingual Voice RAG",
+            "href": "/projects#project-multilingual-voice-rag"
+          },
+          {
+            "label": "View Multilingual Voice RAG on GitHub",
+            "href": "https://github.com/coderhormaz/multilingual-voice-rag"
+          }
+        ],
+        "image": {
+          "src": "/covers/multilingual-voice-rag.webp",
+          "width": 1200,
+          "height": 630,
+          "alt": "Multilingual Voice RAG project cover with a speech waveform, Sarvam and Qdrant."
+        }
+      },
+      {
+        "heading": "Who can make the decision?",
+        "paragraphs": [
+          "My Fraud Investigation Agent prototype works with a different kind of evidence. It follows links between transactions and puts together a case for an analyst. The case record separates what the system found, what’s still uncertain and which approvals a proposed action needs.",
+          "That separation matters even in a much simpler booking system. A receipt can show that someone paid. A policy can say that staff may waive a transfer fee. Neither tells you that a staff member has approved this transfer.",
+          "I’d give the reviewer the original request, a link to the booking, the relevant policy and one decision: “Can we waive the transfer fee?” If they have to read the entire conversation to work out why it landed in their inbox, the automation has left them the hardest part."
+        ],
+        "links": [
+          {
+            "label": "Fraud Investigation Agent",
+            "href": "/projects#project-fraud-investigation-agent"
+          },
+          {
+            "label": "View Fraud Investigation Agent on GitHub",
+            "href": "https://github.com/coderhormaz/fraud-investigation-agent"
+          }
+        ],
+        "image": {
+          "src": "/covers/fraud-investigation-agent.webp",
+          "width": 1200,
+          "height": 630,
+          "alt": "Fraud Investigation Agent project cover showing linked records under a magnifying glass."
+        }
+      }
+    ],
+    "checklist": {
+      "heading": "Three tests before I’d let it reply",
+      "intro": "For a first pilot, I’d use fictional bookings and run the same enquiry three ways. I’d check the reply and the booking record after each run.",
+      "items": [
+        {
+          "label": "Remove a source",
+          "detail": "Hide the current timetable. The assistant should leave the time unconfirmed, even if an older timetable is available."
+        },
+        {
+          "label": "Change one detail",
+          "detail": "Give the course two Saturday batches. It should ask which batch the caller means instead of silently choosing the first."
+        },
+        {
+          "label": "Leave approval pending",
+          "detail": "Give the assistant the receipt and policy, but no decision. It should answer the timetable question and leave the booking and fee untouched."
+        }
+      ]
+    },
+    "closing": "With a verified time and a transfer still awaiting review, the reply I’d want to hear is simple:",
+    "reply": "The Saturday class starts at 10 am. Your current booking is unchanged. The centre still needs to confirm whether the transfer is free."
+  }
+]

@@ -1,5 +1,5 @@
 import { profile, projectAnchor, projectPath, type Project } from "@/data/portfolio";
-import { aiSkoolCredit, calendarSite, caseStudyIndex, languageSevaCredit, parsiCalendarListing, parsiCalendarStudy, type CaseStudy } from "@/data/case-studies";
+import { aiSkoolCredit, calendarSite, languageSevaCredit, parsiCalendarListing, parsiCalendarStudy, type CaseStudy } from "@/data/case-studies";
 import { officialProfiles } from "@/data/profile-content";
 import { PERSON_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 
@@ -97,9 +97,9 @@ export function articleReference(study: CaseStudy) {
   };
 }
 
-export function breadcrumbs(name: string, url: string, inCollection = false) {
+export function breadcrumbs(name: string, url: string, parent?: { name: string; path: string }) {
   const items = [{ name: "Home", item: `${SITE_URL}/` }];
-  if (inCollection) items.push({ name: "Case studies", item: SITE_URL + caseStudyIndex.path });
+  if (parent) items.push({ name: parent.name, item: SITE_URL + parent.path });
   items.push({ name, item: url });
   return {
     "@type": "BreadcrumbList",

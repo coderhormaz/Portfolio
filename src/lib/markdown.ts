@@ -2,6 +2,7 @@ import { aiSkoolCredit, calendarConverter, calendarSite, caseStudies, caseStudyI
 import { faqGroups, faqIndex, officialProfiles, portfolioFaqs, profileSummary, type PortfolioQuestion } from "@/data/profile-content";
 import { education, profile, otherRepositories, projectGroups, projectIndex, projectPath, stackFlow } from "@/data/portfolio";
 import { pricingAnswer, services } from "@/data/pricing";
+import { blogIndex, posts, publicationDate } from "@/data/blog";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, HOME_DESCRIPTION, PRICING_DESCRIPTION, PRICING_TITLE, SITE_HOST, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const LAST_UPDATED = "2026-12-11";
@@ -14,6 +15,10 @@ export function fm(title: string, description: string, canonical: string, lastUp
 const profileLinks = officialProfiles.map(({ label, url }) => `- [${label}](${url})`).join("\n");
 const stackFlowLink = `- [StackFlow at ETHOnline 2025](${stackFlow.link}) and [source code](${stackFlow.repo}) document the PYUSD prototype. [Hormaz’s case study](${SITE_URL}${stackFlow.caseStudy}) reports first place at the separate Industrial Hackathon 2026.`;
 const indexUrl = SITE_URL + caseStudyIndex.path;
+const blogLinks = [
+  `- [Blog](${SITE_URL}/blog.md) - ${blogIndex.description}`,
+  ...posts.map((post) => `- [${post.headline}](${SITE_URL}${post.path}.md) - ${post.description}`),
+].join("\n");
 const caseStudyLinks = [
   `- [All projects](${SITE_URL}${projectIndex.path}.md) — client work and personal builds with technologies, roles and public source links.`,
   `- [Frequently asked questions](${SITE_URL}${faqIndex.path}.md) — about Hormaz, pricing, hiring and project details.`,
@@ -61,6 +66,9 @@ ${profileSummary}
 ${caseStudyLinks}
 - [More web projects](${SITE_URL}/#work) and [Web3 and hackathon builds](${SITE_URL}/#builds).
 
+## Writing
+${blogLinks}
+
 ## Hiring questions
 ${hiringAnswers}
 
@@ -96,6 +104,7 @@ export const LLMS_TXT = `# Hormaz Daruwala — ${SITE_HOST}
 - [Selected web work](${SITE_URL}/#work): Client and institutional websites, including AI Skool and TechShala.
 - [Hackathon and personal projects](${SITE_URL}/#builds): Web3, AI agent and mobile projects.
 ${caseStudyLinks}
+${blogLinks}
 - [Freelance pricing](${SITE_URL}/pricing.md): Hormaz quotes after discussing the project. There are no fixed rates or minimum budgets.
 - [Contact](${SITE_URL}/contact.md): Email and inquiry details.
 
@@ -168,6 +177,9 @@ ${caseStudyLinks}
 - See [projects](${SITE_URL}/api/projects) and [experience](${SITE_URL}/api/experience) for the queryable record.
 
 ${projectNotes}
+
+## Blog
+${blogLinks}
 
 ## Other repositories
 ${repositoryLinks}
@@ -245,6 +257,28 @@ Examples include [AI Skool](${SITE_URL}/work/aiskool), [Parsi Calendar](${SITE_U
 `;
 
 export function markdownFor(path: string): string | null {
+  if (path === blogIndex.path || path === "/blog.md") {
+    const entries = posts.map((post) =>
+      `## [${post.headline}](${SITE_URL}${post.path})\n\n${publicationDate(post.published)}\n\n${post.description}`,
+    );
+    return fm(blogIndex.title, blogIndex.description, SITE_URL + blogIndex.path, posts[0].published.slice(0, 10)) +
+      `# Blog by ${SITE_NAME}\n\n${blogIndex.description}\n\n${entries.join("\n\n")}\n`;
+  }
+  const post = posts.find((item) => path === item.path || path === `${item.path}.md`);
+  if (post) {
+    const sections = post.sections.flatMap(({ heading, paragraphs, links, image }) => [
+      `## ${heading}`, ...paragraphs,
+      ...(image ? [`![${image.alt}](${SITE_URL}${image.src})`] : []),
+      ...(links ?? []).map(({ label, href }) => `[${label}](${new URL(href, SITE_URL).href})`),
+    ]);
+    return fm(post.headline, post.description, SITE_URL + post.path, post.published.slice(0, 10)) + [
+      `# ${post.headline}`, `By [${SITE_NAME}](${SITE_URL}/about) · ${publicationDate(post.published)}`,
+      `![${post.cover.alt}](${SITE_URL}${post.cover.src})`, post.question, ...post.intro, ...sections,
+      `## ${post.checklist.heading}`, post.checklist.intro,
+      post.checklist.items.map(({ label, detail }, i) => `${i + 1}. **${label}**: ${detail}`).join("\n"),
+      post.closing, ...(post.reply ? [`> ${post.reply}`] : []), `[All articles](${SITE_URL}/blog)\n`,
+    ].join("\n\n");
+  }
   if (path === projectIndex.path || path === `${projectIndex.path}.md`) {
     return fm(projectIndex.title, projectIndex.description, SITE_URL + projectIndex.path, PORTFOLIO_UPDATED) +
       `# Projects by ${SITE_NAME}\n\n${projectIndex.intro}\n\n${projectNotes}\n\n## Other repositories\n${repositoryLinks}\n\n[All case studies](${indexUrl})\n`;

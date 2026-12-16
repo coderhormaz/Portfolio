@@ -1,4 +1,4 @@
-import { SITE_HOST } from "@/lib/site";
+import { SITE_HOST } from "@/lib/origin";
 import {
   aiSkoolStudy, caseStudies, chainAgentStudy, languageSevaStudy, parsiCalendarListing, parsiCalendarStudy,
   stackFlowRepo, stackFlowStudy, stackFlowSubmission, techShalaSite, techShalaStudy,
@@ -924,5 +924,6 @@ export const navLinks = [
   { label: "Builds", href: "#builds" },
   { label: "Case studies", href: "#case-studies" },
   { label: "Stack", href: "#stack" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "#contact" },
 ];

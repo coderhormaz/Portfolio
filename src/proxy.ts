@@ -223,6 +223,11 @@ export async function proxy(request: NextRequest) {
   }
 
   const markdown = markdownAlternates[path];
+  // Published posts use a dynamic page, so serve their exact .md twins before routing.
+  if (canRead && path.startsWith("/blog/") && htmlPagesByMarkdown.has(path)) {
+    const doc = markdownFor(path);
+    return doc ? withDiscovery(markdownResponse(request, doc), path) : notFound();
+  }
   if (markdown) {
     if (wantsMarkdown) {
       const doc = markdownFor(path);

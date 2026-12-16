@@ -29,7 +29,7 @@ export default function Home() {
         url: `${SITE_URL}/`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
-        relatedLink: [caseStudyIndex.path, projectIndex.path, "/faq"].map((path) => SITE_URL + path),
+        relatedLink: [caseStudyIndex.path, projectIndex.path, "/blog", "/faq"].map((path) => SITE_URL + path),
         mentions: projectList(homeProjects),
       },
     ],
