@@ -91,7 +91,7 @@ export default function Projects({ archive = false }: { archive?: boolean }) {
         ) : (
           <>
             <SectionHead
-              index="04"
+              index="05"
               eyebrow="Hackathons and personal projects"
               lines={[
                 <>AI, mobile and</>,

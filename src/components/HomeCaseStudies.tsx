@@ -8,7 +8,7 @@ export default function HomeCaseStudies() {
       <div className="mx-auto grid max-w-[1440px] items-start gap-6 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_2fr] lg:gap-10 lg:px-8">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bone/60">
-            <span className="mr-3 text-accent-soft">(05)</span>Behind the projects
+            <span className="mr-3 text-accent-soft">(06)</span>Behind the projects
           </p>
           <h2 id="case-studies-title" className="mt-3 font-display text-[clamp(2.55rem,4.7vw,4.25rem)] font-bold leading-none tracking-[-0.04em]">
             Case <span className="font-serif-accent font-normal text-[#ff8049]">studies.</span>

@@ -61,7 +61,7 @@ export default function Work() {
     <section id="work" className="relative bg-[#0e0e12] text-[#ece8de] overflow-x-clip">
       <div className="mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32">
         <SectionHead
-          index="03"
+          index="04"
           eyebrow="Selected work · Client and campus projects"
           ghost="03"
           lines={[

@@ -50,11 +50,11 @@ export default function Home() {
         items={["Available for freelance", "Web3 builds", "EdTech platforms", "Mobile apps", "Design systems", "VPS & DevOps", "AI agents"]}
       />
       <Experience />
+      <Skills />
       <Work />
       <Projects />
       <HomeCaseStudies />
       <HomeBlog />
-      <Skills />
       <Faq />
       <Contact />
       {/* Declarative WebMCP preview surface (programmatic registration lives in WebMCP.tsx).

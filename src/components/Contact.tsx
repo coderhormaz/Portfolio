@@ -190,7 +190,7 @@ export default function Contact() {
 
         <motion.div style={{ scale }} className="relative mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-6 lg:px-8 text-center">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.35em] text-[#ff4d00]">(06) · Got a project in mind?</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.35em] text-[#ff4d00]">(08) · Got a project in mind?</p>
           </Reveal>
           <h2 className="font-display mt-6 text-balance text-[clamp(3rem,8vw,7rem)] font-bold leading-none tracking-[-0.05em]">
             Let’s talk about <span className="font-serif-accent text-accent-soft">your project.</span>

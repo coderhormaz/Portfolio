@@ -920,10 +920,10 @@ export const education = [
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
+  { label: "Stack", href: "#stack" },
   { label: "Work", href: "#work" },
   { label: "Builds", href: "#builds" },
   { label: "Case studies", href: "#case-studies" },
-  { label: "Stack", href: "#stack" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "#contact" },
 ];
