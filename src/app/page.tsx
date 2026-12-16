@@ -5,6 +5,7 @@ import Experience from "@/components/Experience";
 import Work from "@/components/Work";
 import Projects from "@/components/Projects";
 import HomeCaseStudies from "@/components/HomeCaseStudies";
+import HomeBlog from "@/components/HomeBlog";
 import Skills from "@/components/Skills";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
@@ -52,6 +53,7 @@ export default function Home() {
       <Work />
       <Projects />
       <HomeCaseStudies />
+      <HomeBlog />
       <Skills />
       <Faq />
       <Contact />

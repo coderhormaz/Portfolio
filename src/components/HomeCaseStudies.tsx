@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies, caseStudyIndex } from "@/data/case-studies";
-import { posts } from "@/data/blog";
 
 export default function HomeCaseStudies() {
   return (
@@ -14,12 +13,6 @@ export default function HomeCaseStudies() {
           <h2 id="case-studies-title" className="mt-3 font-display text-[clamp(2.55rem,4.7vw,4.25rem)] font-bold leading-none tracking-[-0.04em]">
             Case <span className="font-serif-accent font-normal text-[#ff8049]">studies.</span>
           </h2>
-          <Link href={posts[0].path} className="mt-5 block max-w-xs text-bone/80 hover:text-accent-soft">
-            <span className="mb-1 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#ff9767]">
-              Latest on the blog <ArrowUpRight size={15} aria-hidden="true" />
-            </span>
-            {posts[0].headline}
-          </Link>
         </div>
         <nav aria-label="Read the case studies" className="grid grid-cols-2 gap-x-5 sm:gap-x-9">
           {caseStudies.map((study) => (
